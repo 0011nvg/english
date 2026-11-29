@@ -1,0 +1,129 @@
+.festival {
+  --theatre: #211a45;
+  --violet: #5135a6;
+  --rose: #ffe8ef;
+  --cream: #fffdf9;
+  --gold: #ffdc71;
+  --purple: var(--violet);
+  background: #f4f0fb;
+}
+.festival a, .festival button, .festival summary, .festival select { touch-action: manipulation; }
+.festival-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem max(1rem, calc((100vw - 72rem) / 2)); background: var(--cream); border-bottom: 1px solid #e3dcef;
+}
+.back-link, .festival-footer a { font-weight: 800; color: var(--theatre); text-underline-offset: .2em; }
+.festival-main { width: min(72rem, calc(100% - 2rem)); margin: 1.25rem auto 3rem; }
+.festival-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center;
+  min-height: 350px; gap: 1.5rem; color: #fff; border-radius: 28px; padding: clamp(1.5rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at 76% 0, #694ba1 0, transparent 47%), linear-gradient(130deg,#20183d,#352465);
+}
+.festival-hero h1 { font-size: clamp(2.2rem, 7.2vw, 5.6rem); letter-spacing: -.065em; }
+.festival-lead { max-width: 33rem; color: #f2eaff; font-size: clamp(1rem, 2vw, 1.2rem); }
+.festival-kicker { font-weight: 800; color: #5e4980; margin-bottom: .5rem; font-size: .9rem; }
+.festival-hero .festival-kicker { color: #f1dcff; }
+.festival .button.start { background: var(--gold); color: var(--theatre); border-color: var(--gold); }
+.festival .button { max-width: 100%; }
+.hero-tickets { height: 300px; width: min(100%, 350px); position: relative; justify-self: center; }
+.ticket {
+  position: absolute; width: 71%; display: grid; gap: .65rem; padding: 1.2rem; border: 1px solid #ffffff8a;
+  align-content: center; min-height: 168px; border-radius: 14px; box-shadow: 0 12px 24px #140d3870;
+  color: var(--theatre); font-weight: 800;
+}
+.ticket b { font: 700 clamp(1.08rem, 2.75vw, 2rem) / 1.12 var(--display); }
+.ticket > span { border-top: 1px dashed currentColor; padding-top: .5rem; font-size: .8rem; }
+.ticket-top { background: #ffc4df; left: 0; top: 15px; rotate: -10deg; z-index: 1; }
+.ticket-bottom { background: #ffdf89; right: 0; top: 111px; rotate: 9deg; }
+.festival-route { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0; }
+.festival-route a {
+  border: 1px solid #d9cde9; background: var(--cream); text-decoration: none; padding: .5rem .9rem;
+  border-radius: 99px; font-weight: 800; color: var(--theatre);
+}
+.festival-route a:hover { background: #e6dbfc; }
+.festival-section {
+  margin: 1rem 0; border: 1px solid #dfd6ee; border-radius: 24px; padding: clamp(1rem, 3.2vw, 2.4rem);
+  background: var(--cream); scroll-margin-top: 1.5rem;
+}
+.festival-section.holiday { background: #fff5f8; border-color: #eed7e5; }
+.festival-section h2 { color: var(--theatre); font-size: clamp(1.35rem, 4vw, 2.2rem); margin-bottom: .45rem; }
+.festival-section h3 { margin-top: .65rem; }
+.festival-section > p { max-width: 70ch; }
+.festival-quiz, .reading-block, .listening-block {
+  min-width: 0; border: 1px solid #d9cde9; background: white; border-radius: 15px; padding: clamp(.85rem, 2vw, 1.35rem);
+  margin: .75rem 0;
+}
+.festival-quiz h3, .listening-block h3 { margin-top: 0; }
+.quiz-count { color: #5e4980; font-size: .88rem; font-weight: 800; }
+.answer-row, .quiz-bottom, .scene-tabs, .speed-row, .card-phrases {
+  display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
+}
+.quiz-bottom { margin-top: .5rem; justify-content: space-between; }
+.answer, .scene-tab, .speed, .wrong-word, .term, .order-piece {
+  background: #f6f1fd; border: 1px solid #cabada; color: var(--theatre); border-radius: 10px;
+  padding: .45rem .7rem; text-align: left; font-weight: 750;
+}
+.answer:hover, .scene-tab:hover, .speed:hover { background: #e8dcfb; }
+.answer.correct, [data-result="good"] { background: #def4e6; color: #144525; border-color: #77a98b; }
+.answer.incorrect, [data-result="bad"] { background: #ffe4ec; color: #811335; border-color: #d28ba4; }
+.scene-tab[aria-current="true"], .speed[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: white; }
+.quiz-feedback, .field-feedback { margin: .6rem 0 0; border-radius: 8px; }
+.quiz-feedback:not(:empty) { padding: .55rem .65rem; border: 1px solid; }
+.word-deck {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 13rem),1fr)); margin: 1rem 0; gap: .5rem;
+}
+.word-deck details, .festival-details, .speaking-card {
+  background: #f8f4ff; border: 1px solid #e1d7ef; border-radius: 12px; padding: .65rem .85rem;
+}
+.word-deck details[open] { background: #f0e6fc; }
+.festival summary { cursor: pointer; font-weight: 800; color: var(--theatre); padding: .15rem 0; }
+.word-deck details p { margin: .5rem 0; }
+.festival-details { margin: .75rem 0; }
+.festival-details[open] > summary, .speaking-card[open] > summary { margin-bottom: .7rem; }
+.reading-block .scene-copy { max-width: 66ch; font-size: clamp(1rem,2.15vw,1.16rem); line-height: 1.9; }
+.term { padding: .02rem .2rem; border-width: 0 0 1px; border-style: dashed; line-height: 1.3; border-radius: 3px; }
+.term[aria-expanded="true"] { background: #fff0bb; }
+.term-definition { font-size: .9em; background: #fff0bb; color: #493708; border-radius: 4px; padding: .05rem .25rem; }
+.scene-clue, .speak-line { background: #f5edff; padding: .65rem .8rem; border-left: 3px solid var(--violet); border-radius: 5px; margin: .8rem 0; }
+#story-order ol { margin-bottom: .6rem; }
+.order-piece { margin: 0 .4rem .4rem 0; }
+.fix-list { display: grid; gap: .35rem; padding-left: 1.55rem; }
+.fix-list li { padding: .25rem 0 .5rem; }
+.wrong-word { padding: .15rem .45rem; }
+.fix-list select, .match-grid select, .card-studio :is(select,input,textarea) {
+  background: white; border: 1px solid #a89bb9; border-radius: 8px; padding: .5rem; min-height: 2.55rem;
+}
+.fix-list select { margin-left: .5rem; max-width: 100%; }
+.match-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .5rem; margin: .6rem 0; }
+.match-grid label { display: grid; gap: .2rem; padding: .5rem; border-radius: 8px; border: 1px solid #ded1ed; }
+.match-grid label > span:first-child { font-weight: 800; }
+.audio-clips { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.audio-clips audio { width: 100%; margin: .4rem 0; }
+.audio-clips .festival-quiz { background: #fbf8ff; }
+.speed { min-height: 2.1rem; padding: .2rem .55rem; }
+#speaking-deck, .poster-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.speaking-card ul { padding-left: 1.4rem; }
+.poster-grid article { background: var(--theatre); color: #fff; padding: .9rem; border-radius: 10px; }
+.poster-grid article p { margin-bottom: 0; }
+.card-studio { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: start; gap: 1.1rem; }
+.card-studio form { min-width: 0; display: grid; gap: .45rem; }
+.card-studio label { font-weight: 800; }
+.card-studio input, .card-studio select, .card-studio textarea { width: 100%; }
+.card-studio textarea { resize: vertical; }
+.card-studio canvas { width: 100%; height: auto; display: block; border-radius: 16px; }
+.festival-footer {
+  width: min(72rem, calc(100% - 2rem)); margin: 0 auto 1rem; display: flex; flex-wrap: wrap; gap: .75rem;
+  justify-content: space-between; padding: 1rem 0;
+}
+@media (max-width: 720px) {
+  .festival-hero { grid-template-columns: 1fr; min-height: unset; }
+  .hero-tickets { height: 155px; width: min(100%, 260px); justify-self: start; margin-left: .6rem; }
+  .ticket { min-height: 108px; padding: .65rem; gap: .22rem; width: 66%; }
+  .ticket-top { top: .2rem; }
+  .ticket-bottom { top: 2.3rem; }
+  .audio-clips, #speaking-deck, .card-studio { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 365px) {
+  .festival-main { width: calc(100% - 1rem); }
+  .poster-grid { grid-template-columns: minmax(0,1fr); }
+}

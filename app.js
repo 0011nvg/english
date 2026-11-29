@@ -54,7 +54,7 @@ function courseView(unit){
    <div><span class="section-label">Английский для 4 класса</span>
    <h1 lang="en">English <span class="hl-blue">World 4</span></h1>
    <p class="lead">Начинаем с Unit 4 «Crafts». Узнай, как делают горшки, ткань и свечи, и расскажи об этом по-английски.</p>
-   <div class="row">${vaseMissionEntry()}${sectionLink(units[0],'learn','Открыть Unit 4')}</div></div>
+   <div class="row"><a class="button" href="lessons/2026-11-29.html">Урок 29.11 · A Dance Festival</a>${vaseMissionEntry()}${sectionLink(units[0],'learn','Открыть Unit 4')}</div></div>
    <figure class="hero-art"><img src="assets/keks.webp" width="720" height="630" alt="Кекс с картой"></figure>
  </section>
  <div class="home-tiles">
@@ -116,6 +116,7 @@ function render(){
   if(game)renderHistoryGame(view,game,Boolean(match[4]));
   else views[state.section](view);
  }
+ if(unit.id===5&&state.section==='learn')view.insertAdjacentHTML('afterbegin','<div class="row"><a class="button" href="lessons/2026-11-29.html">Урок 29.11 · A Dance Festival</a></div>');
  if(state.section==='learn')content.insertAdjacentHTML('beforeend',lessonRoute(unit));
  else content.insertAdjacentHTML('beforeend',`<nav class="lesson-footer" aria-label="Переход между этапами">
   ${sectionLink(unit,sections[index-1][0],sections[index-1][2])}
