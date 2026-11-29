@@ -269,3 +269,59 @@
   .lantern { animation: none; }
   .motion-toggle { display: none; }
 }
+
+.homework-step {
+  margin: 1rem 0;
+  padding: clamp(.8rem, 2.2vw, 1.4rem);
+  border: 1px solid #d7e3db;
+  background: #f7faf4;
+  border-radius: 14px;
+}
+.homework-step h3 span {
+  display: inline-block;
+  color: #48665a;
+  font-size: .85em;
+  margin-inline-start: .45rem;
+}
+.homework-poster, .homework-inside {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.homework-model, .homework-copy {
+  padding: .85rem 1rem;
+  background: #fff8e8;
+  border-radius: 10px;
+}
+.homework-model {
+  background: #253f36;
+  color: #fff4d8;
+  text-align: center;
+}
+.homework-model p { margin: 0; }
+.homework-model .homework-title {
+  font: bold clamp(1.5rem, 4vw, 2.5rem)/1.2 Georgia, serif;
+  margin: .25rem 0;
+}
+.homework-model img {
+  margin: .65rem auto;
+  width: 100%;
+  height: auto;
+  max-height: 12rem;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.homework-cues { margin-top: 0; }
+.homework-cues dt { font-weight: 800; }
+.homework-cues dd { margin: 0 0 .4rem; }
+.homework-cast { width: 100%; border-collapse: collapse; margin-bottom: .45rem; }
+.homework-cast th, .homework-cast td {
+  border-bottom: 1px solid #ccd9d0;
+  padding: .35rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.homework-check { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .homework-poster, .homework-inside { grid-template-columns: minmax(0, 1fr); }
+}
