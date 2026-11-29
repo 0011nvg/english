@@ -129,7 +129,7 @@
 }
 
 /* Stage navigation and festival exhibits */
-.festival { background: #edf1ed; }
+.festival { --violet: #30594f; --indigo: #234e45; background: #edf1ed; }
 .festival-main { width: min(68rem, calc(100% - 2rem)); }
 .festival-bar { background: #f8f9f4; border-color: #dce4df; }
 .festival-hero {
@@ -140,6 +140,7 @@
 .festival-hero .festival-lead, .festival-hero .festival-kicker { color: #dfe9e1; }
 .ticket-top { background: #f3d6af; }
 .ticket-bottom { background: #bcd7cb; }
+.ticket-bottom b { font-size: clamp(.93rem, 2.3vw, 1.55rem); }
 .festival-route {
   position: sticky; top: 0; z-index: 2; margin: .7rem -.25rem;
   padding: .45rem .25rem; background: #edf1edf5; border-radius: 12px;
