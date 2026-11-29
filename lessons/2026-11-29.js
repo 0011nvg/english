@@ -1,5 +1,5 @@
-import {world, words, wordChecks, scenes, corrections, adjectives, pairs, clips, posterChecks, evidence} from './2026-11-29-data.js?v=2';
-import {mountPostcards, mountWordGames} from './2026-11-29-games.js';
+import {world, words, wordChecks, scenes, corrections, adjectives, pairs, clips, posterChecks, evidence} from './2026-11-29-data.js?v=3';
+import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=2';
 import {drawLandscape, landscapes} from './2026-11-29-card.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -76,15 +76,20 @@ $('#word-deck').innerHTML = words.map(([en, ru, example]) => `<details>
 const reading = $('#reading-scenes');
 reading.innerHTML = `<div class="scene-tabs" role="group" aria-label="Сцены текста">${scenes.map((scene, index) =>
   `<button type="button" class="scene-tab" data-scene="${index}" aria-controls="scene-${index}">${index + 1} · <span lang="en">${escape(scene.title)}</span></button>`).join('')}</div>
-  ${scenes.map(({title, text, clue}, index) => {
+  ${scenes.map(({title, text, clue, art, support}, index) => {
     let termIndex = 0;
     const copy = escape(text).replace(/\[([^|\]]+)\|([^\]]+)\]/g, (_, word, translation) => {
       const id = `term-${index}-${termIndex++}`;
       return `<button type="button" class="term" aria-expanded="false" aria-controls="${id}">${word}</button><span class="term-definition" id="${id}" lang="ru" hidden> ${translation}</span>`;
     });
     return `<article class="reading-block" id="scene-${index}" ${index ? 'hidden' : ''}>
-      <h3 lang="en">${escape(title)}</h3><p class="scene-copy" lang="en">${copy}</p>
-      <p class="scene-clue">${escape(clue)}</p><div class="scene-quiz"></div><button type="button" class="button secondary small next-scene">Следующая сцена</button>
+      <div class="scene-spread">
+        <div><h3 lang="en">${escape(title)}</h3><p class="scene-copy" lang="en">${copy}</p>
+        <details class="festival-details"><summary>Подсказка по сюжету</summary><p>${escape(support)}</p></details></div>
+        <img src="art/${art}.webp" width="502" height="333" alt="" loading="lazy">
+      </div>
+      <p class="scene-clue">${escape(clue)}</p><div class="scene-quiz"></div>
+      ${index === 1 ? '<details class="festival-details meme-box"><summary lang="en">Bonus · The Mouse King’s group chat</summary><p>Мышиный король пишет своему войску. Узнай, что он перепутал.</p><div id="meme-quiz"></div></details>' : ''}<button type="button" class="button secondary small next-scene">Следующая сцена</button>
     </article>`;
   }).join('')}`;
 const sceneTabs = $$('.scene-tab', reading);
@@ -109,6 +114,13 @@ sceneBlocks.forEach((block, index) => {
     sceneTabs[index + 1].focus();
   };
 });
+
+choiceQuiz($('#meme-quiz'), [[
+  'Mouse King: “My army is ready! I have fifty giant umbrellas!” What should his assistant text back?',
+  ['“Your Majesty, those are mice.”','“Please read the programme.”','“The dance starts at eight.”'],
+  0,
+  'Your Majesty, the umbrellas can wait. In the story, the Mouse King has an army of giant mice.'
+]]);
 
 const storyOrder = [
   'Clara gets a wooden nutcracker.',

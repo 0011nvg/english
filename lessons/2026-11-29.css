@@ -198,3 +198,38 @@
   .lesson-controls { font-size: .82rem; }
   .lesson-controls a { padding-inline: .6rem; }
 }
+
+/* Illustrated prompts, source-text scenes, and teacher notes */
+.festival-cover {
+  width: 100%;
+  border-radius: 15px;
+  border: 1px solid #f3e5c466;
+  box-shadow: 0 15px 28px #0719148c;
+}
+.teacher-plan { margin: .4rem 0 .85rem; font-size: .92rem; background: #f7faf4; border-color: #ccdcd0; }
+.teacher-plan p:last-child { margin-bottom: .2rem; }
+.show-picks button {
+  grid-template-columns: minmax(0,1fr);
+  padding: .45rem;
+  overflow: hidden;
+}
+.show-picks button img {
+  width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px;
+}
+.show-picks button b, .show-picks button small { padding-inline: .2rem; }
+.show-picks small { grid-column: auto; }
+.case-object { display: flex; flex-direction: column; justify-content: center; gap: .45rem; padding: .45rem; }
+.case-object img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; }
+.case-object b { padding: .2rem .25rem; }
+.scene-spread { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.scene-spread img { width: 100%; border-radius: 12px; }
+.meme-box { background: #fbefdc; border-color: #ddc5a2; }
+@media (max-width: 650px) {
+  .festival-cover { width: min(100%, 24rem); }
+  .show-picks { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+  .show-picks button { font-size: .86rem; line-height: 1.32; }
+  .show-picks button small { font-size: .76rem; line-height: 1.25; }
+  .scene-spread { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .scene-spread img { grid-row: 1; max-width: 25rem; }
+  .case-object { width: min(100%,25rem); }
+}

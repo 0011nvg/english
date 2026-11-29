@@ -8,8 +8,8 @@
   <title>A Dance Festival · English World 4 · 29.11.2026</title>
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../styles.css?v=5">
-  <link rel="stylesheet" href="2026-11-29.css?v=3">
-  <script type="module" src="2026-11-29.js?v=2"></script>
+  <link rel="stylesheet" href="2026-11-29.css?v=4">
+  <script type="module" src="2026-11-29.js?v=3"></script>
 </head>
 <body class="festival">
   <a class="skip" href="#work">К заданиям</a>
@@ -25,15 +25,18 @@
         <p class="festival-lead">Получишь пропуск за кулисы, разберёшься, что произошло на сцене, и отыщешь четыре улики для подарка маме.</p>
         <a class="button start" href="#speak">Получить пропуск</a>
       </div>
-      <div class="hero-tickets" aria-hidden="true">
-        <span class="ticket ticket-top"><small>BACKSTAGE PASS</small><b>Festival<br>Reporter</b><span>29 NOV 2026</span></span>
-        <span class="ticket ticket-bottom"><small>CITY THEATRE</small><b>The<br>Nutcracker</b><span>ADMIT ONE</span></span>
-      </div>
+      <img class="festival-cover" src="art/theatre.webp" width="502" height="333" alt="Деревянный Щелкунчик за кулисами театра">
     </section>
     <nav class="festival-route" aria-label="Этапы урока">
       <a href="#speak">Разминка</a><a href="#passport">Викторина</a><a href="#words">Лексика</a>
       <a href="#read">Чтение</a><a href="#listen">Аудирование</a><a href="#card">Открытка</a>
     </nav>
+    <details class="festival-details teacher-plan">
+      <summary>Для учителя</summary>
+      <p><b>Цель.</b> К концу урока ученик понимает, кто и что видел на фестивале, и находит в тексте деталь, которая подтверждает ответ.</p>
+      <p><b>За 60 минут.</b> Выбор шоу, четыре открытки, одна игра со словами, пять сцен, объявление и открытка. В чтении сначала задайте общий вопрос, затем попросите показать доказательство. Если ученик застопорился, откройте короткую подсказку по сюжету.</p>
+      <p><b>Если остаётся время.</b> Откройте разбор стр. 58 или вторую аудиозапись. Для проверки можно закрыть словарь и попросить восстановить два-три слова по иллюстрации.</p>
+    </details>
     <noscript><p class="festival-section">Включи JavaScript, чтобы открыть задания и сделать открытку.</p></noscript>
 
     <section id="speak" class="festival-section" aria-labelledby="speak-title">
@@ -41,9 +44,9 @@
       <h2 id="speak-title" lang="en">One Ticket, Three Shows</h2>
       <p lang="en">You have one ticket. Which show would you choose? Tell me why.</p>
       <div class="show-picks" lang="en">
-        <button type="button" data-show="The Nutcracker" aria-pressed="false"><span aria-hidden="true">🎭</span><b>The Nutcracker</b><small>A battle with the Mouse King</small></button>
-        <button type="button" data-show="the Japanese dance" aria-pressed="false"><span aria-hidden="true">🪭</span><b>Japanese dance</b><small>A hero and a king in a mask</small></button>
-        <button type="button" data-show="the Palestinian dance" aria-pressed="false"><span aria-hidden="true">🥁</span><b>Palestinian dance</b><small>Drums, pipes and giant leaps</small></button>
+        <button type="button" data-show="The Nutcracker" aria-pressed="false"><img src="art/theatre.webp" width="502" height="333" alt=""><b>The Nutcracker</b><small>A battle with the Mouse King</small></button>
+        <button type="button" data-show="the Japanese dance" aria-pressed="false"><img src="art/fan.webp" width="502" height="333" alt=""><b>Japanese dance</b><small>A hero and a king in a mask</small></button>
+        <button type="button" data-show="the Palestinian dance" aria-pressed="false"><img src="art/dabke.webp" width="502" height="333" alt=""><b>Palestinian dance</b><small>Drums, pipes and high jumps</small></button>
       </div>
       <p id="opening-line" class="speak-line" lang="en" aria-live="polite">I’d choose … because I want to see / hear …</p>
     </section>
@@ -75,7 +78,7 @@
 
     <section id="read" class="festival-section" aria-labelledby="read-title">
       <div class="festival-heading"><div><p class="festival-kicker">Чтение · 23 минуты</p><h2 id="read-title" lang="en">A Dance Festival</h2></div></div>
-      <p>Стр. 56–57. Сначала пройди пять сцен по порядку. В каждой есть вопрос к тексту и короткая подсказка по-русски. Нажми на выделенное слово, чтобы увидеть перевод.</p>
+      <p>Стр. 56–57. Сначала пройди пять сцен по порядку. В каждой есть вопрос к тексту и возможность открыть подсказку по сюжету. Нажми на выделенное слово, чтобы увидеть перевод.</p>
       <div id="reading-scenes"></div>
       <details class="festival-details order-details">
         <summary lang="en">Put Clara’s adventure in order</summary>
@@ -104,7 +107,7 @@
 
     <section id="listen" class="festival-section" aria-labelledby="listen-title">
       <div class="festival-heading"><div><p class="festival-kicker">Аудирование · 10 минут</p><h2 id="listen-title" lang="en">Festival Radio</h2></div></div>
-      <p>Сначала послушай запись целиком. Во второй раз лови детали: время, место, предметы и имена.</p>
+      <p>Начни с объявления. В первый раз узнай, зачем оно звучит. При повторе найди время и место. Если осталось время, открой запись из архива театра.</p>
       <div id="audio-clips" class="audio-clips"></div>
       <p class="history-link"><a href="https://www.rohcollections.org.uk/work.aspx?work=1180" target="_blank" rel="noopener">Карточка балета в архиве Royal Ballet and Opera</a> · <a href="https://www.rbo.org.uk/ballet-essentials-the-nutcracker" target="_blank" rel="noopener">Видео и материалы о постановке</a></p>
     </section>

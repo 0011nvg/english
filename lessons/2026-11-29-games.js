@@ -9,7 +9,7 @@ export function mountPostcards(root, cards) {
     }
     const card = cards[current];
     root.innerHTML = `<div class="case-file">
-      <div class="case-object"><span aria-hidden="true">${card.icon}</span><b lang="en">${card.object}</b></div>
+      <div class="case-object"><img src="art/${card.art}.webp" width="502" height="333" alt=""><b lang="en">${card.object}</b></div>
       <div class="case-content"><h3 tabindex="-1">Открытка ${current + 1} из ${cards.length}</h3>
       <p lang="en">${card.clue}</p><details><summary>Подсказка</summary><p lang="en">${card.hint}</p></details>
       <div class="answer-row" lang="en">${card.options.map((country, index) => `<button type="button" class="answer" data-country="${index}">${country}</button>`).join('')}</div>
