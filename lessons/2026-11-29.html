@@ -8,8 +8,8 @@
   <title>A Dance Festival · English World 4 · 29.11.2026</title>
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../styles.css?v=5">
-  <link rel="stylesheet" href="2026-11-29.css?v=1">
-  <script type="module" src="2026-11-29.js?v=1"></script>
+  <link rel="stylesheet" href="2026-11-29.css?v=2">
+  <script type="module" src="2026-11-29.js?v=2"></script>
 </head>
 <body class="festival">
   <a class="skip" href="#work">К заданиям</a>
@@ -22,8 +22,8 @@
       <div>
         <p class="festival-kicker">29.11.2026 · Unit 5 · Pupil’s Book, стр. 56–58</p>
         <h1 lang="en">A Dance<br>Festival</h1>
-        <p class="festival-lead">Сегодня ты фестивальный репортёр. Расшифруй афишу, проверь детали и порекомендуй зрителям одно шоу.</p>
-        <a class="button start" href="#passport">Начать урок</a>
+        <p class="festival-lead">Получишь пропуск за кулисы, разберёшься, что произошло на сцене, и отыщешь четыре улики для подарка маме.</p>
+        <a class="button start" href="#speak">Получить пропуск</a>
       </div>
       <div class="hero-tickets" aria-hidden="true">
         <span class="ticket ticket-top"><small>BACKSTAGE PASS</small><b>Festival<br>Reporter</b><span>29 NOV 2026</span></span>
@@ -31,18 +31,29 @@
       </div>
     </section>
     <nav class="festival-route" aria-label="Этапы урока">
-      <a href="#passport">Викторина</a><a href="#words">Слова</a><a href="#read">Чтение</a>
-      <a href="#listen">Аудирование</a><a href="#speak">Говорение</a><a href="#card">Открытка</a>
+      <a href="#speak">Разминка</a><a href="#passport">Викторина</a><a href="#words">Лексика</a>
+      <a href="#read">Чтение</a><a href="#listen">Аудирование</a><a href="#card">Открытка</a>
     </nav>
     <noscript><p class="festival-section">Включи JavaScript, чтобы открыть задания и сделать открытку.</p></noscript>
 
+    <section id="speak" class="festival-section" aria-labelledby="speak-title">
+      <p class="festival-kicker">Разминка · 3 минуты</p>
+      <h2 id="speak-title" lang="en">One Ticket, Three Shows</h2>
+      <p lang="en">You have one ticket. Which show would you choose? Tell me why.</p>
+      <div class="show-picks" lang="en">
+        <button type="button" data-show="The Nutcracker" aria-pressed="false"><span aria-hidden="true">🎭</span><b>The Nutcracker</b><small>A battle with the Mouse King</small></button>
+        <button type="button" data-show="the Japanese dance" aria-pressed="false"><span aria-hidden="true">🪭</span><b>Japanese dance</b><small>A hero and a king in a mask</small></button>
+        <button type="button" data-show="the Palestinian dance" aria-pressed="false"><span aria-hidden="true">🥁</span><b>Palestinian dance</b><small>Drums, pipes and giant leaps</small></button>
+      </div>
+      <p id="opening-line" class="speak-line" lang="en" aria-live="polite">I’d choose … because I want to see / hear …</p>
+    </section>
+
     <section id="passport" class="festival-section holiday" aria-labelledby="passport-title">
       <div class="festival-heading">
-        <div><p class="festival-kicker">День матери · 6 минут</p><h2 id="passport-title" lang="en">Guess the Country</h2></div>
+        <div><p class="festival-kicker">День матери · 6 минут</p><h2 id="passport-title" lang="en">The Case of the Missing Postcards</h2></div>
       </div>
-      <p>Прочитай подсказку, угадай страну и объясни догадку. <b lang="en">I think it’s … because …</b></p>
+      <p>У четырёх открыток стёрлись адреса. Осмотри улику, при необходимости открой подсказку и верни открытку в нужную страну.</p>
       <div id="world-quiz"></div>
-      <p class="speak-line" lang="en"><b>Quick vote.</b> Which clue surprised you most? Why?</p>
       <details class="festival-details">
         <summary>Источники исторических подсказок</summary>
         <ul>
@@ -55,15 +66,16 @@
     </section>
 
     <section id="words" class="festival-section" aria-labelledby="words-title">
-      <div class="festival-heading"><div><p class="festival-kicker">Лексика · 8 минут</p><h2 id="words-title" lang="en">Backstage Vocabulary</h2></div></div>
-      <p>Открой карточки со словами из текста. Потом пройди четыре раунда, чтобы проверить, что запомнилось.</p>
-      <div id="word-deck" class="word-deck"></div>
-      <div id="words-quiz"></div>
+      <div class="festival-heading"><div><p class="festival-kicker">Лексика · 12 минут</p><h2 id="words-title" lang="en">Backstage Vocabulary</h2></div></div>
+      <p>Выбери игру. Если слово незнакомо, загляни в словарь и возвращайся к заданию.</p>
+      <div id="vocab-games" class="scene-tabs" role="group" aria-label="Выбрать игру"></div>
+      <div id="vocab-board"></div>
+      <details class="festival-details"><summary>Словарь по тексту · 28 карточек</summary><div id="word-deck" class="word-deck"></div></details>
     </section>
 
     <section id="read" class="festival-section" aria-labelledby="read-title">
-      <div class="festival-heading"><div><p class="festival-kicker">Чтение · 18 минут</p><h2 id="read-title" lang="en">A Dance Festival</h2></div></div>
-      <p>Стр. 56–57. Прочитай адаптацию по сценам. Нажимай на подчёркнутые слова, если нужен перевод. После ответа найди в тексте доказательство.</p>
+      <div class="festival-heading"><div><p class="festival-kicker">Чтение · 23 минуты</p><h2 id="read-title" lang="en">A Dance Festival</h2></div></div>
+      <p>Стр. 56–57. Сначала пройди пять сцен по порядку. В каждой есть вопрос к тексту и короткая подсказка по-русски. Нажми на выделенное слово, чтобы увидеть перевод.</p>
       <div id="reading-scenes"></div>
       <details class="festival-details order-details">
         <summary lang="en">Put Clara’s adventure in order</summary>
@@ -71,6 +83,13 @@
       </details>
       <details class="festival-details">
         <summary>Разбор заданий к тексту · стр. 58</summary>
+        <h3 lang="en">Read the Posters</h3>
+        <p>Сравни афиши из учебника и проверь время, место и день недели.</p>
+        <div class="poster-grid" lang="en">
+          <article><h3>The Nutcracker</h3><p>City Theatre<br>Tuesday 25 October · 7.30 pm</p></article>
+          <article><h3>al-Aidoun</h3><p>New Theatre<br>Wednesday 26 October · 8.00 pm</p></article>
+        </div>
+        <div id="poster-quiz"></div>
         <h3 lang="en">Fix the Reporter’s Notes</h3>
         <p>Найди ошибку в каждом предложении. Нажми на неверное слово или выражение и выбери замену.</p>
         <div id="text-corrections"></div>
@@ -90,37 +109,28 @@
       <p class="history-link"><a href="https://www.rohcollections.org.uk/work.aspx?work=1180" target="_blank" rel="noopener">Карточка балета в архиве Royal Ballet and Opera</a> · <a href="https://www.rbo.org.uk/ballet-essentials-the-nutcracker" target="_blank" rel="noopener">Видео и материалы о постановке</a></p>
     </section>
 
-    <section id="speak" class="festival-section" aria-labelledby="speak-title">
-      <div class="festival-heading"><div><p class="festival-kicker">Говорение · 12 минут</p><h2 id="speak-title" lang="en">Live from the Festival</h2></div></div>
-      <p>Открой карточку, поговори с учителем по ролям и подкрепи свой ответ деталями из текста. Выберите две-три карточки.</p>
-      <div id="speaking-deck"></div>
-      <details class="festival-details">
-        <summary lang="en">Bonus round · Read the posters</summary>
-        <p>Представь, что другу нужны дата, время и место. Выбери афишу и сообщи эти детали.</p>
-        <div class="poster-grid" lang="en">
-          <article><h3>The Nutcracker</h3><p>City Theatre<br>Tuesday 25 October · 7.30 pm</p></article>
-          <article><h3>al-Aidoun</h3><p>New Theatre<br>Wednesday 26 October · 8.00 pm</p></article>
-        </div>
-        <p class="speak-line" lang="en">The show is on … It starts at … You can see it at …</p>
-      </details>
-    </section>
-
     <section id="card" class="festival-section holiday" aria-labelledby="card-title">
-      <div class="festival-heading"><div><p class="festival-kicker">День матери · 6 минут</p><h2 id="card-title" lang="en">Make a Card for Mum</h2></div></div>
-      <p>Напиши маме две-три фразы по-английски. Добавь деталь, которую она узнает, прочитай ей послание вслух или скачай открытку и отправь.</p>
+      <div class="festival-heading"><div><p class="festival-kicker">День матери · 6 минут</p><h2 id="card-title" lang="en">A Little Piece of the North</h2></div></div>
+      <p>Выбери северный пейзаж, добавь своё послание и скачай открытку, чтобы отправить маме.</p>
       <div class="card-studio">
         <form id="card-form">
           <label for="card-style">Оформление</label>
           <select id="card-style">
-            <option value="theatre">Театральный билет</option>
-            <option value="night">Звёздная ночь</option>
-            <option value="postcard">Яркая открытка</option>
+            <option value="fjord">Тихий фьорд</option>
+            <option value="forest">Лес на рассвете</option>
+            <option value="aurora">Северное сияние</option>
+          </select>
+          <label for="card-motif">Маленькая деталь</label>
+          <select id="card-motif">
+            <option value="cabin">Домик у воды</option>
+            <option value="birds">Птицы над горами</option>
+            <option value="none">Только пейзаж</option>
           </select>
           <label for="card-message">Твоё поздравление</label>
           <textarea id="card-message" lang="en" rows="4" maxlength="180" placeholder="Dear Mum, thank you for …"></textarea>
           <div class="card-phrases" lang="en" aria-label="Начала предложений">
             <button type="button" data-line="Thank you for " class="button secondary small">Thank you for …</button>
-            <button type="button" data-line="My favourite thing we do together is " class="button secondary small">My favourite thing …</button>
+            <button type="button" data-line="I love going for walks with you because " class="button secondary small">I love going for walks …</button>
             <button type="button" data-line="You make me smile when " class="button secondary small">You make me smile …</button>
           </div>
           <label for="card-name">Подпись</label>
@@ -131,6 +141,7 @@
         <canvas id="card-canvas" width="1200" height="780" role="img" aria-label="Предпросмотр открытки ко Дню матери"></canvas>
       </div>
     </section>
+    <nav id="lesson-controls" class="lesson-controls" aria-label="Продолжить урок"></nav>
   </main>
   <footer class="festival-footer">
     <a href="../#5/learn">English World 4 · Unit 5</a><a href="#work">К началу урока</a>

@@ -1,8 +1,8 @@
 export const world = [
-  ['In medieval times, people visited their “mother church.” Simnel cake later became associated with the day. Where?', ['Mexico', 'England', 'Thailand'], 1, 'England · Mothering Sunday takes place on the fourth Sunday of Lent.'],
-  ['Mother’s Day is on 12 August, the birthday of Queen Sirikit. Which country?', ['Thailand', 'Russia', 'England'], 0, 'Thailand · The date honours Queen Sirikit, the Queen Mother.'],
-  ['A newspaper helped start the celebration in 1922. The date is still 10 May. Where?', ['Russia', 'Thailand', 'Mexico'], 2, 'Mexico · The newspaper Excélsior promoted the idea.'],
-  ['The date is the last Sunday in November. The country made the celebration official in 1998. Where?', ['England', 'Russia', 'Mexico'], 1, 'Russia · This year it falls on 29 November, just like in 1998.']
+  {icon:'🍰', object:'A mysterious cake', clue:'An old church and a fruit cake are on the same postcard. People visited their “mother church” on this day in medieval times.', hint:'The celebration is called Mothering Sunday.', options:['Mexico','England','Thailand'], key:1, reveal:'England · The cake is called simnel cake. The celebration takes place in spring, on the fourth Sunday of Lent.'},
+  {icon:'👑', object:'A royal birthday', clue:'Someone circled 12 August on this postcard. Next to the date is a portrait of Queen Sirikit.', hint:'Look for the country where Sirikit was queen.', options:['Thailand','Russia','England'], key:0, reveal:'Thailand · 12 August was Queen Sirikit’s birthday. It became the date of Mother’s Day.'},
+  {icon:'🗞️', object:'A newspaper from 1922', clue:'The paper is called Excélsior. In 1922 it asked readers to support a special day for mums. The date on the clipping is 10 May.', hint:'The newspaper’s name is pronounced in Spanish here.', options:['Russia','Thailand','Mexico'], key:2, reveal:'Mexico · A journalist helped start the celebration. The date is always 10 May.'},
+  {icon:'📅', object:'A calendar with two matching dates', clue:'The last Sunday in November is circled. The two dates on the card are 29 November 1998 and 29 November 2026.', hint:'Which of these countries celebrates Mother’s Day today, on the date of this lesson?', options:['England','Russia','Mexico'], key:1, reveal:'Russia · The date changes from year to year. In 1998 and 2026, it landed on 29 November.'}
 ];
 
 export const words = [
@@ -17,7 +17,23 @@ export const words = [
   ['fierce eyes', 'свирепые глаза', 'The mask had fierce eyes.'],
   ['leap', 'прыгать высоко', 'The dancers leap into the air.'],
   ['drums and pipes', 'барабаны и дудки', 'The musicians play drums and pipes.'],
-  ['brave hero', 'храбрый герой', 'The young soldier is the brave hero.']
+  ['brave hero', 'храбрый герой', 'The young soldier is the brave hero.'],
+  ['win tickets', 'выиграть билеты', 'Olga and Mathew win tickets to a dance festival.'],
+  ['international', 'международный', 'Dancers come to the international festival from many countries.'],
+  ['ballet', 'балет', 'The Nutcracker is a ballet with music by Tchaikovsky.'],
+  ['toy soldier', 'игрушечный солдатик', 'Clara’s present looks like a toy soldier.'],
+  ['at midnight', 'в полночь', 'The Mouse King appears at midnight.'],
+  ['army', 'армия, войско', 'The king has an army of giant mice.'],
+  ['giant', 'огромный, гигантский', 'Giant mice run into the room.'],
+  ['battle', 'битва', 'The toy soldiers join the battle.'],
+  ['turn into', 'превращаться в', 'The nutcracker turns into a prince.'],
+  ['disappear', 'исчезать', 'The dancers disappear and Clara is home again.'],
+  ['silent', 'тихий, беззвучный', 'The streets are silent after the show.'],
+  ['performer', 'артист, исполнитель', 'All the performers in the first dance are women.'],
+  ['umbrella', 'зонт', 'A dancer holds an umbrella.'],
+  ['evil king', 'злой король', 'The dancer in black and gold plays an evil king.'],
+  ['mask', 'маска', 'The king wears a mask with fierce eyes.'],
+  ['brilliant', 'великолепный', 'Mathew describes the dancers as brilliant.']
 ];
 
 export const wordChecks = [
@@ -36,25 +52,25 @@ export const scenes = [
   },
   {
     title: 'Clara’s midnight battle',
-    text: 'At a family party, Clara got a [wooden nutcracker|деревянный щелкунчик]. It looked like a toy soldier. At midnight the Mouse King appeared with an army of giant mice. They attacked Clara. The nutcracker [came alive|ожил] and [protected|защитил] her. The toy soldiers joined the [battle|битва], and the nutcracker defeated the Mouse King.',
+    text: 'At a family party, Clara got a [wooden nutcracker|деревянный щелкунчик]. It looked like a toy soldier. After the party, Clara could not sleep. She found her toy at [midnight|в полночь]. A huge Mouse King appeared with an [army|войском] of [giant|гигантских] mice. They attacked Clara. The nutcracker [came alive|ожил] and [protected|защитил] her. The toy soldiers joined the [battle|битва], and the nutcracker defeated the Mouse King.',
     clue: 'Найди фразу, где обычная игрушка превращается в живого защитника.',
     check: ['What happened to the toy at midnight?', ['It disappeared.', 'It broke.', 'It came alive.'], 2, 'It came alive and protected Clara.']
   },
   {
     title: 'Snow, sweets and a surprise',
-    text: 'The nutcracker became a prince. He took Clara to the Land of Snow, then to the Land of Sweets. They watched Spanish, Chinese, Arabian and Russian dances. When the dancers [disappeared|исчезли], Clara was back home with her toy. It was a dream. Olga loved the exciting story, the fight and the [graceful|грациозные] dancers. Outside, the streets felt quiet and [gloomy|мрачные].',
+    text: 'The nutcracker became a prince. He took Clara to the Land of Snow, then to the Land of Sweets. They watched Spanish, Chinese, Arabian and Russian dances. When the dancers [disappeared|исчезли], Clara was back home with her toy. It was a dream. Olga loved the exciting story, the fight and the [graceful|грациозные] dancers. Olga felt happy when the ballet finished. Outside, the streets were [silent|тихие] and [gloomy|мрачные]. The ballet felt like a dream to her, too.',
     clue: 'Назови три вещи, которые понравились Ольге. Найди их рядом в тексте.',
     check: ['Where did the prince take Clara first?', ['To the Land of Snow', 'To the Land of Sweets', 'To the theatre'], 0, 'The Land of Snow comes before the Land of Sweets.']
   },
   {
     title: 'Fans, masks and a brave soldier',
-    text: 'On Wednesday afternoon Mathew saw dancers from Japan. In the first dance all the [performers|исполнители] were women. Dancers in old Japanese dances often hold a [fan|веер] or an [umbrella|зонт]. Only men perform some dances. The last dance told a story about a [brave|храбрый] soldier and an [evil|злой] king. The king wore a black and gold [costume|сценический костюм] and a mask with [fierce eyes|свирепые глаза].',
+    text: 'On Wednesday afternoon Mathew saw dancers from Japan. In the first dance all the [performers|исполнители] were women. Dancers in old Japanese dances often hold a [fan|веер] or an [umbrella|зонт]. Only men perform some dances. The last dance told a story about a [brave|храбрый] soldier and an [evil|злой] king. The king wore a black and gold [costume|сценический костюм] and a [mask|маску] with [fierce eyes|свирепые глаза]. Mathew thought he looked scary.',
     clue: 'Сравни первый и последний танец. Где появляется злой король?',
     check: ['Which dance told the story of the soldier and the king?', ['The first dance', 'The last dance', 'The ballet'], 1, 'The story about the two characters was in the last Japanese dance.']
   },
   {
     title: 'Mathew hears drums',
-    text: 'On Wednesday evening Mathew watched a group of brilliant dancers from Palestine. Musicians played [drums and pipes|барабаны и дудки]. The dances were fast, and the men [leapt|подпрыгивали] high into the air. The poster for the show names the New Theatre.',
+    text: 'On Wednesday evening Mathew watched a group of brilliant dancers from Palestine. Musicians played [drums and pipes|барабаны и дудки]. The dances were fast, and the men [leapt|подпрыгивали] high into the air. Mathew thought the dances were exciting. The poster for the show names the New Theatre.',
     clue: 'Найди одну деталь, которую можно услышать, и одну, которую можно увидеть.',
     check: ['Which sounds did Mathew hear?', ['Trumpets and drums', 'Violins and pipes', 'Drums and pipes'], 2, 'The Palestinian musicians played drums and pipes.']
   }
@@ -109,9 +125,16 @@ export const clips = [
   }
 ];
 
-export const speaking = [
-  {title: 'Interview Olga', task: 'Ask Olga what she liked. Get three examples from the text. Then swap roles.', frames: ['What did you like about the ballet?', 'I liked the …, the … and the …', 'Which part would you watch again?'], model: 'I liked the exciting story, the fight and the graceful dancers.'},
-  {title: 'Interview Mathew', task: 'Which show do you think Mathew enjoyed most? Look for a word or detail that supports your guess.', frames: ['I think he liked … best because …', 'He says the dancers were …', 'What detail made you think that?'], model: 'I think he liked the Palestinian show best because he called the dancers “brilliant” and described their high leaps.'},
-  {title: 'Pick your show', task: 'Recommend one performance. Give two details and a reason. Your partner argues for a different show.', frames: ['I’d go to …', 'I want to see … and hear …', 'It sounds more exciting because …'], model: 'I’d go to the Japanese show. I want to see the mask and the fan. A dance that tells a story sounds exciting.'},
-  {title: 'From dream to headlines', task: 'Retell Clara’s story as a 45-second news report. Include the gift, the battle and the ending.', frames: ['Breaking news! At midnight …', 'Then …', 'In the end …'], model: 'At midnight the Mouse King appeared. The nutcracker came alive and protected Clara. In the end she was back home. It was all a dream.'}
+export const posterChecks = [
+  ['A friend wants to see the ballet. Which ticket do they need?', ['Tuesday, City Theatre', 'Wednesday, City Theatre', 'Tuesday, New Theatre'], 0, 'The Nutcracker is on Tuesday at the City Theatre.'],
+  ['Which show starts at eight in the evening?', ['The Nutcracker', 'al-Aidoun', 'Both shows'], 1, 'The al-Aidoun poster says 8.00 pm. The ballet starts at 7.30 pm.'],
+  ['Which poster fits? “Wednesday 26 October, New Theatre.”', ['The Nutcracker', 'Both posters', 'al-Aidoun'], 2, 'Look for New Theatre and Wednesday in the orange poster.']
+];
+
+export const evidence = [
+  ['Which words tell you how big the festival was?', ['forty-two countries', 'before the show', 'dancers from Moscow'], 0, '“Forty-two countries” tells us how many countries sent dancers.'],
+  ['Which detail shows Clara was in danger?', ['at a family party', 'they attacked Clara', 'she found her toy'], 1, 'The Mouse King and his mice attacked Clara.'],
+  ['Which three things did Olga like?', ['the snow, the sweets and the streets', 'the prince, the party and the programme', 'the story, the fight and the dancers'], 2, 'Olga liked the exciting story, the fight and the graceful dancers.'],
+  ['What makes the king look scary?', ['a mask with fierce eyes', 'an umbrella', 'a fan'], 0, 'The king’s mask has fierce eyes.'],
+  ['Which detail shows the dancers were energetic?', ['the musicians played pipes', 'the men leapt high', 'they came from Palestine'], 1, 'The men leapt high into the air.']
 ];

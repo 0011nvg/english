@@ -1,4 +1,6 @@
-import {world, words, wordChecks, scenes, corrections, adjectives, pairs, clips, speaking} from './2026-11-29-data.js?v=1';
+import {world, words, wordChecks, scenes, corrections, adjectives, pairs, clips, posterChecks, evidence} from './2026-11-29-data.js?v=2';
+import {mountPostcards, mountWordGames} from './2026-11-29-games.js';
+import {drawLandscape, landscapes} from './2026-11-29-card.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -59,8 +61,14 @@ function choiceQuiz(root, questions) {
   showRound();
 }
 
-choiceQuiz($('#world-quiz'), world);
-choiceQuiz($('#words-quiz'), wordChecks);
+mountPostcards($('#world-quiz'), world);
+mountWordGames($('#vocab-games'), $('#vocab-board'), words, wordChecks, choiceQuiz);
+choiceQuiz($('#poster-quiz'), posterChecks);
+const showChoices = $$('[data-show]');
+showChoices.forEach(button => button.addEventListener('click', () => {
+  showChoices.forEach(show => show.setAttribute('aria-pressed', String(show === button)));
+  $('#opening-line').textContent = 'I’d choose ' + button.dataset.show + ' because I want to see / hear …';
+}));
 $('#word-deck').innerHTML = words.map(([en, ru, example]) => `<details>
   <summary lang="en">${escape(en)}</summary><p>${escape(ru)}</p><p lang="en">${escape(example)}</p>
 </details>`).join('');
@@ -76,7 +84,7 @@ reading.innerHTML = `<div class="scene-tabs" role="group" aria-label="Сцены
     });
     return `<article class="reading-block" id="scene-${index}" ${index ? 'hidden' : ''}>
       <h3 lang="en">${escape(title)}</h3><p class="scene-copy" lang="en">${copy}</p>
-      <p class="scene-clue">${escape(clue)}</p><div class="scene-quiz"></div>
+      <p class="scene-clue">${escape(clue)}</p><div class="scene-quiz"></div><button type="button" class="button secondary small next-scene">Следующая сцена</button>
     </article>`;
   }).join('')}`;
 const sceneTabs = $$('.scene-tab', reading);
@@ -92,7 +100,15 @@ $$('.term', reading).forEach(button => button.addEventListener('click', () => {
   definition.hidden = !definition.hidden;
   button.setAttribute('aria-expanded', String(!definition.hidden));
 }));
-sceneBlocks.forEach((block, index) => choiceQuiz($('.scene-quiz', block), [scenes[index].check]));
+sceneBlocks.forEach((block, index) => {
+  choiceQuiz($('.scene-quiz', block), [scenes[index].check, evidence[index]]);
+  const next = $('.next-scene', block);
+  next.hidden = index + 1 === scenes.length;
+  next.onclick = () => {
+    selectScene(index + 1);
+    sceneTabs[index + 1].focus();
+  };
+});
 
 const storyOrder = [
   'Clara gets a wooden nutcracker.',
@@ -239,16 +255,6 @@ $$('.listening-block', audioRoot).forEach((block, index) => {
   speeds.forEach(button => button.addEventListener('click', () => { audio.playbackRate = Number(button.dataset.speed); }));
 });
 
-$('#speaking-deck').innerHTML = speaking.map(({title, task, frames, model}) => `<details class="speaking-card">
-  <summary lang="en">${escape(title)}</summary><p lang="en">${escape(task)}</p><ul lang="en">${frames.map(frame => `<li>${escape(frame)}</li>`).join('')}</ul>
-  <details><summary>Посмотреть пример</summary><p lang="en">${escape(model)}</p></details>
-</details>`).join('');
-
-const palettes = {
-  theatre: ['#261746', '#ffda76', '#fff4d6', '#66487f'],
-  night: ['#112746', '#a5d8ff', '#eef8ff', '#31579a'],
-  postcard: ['#fff0f1', '#872157', '#442244', '#f6b9cc']
-};
 const form = $('#card-form');
 const message = $('#card-message');
 const name = $('#card-name');
@@ -282,34 +288,34 @@ function wrapText(text, maxWidth) {
 }
 
 function drawCard() {
-  const [background, accent, ink, frame] = palettes[$('#card-style').value];
-  ctx.fillStyle = background;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = frame;
-  ctx.lineWidth = 5;
-  ctx.strokeRect(35, 35, canvas.width - 70, canvas.height - 70);
-  ctx.strokeRect(53, 53, canvas.width - 106, canvas.height - 106);
+  const style = $('#card-style').value;
+  const { accent, ink, paper } = landscapes[style];
+  drawLandscape(ctx, style, $('#card-motif').value);
+  ctx.fillStyle = paper;
+  ctx.beginPath();
+  ctx.roundRect(134, 404, 932, 340, 17);
+  ctx.fill();
   ctx.fillStyle = accent;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '700 60px Georgia, serif';
-  ctx.fillText('Happy Mother’s Day!', 600, 186, 970);
-  ctx.fillRect(484, 241, 232, 3);
+  ctx.font = '700 49px Georgia, serif';
+  ctx.fillText('Happy Mother’s Day', 600, 465, 845);
+  ctx.fillRect(555, 501, 90, 2);
   ctx.fillStyle = ink;
   const text = message.value.trim() || 'Dear Mum, thank you for …';
-  ctx.font = '40px Georgia, serif';
-  let lines = wrapText(text, 930);
-  if (lines.length > 7) {
+  ctx.font = '35px Georgia, serif';
+  let lines = wrapText(text, 810);
+  if (lines.length > 4) {
     ctx.font = '32px Georgia, serif';
-    lines = wrapText(text.replace(/\n{2,}/g, '\n'), 950);
+    lines = wrapText(text.replace(/\n{2,}/g, '\n'), 810);
   }
-  const lineHeight = Math.min(51, 315 / lines.length);
-  if (lineHeight < 34) ctx.font = `${Math.max(16, Math.floor(lineHeight * .9))}px Georgia, serif`;
-  lines.forEach((line, index) => ctx.fillText(line, 600, 295 + index * lineHeight, 950));
+  const lineHeight = Math.min(40, 142 / lines.length);
+  if (lineHeight < 34) ctx.font = `${Math.max(6, Math.floor(lineHeight * .86))}px Georgia, serif`;
+  lines.forEach((line, index) => ctx.fillText(line, 600, 539 + index * lineHeight, 810));
   if (name.value.trim()) {
     ctx.fillStyle = accent;
-    ctx.font = 'italic 38px Georgia, serif';
-    ctx.fillText(name.value.trim(), 600, 672, 925);
+    ctx.font = 'italic 32px Georgia, serif';
+    ctx.fillText(name.value.trim(), 600, 710, 810);
   }
 }
 
@@ -347,3 +353,31 @@ form.addEventListener('submit', event => {
   }, 'image/png');
 });
 drawCard();
+
+const route = $$('.festival-route a');
+const stages = route.map(link => document.querySelector(link.hash));
+const controls = $('#lesson-controls');
+let activeStage = -1;
+
+function showStage() {
+  const nextStage = route.findIndex(link => link.hash === window.location.hash);
+  const index = nextStage < 0 ? 0 : nextStage;
+  stages.forEach((stage, i) => { stage.hidden = i !== index; });
+  route.forEach((link, i) => {
+    if (i === index) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  });
+  if (activeStage !== index) players.forEach(player => player.pause());
+  activeStage = index;
+  controls.innerHTML = `<a class="button secondary" href="${index === 0 ? '#work' : route[index - 1].hash}">${index === 0 ? 'К началу' : 'Назад'}</a>
+    <span>Этап ${index + 1} из ${stages.length}</span>
+    <a class="button" href="${index === stages.length - 1 ? '../#5/learn' : route[index + 1].hash}">${index === stages.length - 1 ? 'К Unit 5' : route[index + 1].textContent}</a>`;
+  if (nextStage >= 0) {
+    const heading = $('h2', stages[index]);
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    stages[index].scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange', showStage);
+showStage();

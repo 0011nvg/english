@@ -127,3 +127,73 @@
   .festival-main { width: calc(100% - 1rem); }
   .poster-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Stage navigation and festival exhibits */
+.festival { background: #edf1ed; }
+.festival-main { width: min(68rem, calc(100% - 2rem)); }
+.festival-bar { background: #f8f9f4; border-color: #dce4df; }
+.festival-hero {
+  min-height: 310px;
+  background: radial-gradient(ellipse at 85% 10%,#48665c,transparent 65%), linear-gradient(125deg,#152b29,#223938);
+}
+.festival-hero h1 { color: #f8f1dd; }
+.festival-hero .festival-lead, .festival-hero .festival-kicker { color: #dfe9e1; }
+.ticket-top { background: #f3d6af; }
+.ticket-bottom { background: #bcd7cb; }
+.festival-route {
+  position: sticky; top: 0; z-index: 2; margin: .7rem -.25rem;
+  padding: .45rem .25rem; background: #edf1edf5; border-radius: 12px;
+}
+.festival-route a { color: #29463f; border-color: #cad9d1; }
+.festival-route a:hover { background: #dae9df; }
+.festival-route a[aria-current="step"] { background: #29463f; color: white; border-color: #29463f; }
+.festival-section { scroll-margin-top: .9rem; border-color: #d7e2d9; }
+.festival-section.holiday { background: #f9f1e6; border-color: #e7d9c5; }
+.festival-section > h2, .festival-heading h2 { color: #203c36; }
+.festival-kicker { color: #485f56; }
+.lesson-controls {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem;
+  text-align: center; font-weight: 800; color: #3e574e;
+}
+.lesson-controls .button:first-child { justify-self: start; }
+.lesson-controls .button:last-child { justify-self: end; }
+.show-picks {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem;
+}
+.show-picks button, .case-object {
+  display: grid; align-content: start; gap: .25rem; min-width: 0; border: 1px solid #d1dfd6;
+  border-radius: 12px; padding: .7rem; text-align: left; background: #eef5ee; color: #29463f;
+}
+.show-picks span { font-size: 1.45rem; }
+.show-picks button[aria-pressed="true"], .answer[aria-pressed="true"], .scene-tab[aria-pressed="true"] {
+  background: #30594f; border-color: #30594f; color: white;
+}
+.case-file {
+  display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0,2fr); gap: 1rem;
+  align-items: stretch; margin: .9rem 0;
+}
+.case-object {
+  align-content: center; justify-items: center; text-align: center; min-height: 9rem;
+  background: #f0ddc0; border-color: #dec5a1; color: #553c2d;
+}
+.case-object span { font-size: clamp(2.6rem,8vw,4.8rem); }
+.case-object b { font-family: Georgia, serif; font-size: 1.2rem; }
+.case-content, .postcard-finish { border: 1px solid #e1d4c5; background: #fffcf7; padding: 1rem; border-radius: 12px; }
+.case-content details { margin-bottom: .6rem; }
+.case-content [data-next], .pairs-game + p + button { margin-top: .6rem; }
+.pairs-game { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pairs-game > div { display: grid; align-content: start; gap: .35rem; }
+.spelling-output {
+  display: block; min-height: 2.4em; margin: .5rem 0;
+  background: #f0f5ee; padding: .4rem .65rem; border-radius: 7px; letter-spacing: .12em; font-weight: 800;
+}
+.card-studio canvas { background: #28534f; }
+@media (max-width: 650px) {
+  .festival-route { position: static; }
+  .show-picks, .case-file { grid-template-columns: minmax(0,1fr); }
+  .show-picks button { grid-template-columns: auto 1fr; column-gap: .55rem; }
+  .show-picks small { grid-column: 2; }
+  .case-object { min-height: unset; grid-template-columns: auto 1fr; align-items: center; }
+  .lesson-controls { font-size: .82rem; }
+  .lesson-controls a { padding-inline: .6rem; }
+}
