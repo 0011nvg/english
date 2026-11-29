@@ -8,8 +8,8 @@
   <title>A Dance Festival · English World 4 · 29.11.2026</title>
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../styles.css?v=5">
-  <link rel="stylesheet" href="2026-11-29.css?v=4">
-  <script type="module" src="2026-11-29.js?v=3"></script>
+  <link rel="stylesheet" href="2026-11-29.css?v=5">
+  <script type="module" src="2026-11-29.js?v=4"></script>
 </head>
 <body class="festival">
   <a class="skip" href="#work">К заданиям</a>
@@ -49,13 +49,17 @@
         <button type="button" data-show="the Palestinian dance" aria-pressed="false"><img src="art/dabke.webp" width="502" height="333" alt=""><b>Palestinian dance</b><small>Drums, pipes and high jumps</small></button>
       </div>
       <p id="opening-line" class="speak-line" lang="en" aria-live="polite">I’d choose … because I want to see / hear …</p>
+      <div id="show-reasons" hidden>
+        <p>Выбери причину или придумай свою.</p>
+        <div class="answer-row" lang="en"></div>
+      </div>
     </section>
 
     <section id="passport" class="festival-section holiday" aria-labelledby="passport-title">
       <div class="festival-heading">
         <div><p class="festival-kicker">День матери · 6 минут</p><h2 id="passport-title" lang="en">The Case of the Missing Postcards</h2></div>
       </div>
-      <p>У четырёх открыток стёрлись адреса. Осмотри улику, при необходимости открой подсказку и верни открытку в нужную страну.</p>
+      <p>Рассмотри картинку и прочитай две короткие фразы. Угадай страну. Нужна помощь? Открой подсказку на русском.</p>
       <div id="world-quiz"></div>
       <details class="festival-details">
         <summary>Источники исторических подсказок</summary>
@@ -73,7 +77,7 @@
       <p>Выбери игру. Если слово незнакомо, загляни в словарь и возвращайся к заданию.</p>
       <div id="vocab-games" class="scene-tabs" role="group" aria-label="Выбрать игру"></div>
       <div id="vocab-board"></div>
-      <details class="festival-details"><summary>Словарь по тексту · 28 карточек</summary><div id="word-deck" class="word-deck"></div></details>
+      <details class="festival-details"><summary>Словарь по тексту · <span id="word-count"></span></summary><label for="word-search">Найти слово</label><input id="word-search" type="search" placeholder="Например, soldier или солдат"><p id="word-empty" hidden>Совпадений нет.</p><div id="word-deck" class="word-deck"></div></details>
     </section>
 
     <section id="read" class="festival-section" aria-labelledby="read-title">
@@ -107,7 +111,7 @@
 
     <section id="listen" class="festival-section" aria-labelledby="listen-title">
       <div class="festival-heading"><div><p class="festival-kicker">Аудирование · 10 минут</p><h2 id="listen-title" lang="en">Festival Radio</h2></div></div>
-      <p>Начни с объявления. В первый раз узнай, зачем оно звучит. При повторе найди время и место. Если осталось время, открой запись из архива театра.</p>
+      <p>Начни с объявления. В первый раз узнай, зачем оно звучит. При повторе поймай детали. К каждой записи по пять вопросов. Если осталось время, открой запись из архива театра.</p>
       <div id="audio-clips" class="audio-clips"></div>
       <p class="history-link"><a href="https://www.rohcollections.org.uk/work.aspx?work=1180" target="_blank" rel="noopener">Карточка балета в архиве Royal Ballet and Opera</a> · <a href="https://www.rbo.org.uk/ballet-essentials-the-nutcracker" target="_blank" rel="noopener">Видео и материалы о постановке</a></p>
     </section>
@@ -129,13 +133,38 @@
             <option value="birds">Птицы над горами</option>
             <option value="none">Только пейзаж</option>
           </select>
-          <label for="card-message">Твоё поздравление</label>
-          <textarea id="card-message" lang="en" rows="4" maxlength="180" placeholder="Dear Mum, thank you for …"></textarea>
-          <div class="card-phrases" lang="en" aria-label="Начала предложений">
-            <button type="button" data-line="Thank you for " class="button secondary small">Thank you for …</button>
-            <button type="button" data-line="I love going for walks with you because " class="button secondary small">I love going for walks …</button>
-            <button type="button" data-line="You make me smile when " class="button secondary small">You make me smile …</button>
-          </div>
+          <fieldset class="card-builder">
+            <legend>Собери поздравление</legend>
+            <label for="card-thanks" lang="en">Thank you for …</label>
+            <select id="card-thanks" data-card-line lang="en">
+              <option value="">Выбери продолжение</option>
+              <option value="Thank you for always helping me.">always helping me</option>
+              <option value="Thank you for our adventures.">our adventures</option>
+              <option value="Thank you for your hugs.">your hugs</option>
+            </select>
+            <label for="card-walks" lang="en">I love going for walks with you because …</label>
+            <select id="card-walks" data-card-line lang="en">
+              <option value="">Выбери продолжение</option>
+              <option value="I love going for walks with you because we find new places.">we find new places</option>
+              <option value="I love going for walks with you because we have fun.">we have fun</option>
+              <option value="I love going for walks with you because we can talk.">we can talk</option>
+            </select>
+            <label for="card-smile" lang="en">You make me smile when …</label>
+            <select id="card-smile" data-card-line lang="en">
+              <option value="">Выбери продолжение</option>
+              <option value="You make me smile when you tell jokes.">you tell jokes</option>
+              <option value="You make me smile when we laugh together.">we laugh together</option>
+              <option value="You make me smile when you sing.">you sing</option>
+            </select>
+            <label for="card-ending">Финальная фраза</label>
+            <select id="card-ending" data-card-ending lang="en">
+              <option>I love you, Mum!</option>
+              <option>Love you so much!</option>
+              <option>You’re the best, Mum!</option>
+            </select>
+          </fieldset>
+          <label for="card-message">Своя фраза · по желанию</label>
+          <textarea id="card-message" lang="en" rows="2" maxlength="90" placeholder="You make every day special."></textarea>
           <label for="card-name">Подпись</label>
           <input id="card-name" maxlength="35" placeholder="Love, …">
           <button type="submit" class="button">Скачать открытку PNG</button>

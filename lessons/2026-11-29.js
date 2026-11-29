@@ -1,5 +1,5 @@
-import {world, words, wordChecks, scenes, corrections, adjectives, pairs, clips, posterChecks, evidence} from './2026-11-29-data.js?v=3';
-import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=2';
+import {world, words, scenes, corrections, adjectives, pairs, clips, posterChecks, evidence} from './2026-11-29-data.js?v=4';
+import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=3';
 import {drawLandscape, landscapes} from './2026-11-29-card.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -8,7 +8,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[char]);
 
-function choiceQuiz(root, questions) {
+function choiceQuiz(root, questions, choiceLanguage = 'en') {
   root.className = 'festival-quiz';
   let index = 0;
   let firstTry = 0;
@@ -18,8 +18,8 @@ function choiceQuiz(root, questions) {
     const [prompt, options, correct, explanation] = questions[index];
     const count = questions.length > 1 ? `<p class="quiz-count">Вопрос ${index + 1} из ${questions.length}</p>` : '';
     root.innerHTML = `${count}<h3 tabindex="-1" lang="en">${escape(prompt)}</h3>
-      <div class="answer-row" lang="en">${options.map((answer, option) => `<button type="button" class="answer" data-option="${option}">${escape(answer)}</button>`).join('')}</div>
-      <p class="quiz-feedback" lang="en" role="status"></p>
+      <div class="answer-row" lang="${choiceLanguage}">${options.map((answer, option) => `<button type="button" class="answer" data-option="${option}">${escape(answer)}</button>`).join('')}</div>
+      <p class="quiz-feedback" lang="${choiceLanguage}" role="status"></p>
       <div class="quiz-bottom"><button type="button" class="button secondary small quiz-next" hidden>${index + 1 === questions.length ? 'Итог' : 'Дальше'}</button></div>`;
     if (moveFocus) $('h3', root).focus({preventScroll:true});
     const buttons = $$('.answer', root);
@@ -35,7 +35,7 @@ function choiceQuiz(root, questions) {
         buttons.forEach(item => item.classList.remove('incorrect'));
         button.classList.add(right ? 'correct' : 'incorrect');
         feedback.dataset.result = right ? 'good' : 'bad';
-        feedback.textContent = right ? explanation : 'Try again.';
+        feedback.textContent = right ? explanation : choiceLanguage === 'ru' ? 'Попробуй ещё раз.' : 'Try again.';
         if (right) {
           buttons.forEach(item => item.setAttribute('aria-disabled', 'true'));
           if (questions.length > 1) next.hidden = false;
@@ -62,16 +62,38 @@ function choiceQuiz(root, questions) {
 }
 
 mountPostcards($('#world-quiz'), world);
-mountWordGames($('#vocab-games'), $('#vocab-board'), words, wordChecks, choiceQuiz);
+mountWordGames($('#vocab-games'), $('#vocab-board'), words, choiceQuiz);
 choiceQuiz($('#poster-quiz'), posterChecks);
 const showChoices = $$('[data-show]');
-showChoices.forEach(button => button.addEventListener('click', () => {
+const reasons = [
+  ['I like stories with magic', 'I want to see the Mouse King', 'I like stories with toy soldiers'],
+  ['I want to see the mask', 'I like stories about brave heroes', 'I want to see the dancers with fans'],
+  ['I like drums', 'I want to see the high jumps', 'I like fast music']
+];
+const reasonPanel = $('#show-reasons');
+showChoices.forEach((button, index) => button.addEventListener('click', () => {
   showChoices.forEach(show => show.setAttribute('aria-pressed', String(show === button)));
-  $('#opening-line').textContent = 'I’d choose ' + button.dataset.show + ' because I want to see / hear …';
+  const start = 'I’d choose ' + button.dataset.show + ' because ';
+  $('#opening-line').textContent = start + '…';
+  reasonPanel.hidden = false;
+  const row = $('.answer-row', reasonPanel);
+  row.innerHTML = reasons[index].map(reason => `<button type="button" class="answer" aria-pressed="false">${escape(reason)}</button>`).join('');
+  const options = $$('button', row);
+  options.forEach(option => option.onclick = () => {
+    options.forEach(item => item.setAttribute('aria-pressed', String(item === option)));
+    $('#opening-line').textContent = start + option.textContent + '.';
+  });
 }));
+$('#word-count').textContent = words.length + ' слов и выражений';
 $('#word-deck').innerHTML = words.map(([en, ru, example]) => `<details>
-  <summary lang="en">${escape(en)}</summary><p>${escape(ru)}</p><p lang="en">${escape(example)}</p>
+  <summary lang="en">${escape(en)}</summary><p>${escape(ru)}</p>${example ? `<p lang="en">${escape(example)}</p>` : ''}
 </details>`).join('');
+const glossaryCards = $$('#word-deck details');
+$('#word-search').addEventListener('input', event => {
+  const search = event.target.value.trim().toLowerCase();
+  glossaryCards.forEach(card => { card.hidden = !card.textContent.toLowerCase().includes(search); });
+  $('#word-empty').hidden = glossaryCards.some(card => !card.hidden);
+});
 
 const reading = $('#reading-scenes');
 reading.innerHTML = `<div class="scene-tabs" role="group" aria-label="Сцены текста">${scenes.map((scene, index) =>
@@ -314,7 +336,7 @@ function drawCard() {
   ctx.fillText('Happy Mother’s Day', 600, 465, 845);
   ctx.fillRect(555, 501, 90, 2);
   ctx.fillStyle = ink;
-  const text = message.value.trim() || 'Dear Mum, thank you for …';
+  const text = [...cardLines(), $('#card-ending').value].join('\n');
   ctx.font = '35px Georgia, serif';
   let lines = wrapText(text, 810);
   if (lines.length > 4) {
@@ -331,19 +353,15 @@ function drawCard() {
   }
 }
 
-$$('[data-line]', form).forEach(button => button.addEventListener('click', () => {
-  const ending = message.value && !message.value.endsWith('\n') ? '\n' : '';
-  const addition = ending + button.dataset.line;
-  if (message.value.length + addition.length <= message.maxLength) message.value += addition;
-  message.focus();
-  message.setSelectionRange(message.value.length, message.value.length);
-  drawCard();
-}));
+function cardLines() {
+  return [...$$('[data-card-line]', form).map(select => select.value), message.value.trim()].filter(Boolean);
+}
 form.addEventListener('input', () => { cardFeedback.textContent = ''; drawCard(); });
+form.addEventListener('change', () => { cardFeedback.textContent = ''; drawCard(); });
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!message.value.trim()) {
-    cardFeedback.textContent = 'Добавь своё поздравление.';
+  if (!cardLines().length) {
+    cardFeedback.textContent = 'Выбери фразу или напиши своё поздравление.';
     message.focus();
     return;
   }
