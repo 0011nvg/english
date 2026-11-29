@@ -256,10 +256,10 @@
   display: block; min-height: 2.6rem; width: 50%; padding: .4rem; border-radius: 22px 22px 15px 15px;
   background: #ffe6a1; border: 2px solid #fcbd65; color: #3a281b; font-weight: 800;
   overflow-wrap: anywhere; box-shadow: 0 0 13px #f6cc727a;
-  animation: lantern-cross 6.5s ease-in-out infinite alternate;
+  animation: lantern-cross 3.2s ease-in-out infinite alternate;
 }
-.lantern-lane:nth-child(2) .lantern { animation-direction: alternate-reverse; animation-duration: 8s; }
-.lantern-lane:nth-child(3) .lantern { animation-delay: -3s; }
+.lantern-lane:nth-child(2) .lantern { animation-direction: alternate-reverse; animation-duration: 4.1s; }
+.lantern-lane:nth-child(3) .lantern { animation-delay: -1.5s; animation-duration: 3.7s; }
 .lantern:hover, .lantern:focus-visible, .is-still .lantern, .finished .lantern { animation-play-state: paused; }
 .lantern[data-result="good"] { background: #b7efbc; color: #183b22; border-color: #77b886; box-shadow: 0 0 17px #89ed92b0; }
 .lantern[data-result="bad"] { background: #edb1b5; color: #641b29; border-color: #cb787f; }

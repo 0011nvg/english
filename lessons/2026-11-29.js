@@ -1,5 +1,5 @@
-import {world, words, scenes, corrections, correctionHints, adjectives, pairs, posterChecks, evidence} from './2026-11-29-data.js?v=5';
-import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=4';
+import {world, words, scenes, corrections, correctionHints, adjectives, pairs, posterChecks, evidence} from './2026-11-29-data.js?v=6';
+import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=5';
 import {drawLandscape, landscapes} from './2026-11-29-card.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -8,7 +8,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[char]);
 
-function choiceQuiz(root, questions, choiceLanguage = 'en') {
+function choiceQuiz(root, questions, choiceLanguage = 'en', autoAdvance = false) {
   root.className = 'festival-quiz';
   let index = 0;
   let firstTry = 0;
@@ -20,7 +20,7 @@ function choiceQuiz(root, questions, choiceLanguage = 'en') {
     root.innerHTML = `${count}<h3 tabindex="-1" lang="en">${escape(prompt)}</h3>
       <div class="answer-row" lang="${choiceLanguage}">${options.map((answer, option) => `<button type="button" class="answer" data-option="${option}">${escape(answer)}</button>`).join('')}</div>
       <p class="quiz-feedback" lang="${choiceLanguage}" role="status"></p>
-      <div class="quiz-bottom"><button type="button" class="button secondary small quiz-next" hidden>${index + 1 === questions.length ? 'Итог' : 'Дальше'}</button></div>`;
+      ${autoAdvance ? '' : `<div class="quiz-bottom"><button type="button" class="button secondary small quiz-next" hidden>${index + 1 === questions.length ? 'Итог' : 'Дальше'}</button></div>`}`;
     if (moveFocus) $('h3', root).focus({preventScroll:true});
     const buttons = $$('.answer', root);
     const feedback = $('.quiz-feedback', root);
@@ -38,24 +38,30 @@ function choiceQuiz(root, questions, choiceLanguage = 'en') {
         feedback.textContent = right ? explanation : choiceLanguage === 'ru' ? 'Попробуй ещё раз.' : 'Try again.';
         if (right) {
           buttons.forEach(item => item.setAttribute('aria-disabled', 'true'));
-          if (questions.length > 1) next.hidden = false;
+          if (questions.length > 1) {
+            if (autoAdvance) window.setTimeout(advance, 850);
+            else next.hidden = false;
+          }
         }
       });
     });
-    next.addEventListener('click', () => {
-      index++;
-      attempted = false;
-      if (index < questions.length) {
-        showRound(true);
-        return;
-      }
-      root.innerHTML = `<h3 tabindex="-1">Верно с первой попытки · ${firstTry} из ${questions.length}</h3><button type="button" class="button secondary small">Пройти ещё раз</button>`;
-      $('h3', root).focus({preventScroll:true});
-      $('button', root).addEventListener('click', () => {
-        index = 0;
-        firstTry = 0;
-        showRound(true);
-      });
+    next?.addEventListener('click', advance);
+  }
+
+  function advance() {
+    const visible = root.getClientRects().length > 0;
+    index++;
+    attempted = false;
+    if (index < questions.length) {
+      showRound(visible);
+      return;
+    }
+    root.innerHTML = `<h3 tabindex="-1">Верно с первой попытки · ${firstTry} из ${questions.length}</h3><button type="button" class="button secondary small">Пройти ещё раз</button>`;
+    if (visible) $('h3', root).focus({preventScroll:true});
+    $('button', root).addEventListener('click', () => {
+      index = 0;
+      firstTry = 0;
+      showRound(true);
     });
   }
   showRound();

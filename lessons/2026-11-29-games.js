@@ -14,7 +14,7 @@ export function mountPostcards(root, cards) {
       <p lang="en">${card.clue}</p><details><summary>Подсказка</summary><p>${card.hint}</p></details>
       <div class="answer-row" lang="en">${card.options.map((country, index) => `<button type="button" class="answer" data-country="${index}">${country}</button>`).join('')}</div>
       <p class="quiz-feedback" role="status"></p>
-      <article class="case-answer" hidden><p>${card.story}</p>
+      <article class="case-answer" hidden><p lang="en">${card.story}</p>
         <a href="${card.article}" target="_blank" rel="noopener">${card.source}</a>
         ${card.photo ? `<p class="small photo-credit">Фото · <a href="${card.photo}" target="_blank" rel="noopener">${card.credit}</a>${card.license ? ` · <a href="${card.license}" target="_blank" rel="noopener">CC BY-SA 2.0</a>` : ''}</p>` : ''}
       </article>
@@ -30,7 +30,7 @@ export function mountPostcards(root, cards) {
         option.classList.add(correct ? 'correct' : 'incorrect');
         option.setAttribute('aria-disabled', 'true');
         feedback.dataset.result = correct ? 'good' : 'bad';
-        feedback.lang = 'ru';
+        feedback.lang = correct ? 'en' : 'ru';
         feedback.textContent = correct ? card.reveal : 'Этот адрес не подошёл. Сверься с уликой или открой подсказку.';
         if (correct) {
           options.forEach(button => button.setAttribute('aria-disabled', 'true'));
@@ -61,8 +61,8 @@ export function mountWordGames(menu, board, words, choiceQuiz) {
     ];
   });
   const games = [
-    ['Выбери перевод', root => choiceQuiz(root, translate, 'ru')],
-    ['Верно или нет', root => choiceQuiz(root, check, 'ru')],
+    ['Выбери перевод', root => choiceQuiz(root, translate, 'ru', true)],
+    ['Верно или нет', root => choiceQuiz(root, check, 'ru', true)],
     ['Соедини пары', root => pairGame(root, words)],
     ['Гастроли: поймай фонарик', root => lanternGame(root, translate)]
   ];
@@ -91,13 +91,12 @@ function pairGame(root, words) {
       <p>Нажми на английское слово, затем выбери перевод.</p>
       <div class="pairs-game"><div lang="en">${deck.map(([word], i) => `<button type="button" class="answer" data-word="${i}" aria-pressed="false">${word}</button>`).join('')}</div>
       <div>${order.map(i => `<button type="button" class="answer" data-meaning="${i}">${deck[i][1]}</button>`).join('')}</div></div>
-      <p class="quiz-feedback" role="status"></p><button type="button" class="button small" hidden data-next>${index + 1 === rounds.length ? 'Сыграть ещё' : 'Следующие пары'}</button>`;
+      <p class="quiz-feedback" role="status"></p>`;
     if (focus) root.querySelector('h3').focus();
     let selected = null;
     let matched = 0;
     const tokens = [...root.querySelectorAll('[data-word]')];
     const feedback = root.querySelector('[role="status"]');
-    const next = root.querySelector('[data-next]');
     tokens.forEach((token, i) => {
       token.onclick = () => {
         selected = i;
@@ -124,11 +123,23 @@ function pairGame(root, words) {
         matched++;
         feedback.dataset.result = 'good';
         feedback.textContent = 'Найдено пар: ' + matched + ' из ' + deck.length;
-        next.hidden = matched !== deck.length;
-        (tokens.find(token => !token.disabled) || next).focus({preventScroll:true});
+        if (matched === deck.length) {
+          window.setTimeout(() => {
+            const visible = root.getClientRects().length > 0;
+            index++;
+            if (index < rounds.length) {
+              show(visible);
+              return;
+            }
+            root.innerHTML = `<h3 tabindex="-1">Все ${words.length} пар найдены!</h3><button type="button" class="button small">Сыграть ещё</button>`;
+            if (visible) root.querySelector('h3').focus({preventScroll:true});
+            root.querySelector('button').onclick = () => { index = 0; show(true); };
+          }, 850);
+        } else {
+          tokens.find(token => !token.disabled).focus({preventScroll:true});
+        }
       };
     });
-    next.onclick = () => { index = (index + 1) % rounds.length; show(true); };
   }
   show(false);
 }
@@ -161,7 +172,7 @@ function lanternGame(root, questions) {
       root.innerHTML = `<h3 tabindex="-1">${lives ? 'Финал гастролей' : 'Фонарики погасли'}</h3><p>Поймано: ${score} из ${round.length}.</p>
         <button type="button" class="button small">Новый раунд</button>`;
       root.querySelector('button').onclick = newRound;
-      root.querySelector('h3').focus({preventScroll:true});
+      if (focus) root.querySelector('h3').focus({preventScroll:true});
       return;
     }
 
@@ -184,9 +195,10 @@ function lanternGame(root, questions) {
     const next = root.querySelector('.round-next');
     const feedback = root.querySelector('[role="status"]');
     const targets = [...root.querySelectorAll('.lantern')];
+    const advance = () => { index++; show(root.getClientRects().length > 0); };
     targets.forEach((target, i) => {
       target.onclick = () => {
-        if (!next.hidden) return;
+        if (target.getAttribute('aria-disabled') === 'true') return;
         const correct = i === key;
         if (correct) score++;
         else lives--;
@@ -198,12 +210,16 @@ function lanternGame(root, questions) {
         if (!correct) target.dataset.result = 'bad';
         feedback.dataset.result = correct ? 'good' : 'bad';
         feedback.textContent = (correct ? 'Поймал! ' : 'Минус жизнь. ') + explanation;
-        next.textContent = !lives || index + 1 === round.length ? 'Итог' : 'Дальше';
-        next.hidden = false;
-        next.focus({preventScroll:true});
+        if (correct) {
+          window.setTimeout(advance, 750);
+        } else {
+          next.textContent = !lives || index + 1 === round.length ? 'Итог' : 'Дальше';
+          next.hidden = false;
+          next.focus({preventScroll:true});
+        }
       };
     });
-    next.onclick = () => { index++; show(true); };
+    next.onclick = advance;
   }
 
   root.innerHTML = '<div class="festival-quiz"><h3>Гастроли: поймай фонарик</h3><p>По сцене движутся фонарики. Поймай тот, на котором верный перевод. У тебя три жизни и до восьми слов за игру.</p><button type="button" class="button small">Поднять занавес</button></div>';
