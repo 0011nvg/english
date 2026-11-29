@@ -49,24 +49,24 @@
 .festival-section h2 { color: var(--theatre); font-size: clamp(1.35rem, 4vw, 2.2rem); margin-bottom: .45rem; }
 .festival-section h3 { margin-top: .65rem; }
 .festival-section > p { max-width: 70ch; }
-.festival-quiz, .reading-block, .listening-block {
+.festival-quiz, .reading-block {
   min-width: 0; border: 1px solid #d9cde9; background: white; border-radius: 15px; padding: clamp(.85rem, 2vw, 1.35rem);
   margin: .75rem 0;
 }
-.festival-quiz h3, .listening-block h3 { margin-top: 0; }
+.festival-quiz h3 { margin-top: 0; }
 .quiz-count { color: #5e4980; font-size: .88rem; font-weight: 800; }
-.answer-row, .quiz-bottom, .scene-tabs, .speed-row, .card-phrases {
+.answer-row, .quiz-bottom, .scene-tabs {
   display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
 }
 .quiz-bottom { margin-top: .5rem; justify-content: space-between; }
-.answer, .scene-tab, .speed, .wrong-word, .term, .order-piece {
+.answer, .scene-tab, .wrong-word, .term, .order-piece {
   background: #f6f1fd; border: 1px solid #cabada; color: var(--theatre); border-radius: 10px;
   padding: .45rem .7rem; text-align: left; font-weight: 750;
 }
-.answer:hover, .scene-tab:hover, .speed:hover { background: #e8dcfb; }
+.answer:hover, .scene-tab:hover { background: #e8dcfb; }
 .answer.correct, [data-result="good"] { background: #def4e6; color: #144525; border-color: #77a98b; }
 .answer.incorrect, [data-result="bad"] { background: #ffe4ec; color: #811335; border-color: #d28ba4; }
-.scene-tab[aria-current="true"], .speed[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: white; }
+.scene-tab[aria-current="true"] { background: var(--violet); border-color: var(--violet); color: white; }
 .quiz-feedback, .field-feedback { margin: .6rem 0 0; border-radius: 8px; }
 .quiz-feedback:not(:empty) { padding: .55rem .65rem; border: 1px solid; }
 .word-deck {
@@ -97,10 +97,6 @@
 .match-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .5rem; margin: .6rem 0; }
 .match-grid label { display: grid; gap: .2rem; padding: .5rem; border-radius: 8px; border: 1px solid #ded1ed; }
 .match-grid label > span:first-child { font-weight: 800; }
-.audio-clips { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
-.audio-clips audio { width: 100%; margin: .4rem 0; }
-.audio-clips .festival-quiz { background: #fbf8ff; }
-.speed { min-height: 2.1rem; padding: .2rem .55rem; }
 #speaking-deck, .poster-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
 .speaking-card ul { padding-left: 1.4rem; }
 .poster-grid article { background: var(--theatre); color: #fff; padding: .9rem; border-radius: 10px; }
@@ -121,7 +117,7 @@
   .ticket { min-height: 108px; padding: .65rem; gap: .22rem; width: 66%; }
   .ticket-top { top: .2rem; }
   .ticket-bottom { top: 2.3rem; }
-  .audio-clips, #speaking-deck, .card-studio { grid-template-columns: minmax(0,1fr); }
+  .card-studio { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 365px) {
   .festival-main { width: calc(100% - 1rem); }
@@ -242,19 +238,34 @@
 .card-builder { display: grid; gap: .35rem; min-width: 0; margin: .4rem 0; border: 1px solid #ddccab; border-radius: 11px; }
 .card-builder legend { padding: 0 .25rem; font-weight: 800; }
 .card-builder label:not(:first-of-type) { margin-top: .45rem; }
-.spotlight-stage {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: .45rem;
-  background: #182d28; border: 3px solid #264d42; border-radius: 12px; padding: .55rem;
+.case-object img.case-photo { aspect-ratio: auto; max-height: 18rem; object-fit: contain; background: #e8d4b3; }
+.case-answer { padding: .75rem; margin-top: .7rem; background: #f7f0df; border-radius: 10px; }
+.case-answer p { margin-bottom: .35rem; }
+.case-answer a { color: #214d42; font-weight: 750; text-underline-offset: .16em; }
+.case-answer .photo-credit { margin: .5rem 0 0; }
+.fix-hint { width: fit-content; margin: .3rem 0; padding: 0 .55rem; border-left: 2px solid #9dae88; }
+.fix-hint p, .fix-hint blockquote { margin: .25rem 0; }
+.fix-hint blockquote { padding: .3rem .55rem; border-radius: 5px; background: #eff4eb; }
+.lantern-hud { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .65rem; font-weight: 800; }
+.lantern-field {
+  margin: .55rem 0; padding: .45rem .55rem; background: #192437; border: 3px solid #59414a; border-radius: 13px;
 }
-.ray {
-  border: 1px solid #e8cc8c; border-radius: 9px;
-  min-height: 6rem; position: relative; isolation: isolate; padding: .4rem; overflow-wrap: anywhere;
-  background: radial-gradient(ellipse at 50% 0,#f6d485,#ffefd0 84%); color: #382c15;
-  font-weight: 800;
+.lantern-lane { padding: .32rem 0; min-height: 3.5rem; }
+.lantern-lane + .lantern-lane { border-top: 1px solid #e5c0a140; }
+.lantern {
+  display: block; min-height: 2.6rem; width: 50%; padding: .4rem; border-radius: 22px 22px 15px 15px;
+  background: #ffe6a1; border: 2px solid #fcbd65; color: #3a281b; font-weight: 800;
+  overflow-wrap: anywhere; box-shadow: 0 0 13px #f6cc727a;
+  animation: lantern-cross 6.5s ease-in-out infinite alternate;
 }
-.ray:hover, .ray:focus-visible { box-shadow: inset 0 0 0 3px #957426; }
-.ray[data-result="good"] { background: #adf4bb; color: #143922; }
-.ray[data-result="bad"] { background: #f7a5a9; color: #52152b; }
-@media (max-width: 420px) {
-  .ray { font-size: .86rem; }
+.lantern-lane:nth-child(2) .lantern { animation-direction: alternate-reverse; animation-duration: 8s; }
+.lantern-lane:nth-child(3) .lantern { animation-delay: -3s; }
+.lantern:hover, .lantern:focus-visible, .is-still .lantern, .finished .lantern { animation-play-state: paused; }
+.lantern[data-result="good"] { background: #b7efbc; color: #183b22; border-color: #77b886; box-shadow: 0 0 17px #89ed92b0; }
+.lantern[data-result="bad"] { background: #edb1b5; color: #641b29; border-color: #cb787f; }
+.round-next { margin-top: .5rem; }
+@keyframes lantern-cross { from { transform: translateX(1%); } to { transform: translateX(99%); } }
+@media (prefers-reduced-motion: reduce) {
+  .lantern { animation: none; }
+  .motion-toggle { display: none; }
 }

@@ -9,11 +9,16 @@ export function mountPostcards(root, cards) {
     }
     const card = cards[current];
     root.innerHTML = `<div class="case-file">
-      <div class="case-object"><img src="art/${card.art}.webp" width="502" height="333" alt=""><b lang="en">${card.object}</b></div>
+      <div class="case-object"><img class="${card.photo ? 'case-photo' : ''}" src="art/${card.art}.webp" width="502" height="333" alt="${card.photoAlt ?? ''}"><b lang="en">${card.object}</b></div>
       <div class="case-content"><h3 tabindex="-1">Открытка ${current + 1} из ${cards.length}</h3>
       <p lang="en">${card.clue}</p><details><summary>Подсказка</summary><p>${card.hint}</p></details>
       <div class="answer-row" lang="en">${card.options.map((country, index) => `<button type="button" class="answer" data-country="${index}">${country}</button>`).join('')}</div>
-      <p class="quiz-feedback" role="status"></p><button type="button" class="button small" data-next hidden>${current + 1 === cards.length ? 'Закрыть дело' : 'Следующая улика'}</button></div></div>`;
+      <p class="quiz-feedback" role="status"></p>
+      <article class="case-answer" hidden><p>${card.story}</p>
+        <a href="${card.article}" target="_blank" rel="noopener">${card.source}</a>
+        ${card.photo ? `<p class="small photo-credit">Фото · <a href="${card.photo}" target="_blank" rel="noopener">${card.credit}</a>${card.license ? ` · <a href="${card.license}" target="_blank" rel="noopener">CC BY-SA 2.0</a>` : ''}</p>` : ''}
+      </article>
+      <button type="button" class="button small" data-next hidden>${current + 1 === cards.length ? 'Закрыть дело' : 'Следующая улика'}</button></div></div>`;
     if (focus) root.querySelector('h3').focus();
     const options = [...root.querySelectorAll('[data-country]')];
     const feedback = root.querySelector('[role="status"]');
@@ -29,6 +34,7 @@ export function mountPostcards(root, cards) {
         feedback.textContent = correct ? card.reveal : 'Этот адрес не подошёл. Сверься с уликой или открой подсказку.';
         if (correct) {
           options.forEach(button => button.setAttribute('aria-disabled', 'true'));
+          root.querySelector('.case-answer').hidden = false;
           next.hidden = false;
         }
       };
@@ -58,7 +64,7 @@ export function mountWordGames(menu, board, words, choiceQuiz) {
     ['Выбери перевод', root => choiceQuiz(root, translate, 'ru')],
     ['Верно или нет', root => choiceQuiz(root, check, 'ru')],
     ['Соедини пары', root => pairGame(root, words)],
-    ['Поймай луч', root => spotlightGame(root, translate)]
+    ['Гастроли: поймай фонарик', root => lanternGame(root, translate)]
   ];
   menu.innerHTML = games.map(([label]) => `<button type="button" class="scene-tab">${label}</button>`).join('');
   const buttons = [...menu.children];
@@ -127,10 +133,14 @@ function pairGame(root, words) {
   show(false);
 }
 
-function spotlightGame(root, questions) {
+function lanternGame(root, questions) {
   let deck = [];
+  let round = [];
   let index = 0;
-  let hits = 0;
+  let score = 0;
+  let lives = 3;
+  let still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function newRound() {
     if (!deck.length) {
       deck = [...questions];
@@ -139,50 +149,63 @@ function spotlightGame(root, questions) {
         [deck[i], deck[j]] = [deck[j], deck[i]];
       }
     }
-    const round = deck.splice(0, 10);
-    index = 0;
-    hits = 0;
-    function show(focus) {
-      root.className = 'festival-quiz spotlight-game';
-      if (index === round.length) {
-        root.innerHTML = `<h3 tabindex="-1">Попадания с первого раза · ${hits} из ${round.length}</h3><button type="button" class="button small">Следующий раунд</button>`;
-        root.querySelector('h3').focus();
-        root.querySelector('button').onclick = () => { newRound(); root.querySelector('h3').focus(); };
-        return;
-      }
-      const [word, options, key, explanation] = round[index];
-      root.innerHTML = `<p class="quiz-count">Мишень ${index + 1} из ${round.length} · попаданий ${hits}</p>
-        <h3 tabindex="-1" lang="en">${word}</h3>
-        <p>Щёлкни по прожектору с верным переводом.</p>
-        <div class="spotlight-stage">${options.map((meaning, i) => `<button type="button" class="ray" data-ray="${i}">${meaning}</button>`).join('')}</div>
-        <p class="quiz-feedback" role="status"></p>
-        <button type="button" class="button small" hidden data-next>${index + 1 === round.length ? 'Итог' : 'Следующая мишень'}</button>`;
-      if (focus) root.querySelector('h3').focus({preventScroll:true});
-      const rays = [...root.querySelectorAll('.ray')];
-      const feedback = root.querySelector('[role="status"]');
-      const next = root.querySelector('[data-next]');
-      let missed = false;
-      rays.forEach((ray, i) => {
-        ray.onclick = () => {
-          if (!next.hidden || ray.getAttribute('aria-disabled') === 'true') return;
-          const correct = i === key;
-          ray.setAttribute('aria-disabled', 'true');
-          ray.dataset.result = correct ? 'good' : 'bad';
-          feedback.dataset.result = correct ? 'good' : 'bad';
-          if (correct) {
-            if (!missed) hits++;
-            feedback.textContent = 'Попадание! ' + explanation;
-            next.hidden = false;
-          } else {
-            missed = true;
-            feedback.textContent = 'Мимо! Попробуй другой прожектор.';
-          }
-        };
-      });
-      next.onclick = () => { index++; show(true); };
-    }
-    show(false);
+    round = deck.splice(0, 8);
+    index = score = 0;
+    lives = 3;
+    show(true);
   }
-  root.innerHTML = '<div class="festival-quiz"><h3>Поймай луч</h3><p>За раунд будет до десяти слов. За верный ответ с первой попытки получаешь попадание.</p><button type="button" class="button small">Включить прожекторы</button></div>';
-  root.querySelector('button').onclick = () => { newRound(); root.querySelector('h3').focus(); };
+
+  function show(focus) {
+    root.className = 'festival-quiz lantern-game';
+    if (!lives || index === round.length) {
+      root.innerHTML = `<h3 tabindex="-1">${lives ? 'Финал гастролей' : 'Фонарики погасли'}</h3><p>Поймано: ${score} из ${round.length}.</p>
+        <button type="button" class="button small">Новый раунд</button>`;
+      root.querySelector('button').onclick = newRound;
+      root.querySelector('h3').focus({preventScroll:true});
+      return;
+    }
+
+    const [word, options, key, explanation] = round[index];
+    root.innerHTML = `<div class="lantern-hud"><span>Раунд ${index + 1} из ${round.length}</span>
+      <span>Поймано: <b data-score>${score}</b></span><span>Жизни: <b data-lives>${lives}</b></span></div>
+      <h3 tabindex="-1" lang="en">${word}</h3>
+      <button type="button" class="button secondary small motion-toggle" aria-pressed="${still}">Остановить движение</button>
+      <div class="lantern-field ${still ? 'is-still' : ''}">${options.map((answer, i) => `<div class="lantern-lane">
+        <button type="button" class="lantern" data-lantern="${i}">${answer}</button></div>`).join('')}</div>
+      <p class="quiz-feedback" role="status"></p><button type="button" class="button small round-next" hidden>Дальше</button>`;
+    if (focus) root.querySelector('h3').focus({preventScroll:true});
+    const field = root.querySelector('.lantern-field');
+    const toggle = root.querySelector('.motion-toggle');
+    toggle.onclick = () => {
+      still = !still;
+      field.classList.toggle('is-still', still);
+      toggle.setAttribute('aria-pressed', String(still));
+    };
+    const next = root.querySelector('.round-next');
+    const feedback = root.querySelector('[role="status"]');
+    const targets = [...root.querySelectorAll('.lantern')];
+    targets.forEach((target, i) => {
+      target.onclick = () => {
+        if (!next.hidden) return;
+        const correct = i === key;
+        if (correct) score++;
+        else lives--;
+        root.querySelector('[data-score]').textContent = score;
+        root.querySelector('[data-lives]').textContent = lives;
+        field.classList.add('finished');
+        targets.forEach(button => button.setAttribute('aria-disabled', 'true'));
+        targets[key].dataset.result = 'good';
+        if (!correct) target.dataset.result = 'bad';
+        feedback.dataset.result = correct ? 'good' : 'bad';
+        feedback.textContent = (correct ? 'Поймал! ' : 'Минус жизнь. ') + explanation;
+        next.textContent = !lives || index + 1 === round.length ? 'Итог' : 'Дальше';
+        next.hidden = false;
+        next.focus({preventScroll:true});
+      };
+    });
+    next.onclick = () => { index++; show(true); };
+  }
+
+  root.innerHTML = '<div class="festival-quiz"><h3>Гастроли: поймай фонарик</h3><p>По сцене движутся фонарики. Поймай тот, на котором верный перевод. У тебя три жизни и до восьми слов за игру.</p><button type="button" class="button small">Поднять занавес</button></div>';
+  root.querySelector('button').onclick = newRound;
 }

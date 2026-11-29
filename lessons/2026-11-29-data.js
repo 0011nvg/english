@@ -1,8 +1,50 @@
 export const world = [
-  {art:'cake', object:'A cake for Mum', clue:'This cake has fruit in it. Some families have it on Mothering Sunday.', hint:'Mothering Sunday — так называют День матери в этой стране. Её столица — Лондон.', options:['Mexico','England','Thailand'], key:1, reveal:'England. Этот фруктовый пирог называют simnel cake. Его пекут к весеннему празднику Mothering Sunday.'},
-  {art:'queen', object:'The Queen’s birthday', clue:'Queen Sirikit’s birthday is on 12 August. It is Mother’s Day, too!', hint:'Праздник совпадает с днём рождения королевы. Столица этой страны — Бангкок.', options:['Thailand','Russia','England'], key:0, reveal:'Thailand. 12 августа — сразу две даты: день рождения королевы Сирикит и День матери.'},
-  {art:'newspaper', object:'A note for mums', clue:'A newspaper helped start Mother’s Day here in 1922. It is always on 10 May.', hint:'Newspaper — газета. Здесь говорят по-испански. Столица — Мехико.', options:['Russia','Thailand','Mexico'], key:2, reveal:'Mexico. Идею праздника поддержала газета Excélsior. Даже если 10 мая выпадает на понедельник, дату не переносят.'},
-  {art:'calendar', object:'Two matching dates', clue:'It is the last Sunday in November. Look! 29 November in 1998 and in 2026.', hint:'Это последнее воскресенье ноября. Посмотри на дату нашего урока!', options:['England','Russia','Mexico'], key:1, reveal:'Russia. День матери каждый год выпадает на последнее воскресенье ноября. В 1998 и 2026 годах совпало даже число — 29.'}
+  {
+    art:'photo-cake', photoAlt:'Фруктовый пирог с круглыми шариками из марципана', object:'A cake for Mum',
+    clue:'Look at the little balls on this cake. They’re made of marzipan. This cake is a Mothering Sunday tradition.',
+    hint:'Mothering Sunday — весенний праздник. Столица страны — Лондон.',
+    options:['Mexico','England','Thailand'], key:1,
+    reveal:'England · Пирог с марципановыми шариками',
+    story:'Этот пирог называется simnel cake. Внутри у него сухофрукты и слой марципана. Ещё один слой марципана кладут сверху и украшают шариками. Такой пирог связан с весенним праздником Mothering Sunday.',
+    article:'https://www.churchofengland.org/stories-and-features/mothering-sunday-what-are-its-origins-church#:~:text=Simnel%20Cake',
+    source:'Church of England · раздел Simnel Cake',
+    photo:'https://commons.wikimedia.org/wiki/File:Simnel_cake_(13966418899).jpg',
+    credit:'James Petts · уменьшено', license:'https://creativecommons.org/licenses/by-sa/2.0/'
+  },
+  {
+    art:'photo-queen', photoAlt:'Чёрно-белая фотография королевы в шляпе и с жемчужным ожерельем', object:'The Queen’s birthday',
+    clue:'This is Queen Sirikit. Her birthday is on 12 August. It’s Mother’s Day, too!',
+    hint:'День матери здесь отмечают в день рождения королевы. Столица страны — Бангкок.',
+    options:['Thailand','Russia','England'], key:0,
+    reveal:'Thailand · Два повода для одной даты',
+    story:'12 августа в Таиланде отмечают День матери и день рождения королевы Сирикит. На фотографии сама Сирикит. Снимок сделан в 1960 году, во время её визита в Нидерланды.',
+    article:'https://newyork.thaiembassy.org/en/content/august-12-2026-on-the-auspicious-occasion-of-the-b',
+    source:'Генконсульство Таиланда · 12 августа',
+    photo:'https://commons.wikimedia.org/wiki/File:Queen_Sirikit_1960.jpg',
+    credit:'Harry Pot / Anefo / Nationaal Archief · CC0'
+  },
+  {
+    art:'photo-newspaper', photoAlt:'Архивная фотография здания газеты Excélsior', object:'A newspaper’s idea',
+    clue:'This is an old newspaper office. The newspaper helped start Mother’s Day here. The date is always 10 May.',
+    hint:'Газета писала по-испански. Столица страны — Мехико.',
+    options:['Russia','Thailand','Mexico'], key:2,
+    reveal:'Mexico · Идея из газеты',
+    story:'В 1922 году редактор газеты Excélsior предложил отмечать День матери по всей стране. На фото — старое здание редакции. И даже если 10 мая выпадает на понедельник, праздник всё равно отмечают 10 мая.',
+    article:'https://unamglobal.unam.mx/global_revista/dia-de-las-madres-origenes-y-significado/',
+    source:'UNAM Global · история 10 мая',
+    photo:'https://commons.wikimedia.org/wiki/File:Antiguo_edificio_de_Exc%C3%A9lsior_en_la_calle_Nuevo_M%C3%A9xico,_Ciudad_de_M%C3%A9xico_(~1920).jpg',
+    credit:'Архив Casasola / INAH · общественное достояние'
+  },
+  {
+    art:'calendar', object:'Two matching dates',
+    clue:'Mother’s Day is on the last Sunday in November. In 1998 and 2026, that was 29 November.',
+    hint:'Посмотри на дату нашего урока.',
+    options:['England','Russia','Mexico'], key:1,
+    reveal:'Russia · Даты совпали',
+    story:'В России День матери отмечают в последнее воскресенье ноября. Число обычно меняется. В 1998 году, когда праздник отметили впервые по всей стране, и в 2026 году выпало 29 ноября.',
+    article:'https://www.consultant.ru/document/cons_doc_LAW_118978/',
+    source:'Указ о Дне матери · правило даты'
+  }
 ];
 
 export const words = [
@@ -17,11 +59,8 @@ export const words = [
   ['fierce eyes', 'свирепые глаза', 'The mask had fierce eyes.'],
   ['leap', 'прыгать высоко', 'The dancers leap into the air.'],
   ['drums and pipes', 'барабаны и дудки', 'The musicians play drums and pipes.'],
-  ['brave hero', 'храбрый герой', 'The young soldier is the brave hero.'],
   ['win tickets', 'выиграть билеты', 'Olga and Mathew win tickets to a dance festival.'],
   ['international', 'международный', 'Dancers come to the international festival from many countries.'],
-  ['ballet', 'балет', 'The Nutcracker is a ballet with music by Tchaikovsky.'],
-  ['toy soldier', 'игрушечный солдатик', 'Clara’s present looks like a toy soldier.'],
   ['at midnight', 'в полночь', 'The Mouse King appears at midnight.'],
   ['army', 'армия, войско', 'The king has an army of giant mice.'],
   ['giant', 'огромный, гигантский', 'Giant mice run into the room.'],
@@ -30,77 +69,20 @@ export const words = [
   ['disappear', 'исчезать', 'The dancers disappear and Clara is home again.'],
   ['silent', 'тихий, беззвучный', 'The streets are silent after the show.'],
   ['performer', 'артист, исполнитель', 'All the performers in the first dance are women.'],
-  ['umbrella', 'зонт', 'A dancer holds an umbrella.'],
   ['evil king', 'злой король', 'The dancer in black and gold plays an evil king.'],
-  ['mask', 'маска', 'The king wears a mask with fierce eyes.'],
   ['brilliant', 'великолепный', 'Mathew describes the dancers as brilliant.'],
-  ['dance festival', 'танцевальный фестиваль'],
-  ['write about', 'писать о чём-либо'],
-  ['project', 'проект'],
   ['wait for the start', 'ждать начала'],
-  ['a girl called Clara', 'девочка по имени Клара'],
-  ['family party', 'семейный праздник'],
-  ['present', 'подарок'],
   ['look like', 'выглядеть как'],
-  ['go to bed', 'ложиться спать'],
-  ['get up', 'вставать с кровати'],
   ['suddenly', 'вдруг'],
-  ['strange', 'странный'],
-  ['happen', 'случаться'],
-  ['huge', 'огромный'],
   ['appear', 'появляться'],
-  ['mice', 'мыши'],
   ['attack', 'нападать'],
-  ['join the battle', 'вступить в битву'],
-  ['fight', 'сражаться'],
   ['defeat', 'побеждать противника'],
-  ['prince', 'принц'],
-  ['Land of Snow', 'Страна снегов'],
-  ['Land of Sweets', 'Страна сладостей'],
-  ['around the world', 'со всего мира'],
-  ['hold', 'держать в руках'],
-  ['dream', 'сон, сновидение'],
   ['exciting', 'захватывающий'],
-  ['go outside', 'выйти на улицу'],
-  ['seem', 'казаться'],
   ['perform', 'выступать на сцене'],
-  ['often', 'часто'],
-  ['usually', 'обычно'],
   ['either … or …', 'либо … либо …'],
-  ['tell a story', 'рассказывать историю'],
   ['character', 'персонаж'],
-  ['soldier', 'солдат'],
-  ['brave', 'смелый'],
-  ['evil', 'злой'],
-  ['scary', 'страшный'],
-  ['musician', 'музыкант'],
-  ['into the air', 'в воздух'],
   ['poster', 'афиша'],
-  ['theatre', 'театр'],
-  ['won', 'выиграли'],
-  ['began', 'началось'],
-  ['wore', 'носил на себе'],
-  ['leapt', 'подпрыгнули'],
-  ['told a story', 'рассказал историю'],
-  ['came alive', 'ожил'],
-  ['felt happy', 'почувствовала себя счастливой'],
-  ['drum', 'барабан'],
-  ['pipe', 'дудка'],
-  ['kill', 'убивать'],
-  ['die', 'умирать'],
-  ['finish', 'заканчиваться'],
-  ['young', 'молодой'],
-  ['strong', 'сильный'],
-  ['afternoon', 'время после полудня'],
-  ['evening', 'вечер'],
-  ['show', 'представление'],
-  ['dancer', 'танцор'],
-  ['country', 'страна'],
-  ['back home', 'снова дома'],
-  ['in the air', 'в воздухе'],
-  ['black and gold', 'чёрный с золотым'],
-  ['in the evening', 'вечером'],
-  ['wait for', 'ждать кого-либо или чего-либо']
+  ['told a story', 'рассказал историю']
 ];
 
 export const scenes = [
@@ -108,7 +90,7 @@ export const scenes = [
     title: 'Olga at the ballet',
     art: 'theatre',
     support: 'Ольга и Мэтью выиграли билеты. Во вторник Ольга увидела балет. Откуда приехала труппа?',
-    text: 'Olga and Mathew [won tickets|выиграли билеты] to an [international dance festival|международный фестиваль танца]. It had dancers from forty-two countries. On Tuesday, Olga went to see The Nutcracker, a ballet [performed|исполненный] by dancers from Moscow. She read the [programme|программка спектакля] before the show [began|началось].',
+    text: 'Olga and Mathew [won tickets|выиграли билеты] to an [international|международный] dance festival. It had dancers from forty-two countries. On Tuesday, Olga went to see The Nutcracker, a ballet [performed|исполненный] by dancers from Moscow. She read the [programme|программка спектакля] before the show began.',
     clue: 'В каком предложении говорится, откуда приехали артисты балета?',
     check: ['Where were the dancers from?', ['Tokyo', 'Moscow', 'St Petersburg'], 1, 'The ballet dancers at this festival were from Moscow.']
   },
@@ -116,7 +98,7 @@ export const scenes = [
     title: 'Clara’s midnight battle',
     art: 'mouse-king',
     support: 'Клара получила игрушку. Ночью появился Мышиный король. Кто пришёл на помощь?',
-    text: 'At a [family party|семейном празднике], Clara got a [wooden nutcracker|деревянный щелкунчик]. It looked like a toy soldier. After the party, Clara could not sleep. She found her toy at [midnight|в полночь]. A huge Mouse King appeared with an [army|войском] of [giant|гигантских] mice. They [attacked|напали на] Clara. The nutcracker [came alive|ожил] and [protected|защитил] her. The toy soldiers joined the [battle|битва], and the nutcracker [defeated|победил] the Mouse King.',
+    text: 'At a family party, Clara got a [wooden nutcracker|деревянный щелкунчик]. It looked like a toy soldier. After the party, Clara could not sleep. She found her toy [at midnight|в полночь]. A huge Mouse King [appeared|появился] with an [army|войском] of [giant|гигантских] mice. They [attacked|напали на] Clara. The nutcracker [came alive|ожил] and [protected|защитил] her. The toy soldiers joined the [battle|битва], and the nutcracker [defeated|победил] the Mouse King.',
     clue: 'Найди фразу, где обычная игрушка превращается в живого защитника.',
     check: ['What did the toy do?', ['It disappeared.', 'It broke.', 'It came alive.'], 2, 'It came alive and protected Clara.']
   },
@@ -124,7 +106,7 @@ export const scenes = [
     title: 'Snow, sweets and a surprise',
     art: 'snow',
     support: 'Щелкунчик стал принцем и отправился с Кларой в путешествие. Проследи, в каком порядке они посетили две волшебные страны.',
-    text: 'The nutcracker became a [prince|принцем]. He took Clara to the Land of Snow, then to the Land of Sweets. They watched Spanish, Chinese, Arabian and Russian dances. When the dancers [disappeared|исчезли], Clara was back home with her toy. It was a [dream|сон]. Olga loved the exciting story, the fight and the [graceful|грациозные] dancers. Olga felt happy when the ballet finished. Outside, the streets were [silent|тихие] and [gloomy|мрачные]. The ballet felt like a dream to her, too.',
+    text: 'The nutcracker [became|превратился в] a prince. He took Clara to the Land of Snow, then to the Land of Sweets. They watched Spanish, Chinese, Arabian and Russian dances. When the dancers [disappeared|исчезли], Clara was back home with her toy. It was a dream. Olga loved the [exciting|захватывающий] story, the fight and the [graceful|грациозные] dancers. Olga felt happy when the ballet finished. Outside, the streets were [silent|тихие] and [gloomy|мрачные]. The ballet felt like a dream to her, too.',
     clue: 'Назови три вещи, которые понравились Ольге. Найди их рядом в тексте.',
     check: ['Where did Clara go first?', ['To the Land of Snow', 'To the Land of Sweets', 'To the theatre'], 0, 'The Land of Snow comes before the Land of Sweets.']
   },
@@ -132,7 +114,7 @@ export const scenes = [
     title: 'Fans, masks and a brave soldier',
     art: 'fan',
     support: 'Мэтью описывает первый и последний японские танцы. Обрати внимание, где появляется король.',
-    text: 'On Wednesday [afternoon|днём] Mathew saw dancers from Japan. In the first dance all the [performers|исполнители] were women. Dancers in old Japanese dances often hold a [fan|веер] or an [umbrella|зонт]. Only men perform some dances. The last dance told a story about a [brave|храбрый] soldier and an [evil|злой] king. The king wore a black and gold [costume|сценический костюм] and a [mask|маску] with [fierce eyes|свирепые глаза]. Mathew thought he looked scary.',
+    text: 'On Wednesday afternoon Mathew saw dancers from Japan. In the first dance all the [performers|исполнители] were women. Dancers in old Japanese dances often hold [either|в паре с or: «либо … либо …»] a [fan|веер] or an umbrella. Only men [perform|исполняют] some dances. The last dance told a story about a brave soldier and an [evil king|злой король]. The king [wore|на нём был] a black and gold [costume|сценический костюм] and a mask with [fierce eyes|свирепые глаза]. Mathew thought he looked scary.',
     clue: 'Сравни первый и последний танец. Где появляется злой король?',
     check: ['Which dance was about the king?', ['The first dance', 'The last dance', 'The ballet'], 1, 'The story about the two characters was in the last Japanese dance.']
   },
@@ -140,7 +122,7 @@ export const scenes = [
     title: 'Mathew hears drums',
     art: 'dabke',
     support: 'Мэтью описывает, что он услышал и увидел на выступлении. Найди в тексте названия инструментов.',
-    text: 'On Wednesday evening Mathew watched a group of brilliant dancers from Palestine. [Musicians|музыканты] played [drums and pipes|барабаны и дудки]. The dances were fast, and the men [leapt|подпрыгивали] high into the air. Mathew thought the dances were exciting. The [poster|афиша] for the show names the New Theatre.',
+    text: 'On Wednesday evening Mathew watched a group of [brilliant|великолепных] dancers from Palestine. Musicians played [drums and pipes|барабаны и дудки]. The dances were fast, and the men [leapt|подпрыгивали] high into the air. Mathew thought the dances were exciting. The [poster|афиша] for the show names the New Theatre.',
     clue: 'Найди одну деталь, которую можно услышать, и одну, которую можно увидеть.',
     check: ['What instruments did Mathew hear?', ['Trumpets and drums', 'Violins and pipes', 'Drums and pipes'], 2, 'The Palestinian musicians played drums and pipes.']
   }
@@ -158,6 +140,18 @@ export const corrections = [
   ['The musicians played trumpets and pipes.', 'trumpets', ['violins', 'bells', 'drums'], 2]
 ];
 
+export const correctionHints = [
+  ['Из какого города приехали артисты?', 'The dancers were from Moscow.'],
+  ['Что подарили Кларе? Оно только похоже на солдатика.', 'It was a big wooden nutcracker. It looked like a toy soldier.'],
+  ['Кто был в армии Мышиного короля?', 'A huge Mouse King appeared with an army of giant mice.'],
+  ['Кем стал Щелкунчик после битвы?', 'The nutcracker became a prince.'],
+  ['Куда принц отвёл Клару сначала?', 'He took Clara to the Land of Snow.'],
+  ['Мэтью видел танцоров из Японии днём или вечером?', 'On Wednesday afternoon Mathew saw dancers from Japan.'],
+  ['В каком танце появился король?', 'The last dance told a story about a brave soldier and an evil king.'],
+  ['Маска показалась Мэтью смешной или страшной?', 'Mathew thought he looked scary.'],
+  ['Какие два инструмента услышал Мэтью?', 'Musicians played drums and pipes.']
+];
+
 export const adjectives = [
   ['Russia', ['Japanese', 'Russian', 'Chinese'], 1], ['Arabia', ['Arabian', 'Spanish', 'Palestinian'], 0],
   ['England', ['Arabian', 'Russian', 'English'], 2], ['Spain', ['English', 'Spanish', 'Japanese'], 1],
@@ -171,31 +165,6 @@ export const pairs = [
   ['gloomy', ['streets', 'nutcracker', 'eyes', 'king', 'hero'], 0],
   ['brave', ['streets', 'nutcracker', 'eyes', 'king', 'hero'], 4],
   ['wooden', ['streets', 'nutcracker', 'eyes', 'king', 'hero'], 1]
-];
-
-export const clips = [
-  {
-    title: 'Festival announcement', file: '2026-11-29-festival.mp3',
-    transcript: 'Good afternoon, everyone! Please check your festival tickets. You can see The Nutcracker at six thirty in the City Theatre. If you want to see the Japanese dancers, go to the small hall at five. Look out for the dancer with a red fan. At eight, head to the New Theatre for a Palestinian dance show. Listen for the drums and pipes. Enjoy the festival!',
-    questions: [
-      ['What is this recording for?', ['To tell Clara’s whole story', 'To give visitors show times and places', 'To sell musical instruments'], 1, 'The speaker tells festival visitors what to see, when and where.'],
-      ['Where and when is The Nutcracker?', ['City Theatre, six thirty', 'Small hall, five', 'New Theatre, eight'], 0, 'Listen for “six thirty in the City Theatre”.'],
-      ['What should you look for at the Japanese show?', ['A black mask', 'A blue umbrella', 'A red fan'], 2, 'The announcement says “a red fan”.'],
-      ['What time is the Palestinian show?', ['Five', 'Eight', 'Six thirty'], 1, 'The show in the New Theatre starts at eight.'],
-      ['What can you hear at the last show?', ['A piano', 'Violins', 'Drums and pipes'], 2, 'Listen for “drums and pipes”.']
-    ]
-  },
-  {
-    title: 'A note from the theatre archive', file: '2026-11-29-archive.mp3',
-    transcript: 'Here is a clue from the theatre archive. The first performance of The Nutcracker was in eighteen ninety-two. It was at the Mariinsky Theatre in Saint Petersburg. Pyotr Tchaikovsky wrote the music. The ballet was based on an older story by E. T. A. Hoffmann. In the textbook, the dancers in Olga’s show come from Moscow. That is a festival performance, many years after the first one.',
-    questions: [
-      ['Where did the first performance take place?', ['Moscow', 'London', 'Saint Petersburg'], 2, 'The premiere was at the Mariinsky Theatre in Saint Petersburg.'],
-      ['Who wrote the ballet music?', ['Pyotr Tchaikovsky', 'E. T. A. Hoffmann', 'The Mouse King'], 0, 'Tchaikovsky wrote the music. Hoffmann wrote the earlier story.'],
-      ['Which year do you hear?', ['1882', '1892', '1928'], 1, 'Eighteen ninety-two is 1892.'],
-      ['Who wrote the older story?', ['E. T. A. Hoffmann', 'Olga', 'Pyotr Tchaikovsky'], 0, 'Listen for “an older story by E. T. A. Hoffmann”.'],
-      ['Where are Olga’s dancers from?', ['London', 'Saint Petersburg', 'Moscow'], 2, 'Olga’s dancers are from Moscow. The first show was in Saint Petersburg.']
-    ]
-  }
 ];
 
 export const posterChecks = [

@@ -1,5 +1,5 @@
-import {world, words, scenes, corrections, adjectives, pairs, clips, posterChecks, evidence} from './2026-11-29-data.js?v=4';
-import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=3';
+import {world, words, scenes, corrections, correctionHints, adjectives, pairs, posterChecks, evidence} from './2026-11-29-data.js?v=5';
+import {mountPostcards, mountWordGames} from './2026-11-29-games.js?v=4';
 import {drawLandscape, landscapes} from './2026-11-29-card.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -183,6 +183,7 @@ const fixRoot = $('#text-corrections');
 fixRoot.innerHTML = '<ol class="fix-list"></ol>';
 const fixList = $('.fix-list', fixRoot);
 corrections.forEach(([sentence, target, options, correct], index) => {
+  const [hint, excerpt] = correctionHints[index];
   const start = sentence.indexOf(target);
   const before = sentence.slice(0, start).trim();
   const after = sentence.slice(start + target.length);
@@ -194,6 +195,8 @@ corrections.forEach(([sentence, target, options, correct], index) => {
   }).join('');
   fixList.insertAdjacentHTML('beforeend', `<li>
     <span class="fix-tokens" lang="en">${buttons}</span>
+    <details class="fix-hint"><summary>Подсказка к предложению ${index + 1}</summary><p>${escape(hint)}</p>
+      <blockquote lang="en">${escape(excerpt)}</blockquote></details>
     <label class="sr-only" for="fix-${index}">Подбери замену к заданию ${index + 1}</label>
     <select lang="en" id="fix-${index}" hidden><option value="">Choose a word</option>
       ${options.map((option, choice) => `<option value="${choice}">${escape(option)}</option>`).join('')}
@@ -262,32 +265,6 @@ function matchWords(root, rows) {
 
 matchWords($('#country-adjectives'), adjectives);
 matchWords($('#matching-pairs'), pairs);
-
-const audioRoot = $('#audio-clips');
-audioRoot.innerHTML = clips.map((clip, index) => `<article class="listening-block">
-  <h3 lang="en">${escape(clip.title)}</h3>
-  <p>${index === 0 ? 'Учебное объявление. У представлений в этой записи своё расписание.' : 'Историческая справка. Поймай год, город и имя композитора.'}</p>
-  <audio controls preload="metadata" src="../assets/audio/${clip.file}" aria-label="${escape(clip.title)}">
-    <a href="../assets/audio/${clip.file}">Открыть MP3</a>
-  </audio>
-  <div class="speed-row" role="group" aria-label="Скорость записи">
-    <button type="button" class="speed" data-speed=".8" aria-pressed="false">0.8×</button>
-    <button type="button" class="speed" data-speed="1" aria-pressed="true">1×</button>
-  </div>
-  <div class="audio-quiz"></div>
-  <details class="festival-details"><summary>Текст записи</summary><p lang="en">${escape(clip.transcript)}</p></details>
-</article>`).join('');
-const players = $$('audio', audioRoot);
-$$('.listening-block', audioRoot).forEach((block, index) => {
-  choiceQuiz($('.audio-quiz', block), clips[index].questions);
-  const audio = players[index];
-  const speeds = $$('.speed', block);
-  audio.addEventListener('play', () => players.filter(player => player !== audio).forEach(player => player.pause()));
-  audio.addEventListener('ratechange', () => speeds.forEach(button => {
-    button.setAttribute('aria-pressed', String(Number(button.dataset.speed) === audio.playbackRate));
-  }));
-  speeds.forEach(button => button.addEventListener('click', () => { audio.playbackRate = Number(button.dataset.speed); }));
-});
 
 const form = $('#card-form');
 const message = $('#card-message');
@@ -387,7 +364,6 @@ drawCard();
 const route = $$('.festival-route a');
 const stages = route.map(link => document.querySelector(link.hash));
 const controls = $('#lesson-controls');
-let activeStage = -1;
 
 function showStage() {
   const nextStage = route.findIndex(link => link.hash === window.location.hash);
@@ -397,8 +373,6 @@ function showStage() {
     if (i === index) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
   });
-  if (activeStage !== index) players.forEach(player => player.pause());
-  activeStage = index;
   controls.innerHTML = `<a class="button secondary" href="${index === 0 ? '#work' : route[index - 1].hash}">${index === 0 ? 'К началу' : 'Назад'}</a>
     <span>Этап ${index + 1} из ${stages.length}</span>
     <a class="button" href="${index === stages.length - 1 ? '../#5/learn' : route[index + 1].hash}">${index === stages.length - 1 ? 'К Unit 5' : route[index + 1].textContent}</a>`;
