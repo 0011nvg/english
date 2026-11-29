@@ -177,26 +177,32 @@
 
       <article class="homework-step">
         <h3>Первая страница <span lang="en">Writing preparation</span></h3>
+        <p lang="en"><strong>Write and draw a poster for a play you know. Write the name of the play here.</strong></p>
         <p>На длинной строке наверху напиши <strong lang="en">The Nutcracker</strong>. Затем заполни рамку афиши сверху вниз по стрелкам.</p>
+        <details class="festival-details">
+          <summary>Другие варианты из тетради</summary>
+          <p lang="en">or you may choose one of these:</p>
+          <ul lang="en"><li>Red Riding Hood</li><li>Jack and the Beanstalk</li><li>Androcles and the Lion</li></ul>
+        </details>
         <ol class="homework-cues" aria-label="Что вписать в рамку афиши">
-          <li><label for="hw-group">Название труппы. Выбери для первой строки.</label>
+          <li><label for="hw-group"><strong lang="en">Write the name of the theatre group.</strong><br>Название труппы. Выбери для первой строки.</label>
             <select lang="en" aria-label="Название труппы. Выбери для первой строки." id="hw-group" data-cover-source><option value="">Choose</option><option>Winter Stars Theatre Group</option><option>Snow Team Theatre Group</option><option>Little Stars Theatre Group</option></select>
             
           </li>
-          <li><strong>Название спектакля.</strong> На второй строке напиши <span lang="en">The Nutcracker</span>.</li>
-          <li><label for="hw-picture">Рисунок. Выбери, что нарисовать в большом поле.</label>
+          <li><strong lang="en">Write the title of the play.</strong><br>На второй строке напиши <span lang="en">The Nutcracker</span>.</li>
+          <li><label for="hw-picture"><strong lang="en">Draw or write your ideas for the illustration.</strong><br>Выбери, что нарисовать или какую идею записать в большом поле.</label>
             <select lang="en" aria-label="Рисунок. Выбери, что нарисовать в большом поле." id="hw-picture"><option value="">Choose</option><option>The Nutcracker by the tree</option><option>Clara in the snow</option><option>The Mouse King with a crown</option></select>
             
           </li>
-          <li><label for="hw-place">Место. Выбери для первой строки под рисунком.</label>
+          <li><label for="hw-place"><strong lang="en">Think of a place</strong><br>Выбери место для первой строки под рисунком.</label>
             <select lang="en" aria-label="Место. Выбери для первой строки под рисунком." id="hw-place" data-cover-source><option value="">Choose</option><option>City Theatre</option><option>School Hall</option><option>Park Theatre</option></select>
             
           </li>
-          <li><label for="hw-time">День, дата и время. Выбери для следующей строки.</label>
+          <li><label for="hw-time"><strong lang="en">Choose a day, date and time.</strong><br>Выбери день, дату и время для следующей строки.</label>
             <select lang="en" aria-label="День, дата и время. Выбери для следующей строки." id="hw-time" data-cover-source><option value="">Choose</option><option>Saturday 12 December at 5 p.m.</option><option>Sunday 13 December at 3 p.m.</option><option>Saturday 19 December at 4 p.m.</option></select>
             
           </li>
-          <li><label for="hw-tickets">Билеты. Выбери для последней строки.</label>
+          <li><label for="hw-tickets"><strong lang="en">Write where you can get tickets.</strong><br>Выбери, где взять билеты, и впиши в последнюю строку.</label>
             <select lang="en" aria-label="Билеты. Выбери для последней строки." id="hw-tickets"><option value="">Choose</option><option>Tickets online</option><option>Tickets at the door</option><option>Tickets at the box office</option></select>
             <p class="small"><span lang="en">At the door</span> — у входа. <span lang="en">At the box office</span> — в кассе.</p>
           </li>
@@ -205,7 +211,7 @@
 
       <article class="homework-step">
         <h3>Вторая страница <span lang="en">Composition practice</span></h3>
-        <h4>1. Обложка программки</h4>
+        <h4 lang="en">1. Draw and write the front cover of your play programme.</h4>
         <p>В верхней рамке напиши <strong lang="en">The Nutcracker</strong>, а под ним — <strong lang="en">Programme</strong>. В центре сделай выбранный рисунок. Под ним можешь подписать труппу, место и время с афиши.</p>
         <label for="hw-cover-picture">Что нарисуешь на обложке?</label>
         <select lang="en" aria-label="Что нарисуешь на обложке?" id="hw-cover-picture"><option value="">Choose</option><option>Clara with a toy</option><option>The Nutcracker and the Mouse King</option><option>A tree and some snow</option></select>
@@ -215,9 +221,10 @@
           <output id="hw-cover-place" lang="en"></output>
           <output id="hw-cover-time" lang="en"></output>
         </div>
-        <h4>2. Внутри программки</h4>
+        <h4 lang="en">2. Write the inside of the programme.</h4>
         <div class="homework-inside">
           <div>
+            <p lang="en"><strong>Write a few sentences about the story.</strong></p>
             <p><strong>Внизу слева — история.</strong> Выбери слово в каждом предложении. Проверь себя и перепиши пять предложений на длинные строки.</p>
             <div class="homework-copy" lang="en">
               <p>Clara gets a <select lang="en" aria-label="Sentence 1" data-answer="toy"><option value="">…</option><option>cake</option><option>toy</option><option>book</option></select> for Christmas.</p>
@@ -230,7 +237,9 @@
             <p id="hw-story-feedback" role="status"></p>
           </div>
           <div>
-            <p><strong>Внизу справа — таблица.</strong> В каждой строке выбери героя слева и имя исполнителя справа. Перепиши три пары в такие же колонки в тетради.</p>
+            <p><strong>Внизу справа — таблица.</strong></p>
+            <p><strong lang="en">List the characters.</strong><br>Выбери героя для левой колонки каждой строки.</p>
+            <p><strong lang="en">Think of names for the performers.</strong><br>Выбери имя для правой колонки на той же строке. Перепиши три пары в тетрадь.</p>
             <table class="homework-cast" lang="en">
               <thead><tr><th scope="col">Character</th><th scope="col">Performer</th></tr></thead>
               <tbody>
