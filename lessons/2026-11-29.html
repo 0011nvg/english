@@ -10,6 +10,19 @@
   <link rel="stylesheet" href="../styles.css?v=7">
   <link rel="stylesheet" href="2026-11-29.css?v=8">
   <script type="module" src="2026-11-29.js?v=6"></script>
+  <style>
+    #homework select { max-width: 100%; min-height: 2.25rem; padding: .2rem; border: 1px solid #a4b6aa; border-radius: 6px; color: #20342d; background: white; }
+    #homework .homework-cues li { margin-bottom: .65rem; }
+    #homework .homework-cues select { display: block; margin-top: .18rem; }
+    #homework .homework-cast { table-layout: fixed; }
+    #homework .homework-cast select { width: 100%; }
+    #homework .homework-copy p { margin-bottom: .35rem; }
+    #hw-cover-info { margin-block: .6rem; }
+    #hw-cover-info output { display: block; }
+    #hw-cover-info output[hidden] { display: none; }
+    #hw-check-story { margin-top: .65rem; }
+    #hw-story-feedback { margin-top: .35rem; }
+  </style>
 </head>
 <body class="festival">
   <a class="skip" href="#work">К заданиям</a>
@@ -160,66 +173,115 @@
     <section id="homework" class="festival-section homework" aria-labelledby="homework-title">
       <p class="festival-kicker">Домашнее задание · Unit 5 · 29.11.2026</p>
       <h2 id="homework-title" lang="en">The Nutcracker · Poster &amp; Programme</h2>
-      <p>Заполни обе страницы рабочей тетради по порядку. Английские фразы ниже можно переписать. Данные о показе и имена исполнителей придуманы для задания.</p>
+      <p>Сначала выбери варианты на сайте. Затем заполни обе страницы рабочей тетради и сделай рисунки. Данные о показе и имена исполнителей придуманы для задания.</p>
 
       <article class="homework-step">
         <h3>Первая страница <span lang="en">Writing preparation</span></h3>
-        <p>На длинной строке вверху страницы напиши название спектакля <strong lang="en">The Nutcracker</strong>. Затем заполни рамку афиши сверху вниз по стрелкам.</p>
-        <div class="homework-poster">
-          <ol class="homework-cues" aria-label="Что вписать в рамку афиши">
-            <li><strong>Название труппы.</strong> В первой строке напиши <span lang="en">The Winter Stars Theatre Group</span>.</li>
-            <li><strong>Название спектакля.</strong> Во второй строке напиши <span lang="en">The Nutcracker</span>.</li>
-            <li><strong>Рисунок.</strong> В большом поле нарисуй Щелкунчика под ёлкой. Если хочешь сначала записать идею, напиши <span lang="en">The Nutcracker under a Christmas tree</span>.</li>
-            <li><strong>Место.</strong> На первой строке под рисунком напиши <span lang="en">City Theatre</span>.</li>
-            <li><strong>День недели, дата и время.</strong> На следующей строке напиши <span lang="en">Saturday 12 December at 5 p.m.</span></li>
-            <li><strong>Где взять билеты.</strong> На последней строке напиши <span lang="en">Tickets at the theatre box office</span>. <span lang="en">Box office</span> — театральная касса.</li>
-          </ol>
-          <div class="homework-model" lang="en" aria-label="Образец афиши">
-            <p>The Winter Stars Theatre Group</p>
-            <p class="homework-title">The Nutcracker</p>
-            <img src="art/theatre.webp" alt="Деревянный Щелкунчик на сцене" width="502" height="333" loading="lazy">
-            <p><strong>City Theatre</strong><br>Saturday 12 December at 5 p.m.<br>Tickets at the theatre box office</p>
-          </div>
-        </div>
+        <p>На длинной строке наверху напиши <strong lang="en">The Nutcracker</strong>. Затем заполни рамку афиши сверху вниз по стрелкам.</p>
+        <ol class="homework-cues" aria-label="Что вписать в рамку афиши">
+          <li><label for="hw-group">Название труппы. Выбери для первой строки.</label>
+            <select lang="en" aria-label="Название труппы. Выбери для первой строки." id="hw-group" data-cover-source><option value="">Choose</option><option>Winter Stars Theatre Group</option><option>Snow Team Theatre Group</option><option>Little Stars Theatre Group</option></select>
+            
+          </li>
+          <li><strong>Название спектакля.</strong> На второй строке напиши <span lang="en">The Nutcracker</span>.</li>
+          <li><label for="hw-picture">Рисунок. Выбери, что нарисовать в большом поле.</label>
+            <select lang="en" aria-label="Рисунок. Выбери, что нарисовать в большом поле." id="hw-picture"><option value="">Choose</option><option>The Nutcracker by the tree</option><option>Clara in the snow</option><option>The Mouse King with a crown</option></select>
+            
+          </li>
+          <li><label for="hw-place">Место. Выбери для первой строки под рисунком.</label>
+            <select lang="en" aria-label="Место. Выбери для первой строки под рисунком." id="hw-place" data-cover-source><option value="">Choose</option><option>City Theatre</option><option>School Hall</option><option>Park Theatre</option></select>
+            
+          </li>
+          <li><label for="hw-time">День, дата и время. Выбери для следующей строки.</label>
+            <select lang="en" aria-label="День, дата и время. Выбери для следующей строки." id="hw-time" data-cover-source><option value="">Choose</option><option>Saturday 12 December at 5 p.m.</option><option>Sunday 13 December at 3 p.m.</option><option>Saturday 19 December at 4 p.m.</option></select>
+            
+          </li>
+          <li><label for="hw-tickets">Билеты. Выбери для последней строки.</label>
+            <select lang="en" aria-label="Билеты. Выбери для последней строки." id="hw-tickets"><option value="">Choose</option><option>Tickets online</option><option>Tickets at the door</option><option>Tickets at the box office</option></select>
+            <p class="small"><span lang="en">At the door</span> — у входа. <span lang="en">At the box office</span> — в кассе.</p>
+          </li>
+        </ol>
       </article>
 
       <article class="homework-step">
         <h3>Вторая страница <span lang="en">Composition practice</span></h3>
         <h4>1. Обложка программки</h4>
-        <p>В верхней рамке напиши название, под ним — <span lang="en">Programme</span>. В середине нарисуй Щелкунчика или Клару, а под рисунком подпиши название труппы.</p>
-        <div class="homework-copy" lang="en">
-          <strong>The Nutcracker</strong><br>Programme<br>The Winter Stars Theatre Group
+        <p>В верхней рамке напиши <strong lang="en">The Nutcracker</strong>, а под ним — <strong lang="en">Programme</strong>. В центре сделай выбранный рисунок. Под ним можешь подписать труппу, место и время с афиши.</p>
+        <label for="hw-cover-picture">Что нарисуешь на обложке?</label>
+        <select lang="en" aria-label="Что нарисуешь на обложке?" id="hw-cover-picture"><option value="">Choose</option><option>Clara with a toy</option><option>The Nutcracker and the Mouse King</option><option>A tree and some snow</option></select>
+        <div id="hw-cover-info" class="homework-copy" hidden>
+          <p>Твой выбор с афиши</p>
+          <output id="hw-cover-group" lang="en"></output>
+          <output id="hw-cover-place" lang="en"></output>
+          <output id="hw-cover-time" lang="en"></output>
         </div>
         <h4>2. Внутри программки</h4>
         <div class="homework-inside">
           <div>
-            <p><strong>Внизу слева — история.</strong> На длинных строках запиши пять предложений о сюжете. Вставь слова <strong lang="en">nutcracker</strong> и <strong lang="en">prince</strong> вместо пропусков.</p>
-            <p class="homework-copy" lang="en">Clara gets a wooden <strong>_____</strong> for Christmas. At night, it comes to life. The Nutcracker helps Clara when the Mouse King attacks. Then the Nutcracker becomes a <strong>_____</strong>. They go to the Land of Snow.</p>
-            <details class="festival-details">
-              <summary>Проверь пропуски</summary>
-              <p lang="en">1. nutcracker<br>2. prince</p>
-            </details>
+            <p><strong>Внизу слева — история.</strong> Выбери слово в каждом предложении. Проверь себя и перепиши пять предложений на длинные строки.</p>
+            <div class="homework-copy" lang="en">
+              <p>Clara gets a <select lang="en" aria-label="Sentence 1" data-answer="toy"><option value="">…</option><option>cake</option><option>toy</option><option>book</option></select> for Christmas.</p>
+              <p>It is a <select lang="en" aria-label="Sentence 2" data-answer="nutcracker"><option value="">…</option><option>train</option><option>doll</option><option>nutcracker</option></select>.</p>
+              <p>At <select lang="en" aria-label="Sentence 3" data-answer="night"><option value="">…</option><option>night</option><option>lunch</option><option>school</option></select>, it comes to life.</p>
+              <p>The Nutcracker helps <select lang="en" aria-label="Sentence 4" data-answer="Clara"><option value="">…</option><option>Emma</option><option>Clara</option><option>Anna</option></select>.</p>
+              <p>Then he is a <select lang="en" aria-label="Sentence 5" data-answer="prince"><option value="">…</option><option>teacher</option><option>doctor</option><option>prince</option></select>.</p>
+            </div>
+            <button type="button" class="button secondary" id="hw-check-story">Проверить рассказ</button>
+            <p id="hw-story-feedback" role="status"></p>
           </div>
           <div>
-            <p><strong>Внизу справа — таблица.</strong> Заполни обе колонки. Слева запиши героя (<span lang="en">Character</span>), справа на той же строке — имя исполнителя (<span lang="en">Performer</span>). Перенеси три пары из образца.</p>
-            <table class="homework-cast" lang="en" aria-label="Образец заполнения таблицы">
+            <p><strong>Внизу справа — таблица.</strong> В каждой строке выбери героя слева и имя исполнителя справа. Перепиши три пары в такие же колонки в тетради.</p>
+            <table class="homework-cast" lang="en">
               <thead><tr><th scope="col">Character</th><th scope="col">Performer</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Clara</th><td>Emma Brown</td></tr>
-                <tr><th scope="row">The Nutcracker / The Prince</th><td>Oliver Green</td></tr>
-                <tr><th scope="row">The Mouse King</th><td>Jack Wilson</td></tr>
+                <tr><td><select lang="en" aria-label="Character 1" ><option value="">Choose</option><option>Clara</option><option>The Snow Queen</option></select></td><td><select lang="en" aria-label="Performer 1" ><option value="">Choose</option><option>Emma Brown</option><option>Anna Green</option></select></td></tr>
+                <tr><td><select lang="en" aria-label="Character 2" ><option value="">Choose</option><option>The Nutcracker</option><option>A Toy Soldier</option></select></td><td><select lang="en" aria-label="Performer 2" ><option value="">Choose</option><option>Oliver White</option><option>Sam Hill</option></select></td></tr>
+                <tr><td><select lang="en" aria-label="Character 3" ><option value="">Choose</option><option>The Mouse King</option><option>A Mouse</option></select></td><td><select lang="en" aria-label="Performer 3" ><option value="">Choose</option><option>Jack Wilson</option><option>Tom Wood</option></select></td></tr>
               </tbody>
             </table>
-            <p class="small">Щелкунчик и Принц — один герой до и после превращения. Для него нужна одна строка.</p>
+            <p class="small"><span lang="en">Character</span> — герой. <span lang="en">Performer</span> — исполнитель.</p>
           </div>
         </div>
       </article>
-      <p class="homework-check"><strong>Проверь перед сдачей.</strong> На первой странице заполнены все строки афиши и есть рисунок. На второй странице готовы обложка, пять предложений о сюжете и три строки таблицы.</p>
+      <p class="homework-check"><strong>Проверь тетрадь.</strong> Готовы афиша, обложка, пять предложений и три строки в таблице.</p>
     </section>
     <nav id="lesson-controls" class="lesson-controls" aria-label="Продолжить урок"></nav>
   </main>
   <footer class="festival-footer">
     <a href="../#5/learn">English World 4 · Unit 5</a><a href="#work">К началу урока</a>
   </footer>
+  <script type="module">
+    const homework = document.getElementById('homework');
+    const posterChoices = [...homework.querySelectorAll('[data-cover-source]')];
+    const coverInfo = document.getElementById('hw-cover-info');
+
+    function updateCover() {
+      for (const choice of posterChoices) {
+        const line = document.getElementById(choice.id.replace('hw-', 'hw-cover-'));
+        line.value = choice.value;
+        line.hidden = !choice.value;
+      }
+      coverInfo.hidden = !posterChoices.some(choice => choice.value);
+    }
+
+    posterChoices.forEach(choice => choice.addEventListener('change', updateCover));
+    updateCover();
+
+    const storyChoices = [...homework.querySelectorAll('[data-answer]')];
+    const feedback = document.getElementById('hw-story-feedback');
+    document.getElementById('hw-check-story').addEventListener('click', () => {
+      const missing = storyChoices.findIndex(choice => !choice.value);
+      if (missing >= 0) {
+        feedback.textContent = 'Выбери слово в предложении №' + (missing + 1) + '.';
+        storyChoices[missing].focus();
+        return;
+      }
+      const wrong = storyChoices.flatMap((choice, index) => choice.value === choice.dataset.answer ? [] : [index + 1]);
+      feedback.textContent = wrong.length
+        ? 'Попробуй ещё раз. Номера предложений для проверки — ' + wrong.join(', ') + '.'
+        : 'Все пять предложений верны! Перепиши их в тетрадь.';
+    });
+    storyChoices.forEach(choice => choice.addEventListener('change', () => { feedback.textContent = ''; }));
+  </script>
 </body>
 </html>
