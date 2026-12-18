@@ -65,3 +65,98 @@ const draft=$('#draft');function count(){return draft.value.trim().split(/\s+/).
 $('#check').onclick=()=>{if(m.questions){if(Object.keys(chosen).length!==m.questions.length){announce('Answer every question first.');return}let correct=0;m.questions.forEach((v,n)=>{const ok=chosen[n]===v.a;if(ok)correct++;const b=$('[data-q="'+n+'"][data-a="'+chosen[n]+'"]');b.classList.add(ok?'correct':'wrong');$('[data-feedback="'+n+'"]').textContent=(ok?'✓ ':'Try again. ')+v.e});if(correct===m.questions.length)complete();else announce(correct+' / '+m.questions.length+' correct. Read the feedback and try again.')}else{if(draft&&(count()<35||count()>60)){announce('Please write 35–60 words before marking the task.');return}if(!$$('[data-self]').every(c=>c.checked)){announce('Complete the practice and check each item first.');return}complete()}};
 $('#lesson').showModal();$('#lesson').scrollTop=0;chime()}
 $$('[data-open]').forEach(b=>b.onclick=()=>open(+b.dataset.open));$('#close').onclick=()=>$('#lesson').close();$('#lesson').addEventListener('close',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();lastFocus?.focus();active=-1});sync();
+/* Christmas Studio: active learning and evidence, no third-party tracking. */
+function installStudio(){
+const extraKey='english-christmas-studio-v1';
+let studio={level:'A1',games:{},evidence:{},notes:{},reflection:{},ratings:{},attempts:{}};
+try{Object.assign(studio,JSON.parse(localStorage.getItem(extraKey)||'{}'))}catch{}
+const persist=()=>{try{localStorage.setItem(extraKey,JSON.stringify(studio))}catch{}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mix=a=>a.map(v=>({v,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.v);
+const routes=['The gift list','The workshop clock','The lost scarf','The radio timetable','The sound studio','The café challenge','The winter cinema','The invitation studio'];
+const hints=[
+'Use the picture and translation. Say the English word aloud before choosing.',
+'Every year = habit; right now = happening now. Use am/is/are + -ing.',
+'Find the sentence in the story that proves your choice.',
+'Listen twice; write the time as numbers, e.g. 4:00.',
+'Put your tongue lightly between your teeth; use voice for /ð/.',
+'Can I have …, please? How much is …? Here you are.',
+'Use the source transcript if needed. Some people celebrate other festivals.',
+'Dear …, Let’s meet at … . We can … . Right now I am … . Best wishes, …'
+];
+const stretch=[
+'Describe a gift without naming it. Ask a partner to guess.',
+'Describe two contrasting actions without using the model.',
+'Explain why the visitor’s action is kind. Give a detail as evidence.',
+'Plan the visit in order and explain why you need a warm coat.',
+'Record a sentence with both sounds and listen for the difference.',
+'Make a second order with a different budget; explain your choice.',
+'Compare a tradition from the clip with a winter tradition familiar to you.',
+'Add a reason for your suggestion and a question for your friend.'
+];
+const ui=document.createElement('section');ui.className='studio-toolbar';ui.innerHTML='<div><p class="kicker">CHOOSE YOUR ROUTE</p><h2>Make the town your own</h2><p>Одна миссия — два уровня поддержки. Выбирай маршрут, а не количество звёзд.</p></div><div class="level-picker" role="group" aria-label="Уровень"><button data-level="A1">A1 · With help</button><button data-level="A2">A2 · Challenge</button></div><button id="openPortfolio" class="audio">✦ My learning passport</button>';
+$('.journey').before(ui);
+const report=document.createElement('dialog');report.id='passport';report.setAttribute('aria-labelledby','passportTitle');report.innerHTML='<div class="dialog-top"><span>LEARNING PASSPORT</span><button id="closePassport" aria-label="Закрыть">✕</button></div><div class="passport-body"></div>';document.body.append(report);
+function levelSync(){ $$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===studio.level))); }
+$$('[data-level]').forEach(b=>b.onclick=()=>{studio.level=b.dataset.level;persist();levelSync();chime()});levelSync();
+function doneGame(i,detail){studio.games[i]=true;studio.evidence[i]=detail;persist();const n=$('#gameFeedback');if(n)n.textContent='✦ Mission evidence collected!';chime(true)}
+function gameBox(i){return '<section class="studio-game" aria-labelledby="gameTitle"><p class="kicker">INTERACTIVE MISSION / 0'+(i+1)+'</p><h3 id="gameTitle">'+routes[i]+'</h3><div class="route-support"><b>'+ (studio.level==='A1'?'A1 · Support':'A2 · Challenge')+'</b><p>'+ (studio.level==='A1'?hints[i]:stretch[i])+'</p></div><div id="gameContent"></div><p id="gameFeedback" role="status">'+(studio.games[i]?'✦ Evidence already collected. You can practise again.':'')+'</p></section>'}
+function buildGame(i){const c=$('#gameContent'),feedback=$('#gameFeedback');if(!c)return;
+function say(t){feedback.textContent=t}
+function choices(items,fn){c.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>fn(+b.dataset.choice,b))}
+if(i===0){
+const list=[['wreath','венок','❋'],['candle','свеча','♨'],['bauble','ёлочный шар','●'],['gift','подарок','✦'],['stocking','носок','♬'],['gingerbread','пряник','☆']];
+const required=studio.level==='A1'?[0,2,3]:[1,4,5];let selected=new Set();
+c.innerHTML='<p>Collect exactly these three items: <b>'+required.map(n=>list[n][0]).join(' · ')+'</b>.</p><div class="shop-grid">'+mix(list.map((w,j)=>({w,j}))).map(({w,j})=>'<button class="shop-item" data-choice="'+j+'" aria-pressed="false"><span class="shop-symbol">'+w[2]+'</span><span>'+ (studio.level==='A1'?w[1]:w[1])+'</span></button>').join('')+'</div><button class="primary" id="gameCheck">Check my basket</button>';
+choices(list,(j,b)=>{if(selected.has(j))selected.delete(j);else selected.add(j);b.setAttribute('aria-pressed',String(selected.has(j)));chime()});
+$('#gameCheck').onclick=()=>selected.size===3&&required.every(n=>selected.has(n))?doneGame(i,required.map(n=>list[n][0]).join(', ')):say('Check the shopping list again. Choose exactly three items.');
+}else if(i===1){
+const lines=['we decorate the tree','she makes gingerbread','they are wrapping gifts','he is hanging a wreath','it is snowing','we drink hot chocolate'];const correct=[0,0,1,1,1,0];let answers={};
+c.innerHTML='<p>Sort the actions by time. Click the clock for each phrase.</p>'+lines.map((l,j)=>'<div class="sort-row"><span>'+l+'</span><div><button data-sort="'+j+'" data-value="0" aria-pressed="false">Every year</button><button data-sort="'+j+'" data-value="1" aria-pressed="false">Right now</button></div></div>').join('')+'<button id="gameCheck" class="primary">Check the clocks</button>';
+c.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const j=+b.dataset.sort;answers[j]=+b.dataset.value;c.querySelectorAll('[data-sort="'+j+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('#gameCheck').onclick=()=>{let n=correct.filter((v,j)=>answers[j]===v).length;n===6?doneGame(i,'6/6 time categories'):say(n+' of 6 correct. Check verb forms.')};
+}else if(i===2){
+const clues=['The visitor leaves a red scarf on a chair.','The lights are shining in Christmas Town.','The librarian finds it and puts a note on the door.','Mr Green is making gingerbread.','He buys two gingerbread cookies for the librarian.'];let selected=new Set();
+c.innerHTML='<p>Detective mission: choose the three clues that show what was lost, how it was found, and how the visitor said thank you.</p><div class="clue-list">'+clues.map((x,j)=>'<button class="option" data-choice="'+j+'" aria-pressed="false">'+x+'</button>').join('')+'</div><button id="gameCheck" class="primary">Solve the mystery</button>';
+choices(clues,(j,b)=>{selected.has(j)?selected.delete(j):selected.add(j);b.setAttribute('aria-pressed',String(selected.has(j)))});
+$('#gameCheck').onclick=()=>selected.size===3&&[0,2,4].every(n=>selected.has(n))?doneGame(i,'Scarf → librarian’s note → cookies'):say('Choose only the clues that explain the problem, solution and thank-you.');
+}else if(i===3){
+c.innerHTML='<p>Turn on the radio. Fill in the visitor’s timetable from what you hear.</p><div class="radio-dial"><button id="radioPlay" class="primary">◉ Tune in · listen</button><span class="radio-wave" aria-hidden="true">▂ ▄ ▆ ▃ ▇ ▄ ▂</span></div><label>Market opens <input id="marketTime" type="text" inputmode="numeric" placeholder="h:mm"></label><label>Concert starts <input id="concertTime" type="text" inputmode="numeric" placeholder="h:mm"></label><label>Bring <select id="bringItem"><option value="">Choose</option><option value="book">a book</option><option value="coat">a warm coat</option><option value="gift">a gift</option></select></label><button class="primary" id="gameCheck">Save my itinerary</button>';
+$('#radioPlay').onclick=()=>speak(listening,studio.level==='A1'?.83:.98);
+const time=v=>v.trim().replace(/^0/,'').replace('.',':');
+$('#gameCheck').onclick=()=>['4:00','16:00','4','16'].includes(time($('#marketTime').value))&&['5:30','17:30'].includes(time($('#concertTime').value))&&$('#bringItem').value==='coat'?doneGame(i,'Market 4 pm; concert 5:30 pm; warm coat'):say('Listen again. Check both times and what to bring.');
+}else if(i===4){
+let recorder=null,stream=null,parts=[],url=null;const phrase='Thank you for this lovely present. I think the tree looks beautiful.';
+c.innerHTML='<p class="practice-line">'+phrase+'</p><button class="audio" id="modelVoice">♫ Hear the model</button><button class="audio" id="recordVoice">● Record my voice</button><button class="audio" id="stopVoice" disabled>■ Stop</button><div id="voiceResult"></div><label class="checkline"><input id="soundCheck" type="checkbox"> I repeated both sounds and listened to myself or asked a partner to listen.</label><button class="primary" id="gameCheck">Finish sound practice</button>';
+$('#modelVoice').onclick=()=>speak(phrase,.82);
+const cleanup=()=>{if(recorder&&recorder.state==='recording')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(url){URL.revokeObjectURL(url);url=null}};
+$('#lesson').addEventListener('close',cleanup,{once:true});
+$('#recordVoice').onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say('Recording is unavailable. Practise aloud with a partner instead.');return}try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('#lesson').open||active!==4){stream.getTracks().forEach(t=>t.stop());return}parts=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>parts.push(e.data);recorder.onstop=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(active!==4||!$('#voiceResult'))return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType||'audio/webm'}));const a=document.createElement('audio');a.controls=true;a.src=url;$('#voiceResult').replaceChildren(a);$('#recordVoice').disabled=false;$('#stopVoice').disabled=true;say('Listen to your recording. No audio is uploaded.')};recorder.start();$('#recordVoice').disabled=true;$('#stopVoice').disabled=false;say('Recording…');}catch{say('Microphone unavailable. Practise aloud with a partner instead.')}};
+$('#stopVoice').onclick=()=>{if(recorder?.state==='recording')recorder.stop()};
+$('#gameCheck').onclick=()=>$('#soundCheck').checked?doneGame(i,'Pronunciation self/partner practice'):say('Repeat the sentence and listen before marking practice.');
+}else if(i===5){
+let basket=[];const menu=[['Hot chocolate',3,'☕'],['Tea',2,'♨'],['Gingerbread',2,'☆'],['Cake',4,'◇']];const budget=studio.level==='A1'?6:5;
+c.innerHTML='<p>You have £'+budget+'. Order one drink and one snack. Say your order aloud before checking.</p><div class="shop-grid">'+menu.map((m,j)=>'<button data-choice="'+j+'" class="shop-item" aria-pressed="false"><span class="shop-symbol">'+m[2]+'</span>'+m[0]+' · £'+m[1]+'</button>').join('')+'</div><p id="bill">Total: £0</p><label for="orderText">Write the order you said</label><textarea id="orderText" placeholder="Can I have …, please?"></textarea><button class="primary" id="gameCheck">Place my order</button>';
+choices(menu,(j,b)=>{basket=basket.filter(n=>(n<2)!==(j<2));basket.push(j);c.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(basket.includes(+x.dataset.choice))));$('#bill').textContent='Total: £'+basket.reduce((s,n)=>s+menu[n][1],0)});
+$('#gameCheck').onclick=()=>{const total=basket.reduce((s,n)=>s+menu[n][1],0),v=$('#orderText').value.trim();if(basket.length!==2||total>budget){say('Choose one drink and one snack within budget.');return}if(v.split(/\s+/).length<5){say('Write your full polite order first.');return}doneGame(i,'£'+total+' · '+v+' (teacher/partner check)')};
+}else if(i===6){
+const cards=['Stockings','Christmas crackers','Australian Christmas'];let values={};const facts=['Gifts inside','Hats and jokes','Hot summer weather'];
+c.innerHTML='<p>After the source video, match each tradition to its detail. Then compare it with a celebration you know.</p>'+cards.map((v,j)=>'<label>'+v+'<select data-match="'+j+'"><option value="">Choose</option>'+mix(facts.map((t,n)=>({t,n}))).map(({t,n})=>'<option value="'+n+'">'+t+'</option>').join('')+'</select></label>').join('')+'<label for="compareTraditions">My comparison (one or two sentences)</label><textarea id="compareTraditions" placeholder="In the video … . In my family / country … ."></textarea><button class="primary" id="gameCheck">Collect my cinema ticket</button>';
+$('#gameCheck').onclick=()=>{if([...c.querySelectorAll('[data-match]')].every(x=>x.value===x.dataset.match)&&$('#compareTraditions').value.trim().split(/\s+/).length>=5)doneGame(i,$('#compareTraditions').value.trim()+' (teacher check)');else say('Match all three details and write your comparison.')};
+}else{
+c.innerHTML='<div class="postcard-preview"><span>CHRISTMAS TOWN · POST CARD</span><div class="postcard-art">✦ ❄ ✦</div><p id="postcardText">Your invitation will appear here.</p><small>WITH KINDNESS, FROM CHRISTMAS TOWN</small></div><button id="gameCheck" class="primary">Preview my invitation</button><button id="copyCard" class="audio">Copy my invitation</button>';
+const update=()=>{$('#postcardText').textContent=$('#draft').value.trim()||'Your invitation will appear here.'};
+update();$('#draft').addEventListener('input',update);$('#gameCheck').onclick=()=>{update();const v=$('#draft').value.trim();if(v.split(/\s+/).filter(Boolean).length<35){say('Write your invitation first: 35–60 words.');return}doneGame(i,v+' (teacher assessment pending)')};
+$('#copyCard').onclick=async()=>{try{await navigator.clipboard.writeText($('#draft').value);say('Invitation copied.')}catch{say('Copy the text directly from the writing field.')}};
+}
+}
+const oldOpen=open;
+open=function(i){oldOpen(i);const body=$('#lessonBody'),slot=document.createElement('div');slot.innerHTML=gameBox(i);const target= i===7?$('#check'):i===0?body.querySelector('h3'):i===6?body.querySelector('h3'):body.querySelector('h3');if(target)target.before(slot);else body.append(slot);buildGame(i);
+const check=$('#check'),original=check.onclick;check.onclick=()=>{studio.attempts[i]=(studio.attempts[i]||0)+1;persist();if(!studio.games[i]){announce('Complete the interactive mission first.');$('#gameTitle').scrollIntoView({block:'center',behavior:'smooth'});return}original()};
+if(studio.level==='A2'){const help=document.createElement('p');help.className='challenge-note';help.textContent='Challenge: '+stretch[i];body.append(help)}
+};
+function showPassport(){const d=report.querySelector('.passport-body');d.innerHTML='<p class="kicker">CAN-DO / EVIDENCE / REFLECTION</p><h2 id="passportTitle">My learning passport</h2><p>Звёзды — выполнение, а не оценка. Учитель оценивает самостоятельную речь и письмо отдельно.</p><div class="passport-list">'+modules.map((m,i)=>'<div><b>'+m.title+'</b><span>'+ (state.done.includes(i)?'★ Completed':studio.games[i]?'◐ Mission practised':'○ Not yet')+'</span><small>'+esc(studio.evidence[i]||'No evidence yet')+'</small><small>Checks: '+(studio.attempts[i]||0)+'</small></div>').join('')+'</div><h3>Exit ticket</h3><label>I can now …<textarea data-ref="can">'+esc(studio.reflection.can||'')+'</textarea></label><label>I still need to practise …<textarea data-ref="next">'+esc(studio.reflection.next||'')+'</textarea></label><details><summary>Teacher assessment · local only</summary><p>Enter 0–2 for each criterion after observing real performance. 0 = not yet, 1 = partly, 2 = achieved.</p>'+['Speaking: task and interaction','Speaking: intelligibility and language','Writing: task fulfilment','Writing: vocabulary','Writing: grammar','Writing: organisation and spelling'].map((v,j)=>'<label class="rating">'+v+'<select data-rating="'+j+'"><option value="">Not assessed</option>'+[0,1,2].map(n=>'<option value="'+n+'" '+(String(studio.ratings[j])===String(n)?'selected':'')+'>'+n+'</option>').join('')+'</select></label>').join('')+'<p>Запись оценок не защищена паролем; используйте на устройстве учителя или вместе с учеником.</p></details><button id="printPassport" class="primary">Print / save PDF</button><button id="resetStudio" class="audio">Reset passport</button>';
+d.querySelectorAll('[data-ref]').forEach(x=>x.oninput=()=>{studio.reflection[x.dataset.ref]=x.value;persist()});d.querySelectorAll('[data-rating]').forEach(x=>x.onchange=()=>{studio.ratings[x.dataset.rating]=x.value;persist()});$('#printPassport').onclick=()=>window.print();$('#resetStudio').onclick=()=>{if(confirm('Reset local passport, games and reflections?')){studio={level:'A1',games:{},evidence:{},notes:{},reflection:{},ratings:{},attempts:{}};persist();levelSync();report.close()}};report.showModal(); }
+$('#openPortfolio').onclick=showPassport;$('#closePassport').onclick=()=>report.close();
+}
+installStudio();
