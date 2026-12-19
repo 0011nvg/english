@@ -322,3 +322,26 @@ render();
  };
  render();
 })();
+
+
+/* Junior lesson 2 cards / v30 */
+(function(){
+ const baseHome=home,baseReset=resetAll;
+ function juniorSecondCard(route,level,title,description,asset){
+  let count=0;try{const x=JSON.parse(localStorage.getItem('christmas-junior-v1-'+(route==='first'?'first2':'grade32'))||'{}');count=Math.min(8,Array.isArray(x.done)?x.done.length:0)}catch(e){}
+  return '<article class="journey '+(route==='first'?'j0':'j2')+'"><div class="num">'+level+' <span>УРОК 02 · 60 МИН</span></div><div class="chapter-art"><img src="assets/junior/'+asset+'.webp" alt="" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center"></div><h2>'+title+'</h2><p>'+description+'</p><div class="mini-progress" aria-label="'+count+' из 8 этапов">'+Array.from({length:8},(_,i)=>'<i class="'+(i<count?'filled':'')+'"></i>').join('')+'</div><a class="primary" href="junior-lesson-2.html?route='+route+'&amp;v=30">'+(count===8?'Повторить урок →':count?'Продолжить урок →':'Начать урок →')+'</a></article>';
+ }
+ home=function(){
+  let markup=baseHome().replace('Five festive adventures in English.','Seven festive adventures in English.').replace('Пять рождественских уроков для разных уровней','Семь рождественских уроков для разных уровней').replace('3 × 45 + 2 × 60 МИН','3 × 45 + 4 × 60 МИН').replace('2 урока · 60 мин','4 урока · 60 мин');
+  const second=juniorSecondCard('first','PRE-A1','Ginger’s Snowman Mission','Зимние слова, звуки, зарядка, конструктор снеговика, короткая история и игры.','snowman')+juniorSecondCard('grade3','GRADE 3','Keks and the Winter Café','Меню, аудирование, новая история, like / likes, кафе и открытка.','hero-grade3');
+  const end='</div><div class="sectionhead"><h2>Christmas · A2–B1</h2>';
+  if(markup.includes(end))markup=markup.replace(end,second+end);
+  return markup;
+ };
+ resetAll=function(){
+  if(!confirm('Сбросить все семь уроков Winter Club на этом устройстве? Ответы, звёзды и открытки будут удалены. Основной курс English не изменится.'))return;
+  screen='home';state.done={};state.recap={};state.work={};state.profile={};state.answers={};state.optionOrders={};state.name='';state.lesson=0;state.step=0;resetTask();
+  try{for(const r of ['first','grade3','first2','grade32'])localStorage.removeItem('christmas-junior-v1-'+r)}catch(e){}save();render();
+ };
+ render();
+})();
