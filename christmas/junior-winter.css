@@ -65,3 +65,39 @@ body{min-width:0}header{flex-wrap:wrap}header a.brand{text-decoration:none}.juni
 @media(min-width:900px){.arcade-picture-match{max-width:720px;margin:auto}.memory-board{padding-top:90px;min-height:700px}.memory-row{gap:18px}.memory-ornaments{gap:17px}.memory-small{gap:24px}.memory-small .memory-ball{width:116px}.memory-board:has(.memory-small){min-height:620px}}
 @media(max-width:600px){#arcadeContent .arcade-board{padding:10px}.arcade-picture-match{gap:7px}.arcade-picture-match .arcade-tile{min-height:72px;padding:4px}.arcade-picture-match .arcade-art{width:62px;height:62px}.arcade-picture-match .word-tile{font-size:1rem;gap:5px}.winter-spell .arcade-art{height:125px}.memory-board{padding:60px 4px 40px;min-height:420px}.memory-ornaments{gap:12px}.memory-row{gap:6px}.memory-ball,.memory-small .memory-ball{width:clamp(49px,17vw,80px);padding:3px}.memory-label{font-size:clamp(.56rem,2.45vw,.84rem)}.memory-small{gap:16px}.memory-stats{gap:6px;font-size:.75rem}.memory-stats span{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.memory-ball.revealed{animation:none}.arcade-picture-match .arcade-tile,.memory-ball{transition:none}}
+
+/* Winter Club v22 — realistic Memory Tree and photographic glass ornaments */
+#arcadeContent .memory-board{position:relative;container-type:inline-size;width:min(100%,720px);max-width:720px;aspect-ratio:4/5;min-height:0;height:auto;padding:0;overflow:hidden;border:1px solid #365f8b;border-radius:20px;background:#102d53;box-shadow:0 10px 24px #102e562e}
+#arcadeContent .memory-board:before,#arcadeContent .memory-snowbank{display:none}
+#arcadeContent .memory-tree-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;z-index:1}
+#arcadeContent .memory-ornaments{position:absolute;inset:0;margin:0;width:100%;height:100%;display:block;z-index:3;gap:0}
+#arcadeContent .memory-row{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:2.6%;transform:translateY(-50%)}
+#arcadeContent .memory-row:nth-child(1){top:24%}
+#arcadeContent .memory-row:nth-child(2){top:36%}
+#arcadeContent .memory-row:nth-child(3){top:48%}
+#arcadeContent .memory-row:nth-child(4){top:60%}
+#arcadeContent .memory-row:nth-child(5){top:72%;transform:translate(-1.5%,-50%)}
+#arcadeContent .memory-small .memory-row:nth-child(1){top:27%}
+#arcadeContent .memory-small .memory-row:nth-child(2){top:41%}
+#arcadeContent .memory-small .memory-row:nth-child(3){top:55%}
+#arcadeContent .memory-small .memory-row:nth-child(4){top:69%}
+#arcadeContent .memory-ball{width:13.6%;max-width:116px;min-width:0;height:auto;aspect-ratio:1;padding:4%;padding:5px;border:0;border-radius:50%;background-size:100% 100%;background-repeat:no-repeat;background-position:center;overflow:visible;box-shadow:0 7px 12px #00101d9c;filter:drop-shadow(0 1px 2px #07152170);isolation:isolate}
+#arcadeContent .memory-small .memory-ball{width:15.5%;max-width:124px}
+#arcadeContent .memory-ball.ruby:not(.revealed):not(.found){background-image:url('assets/junior/memory-ball-ruby-v22.webp')}
+#arcadeContent .memory-ball.gold:not(.revealed):not(.found){background-image:url('assets/junior/memory-ball-gold-v22.webp')}
+#arcadeContent .memory-ball.ice:not(.revealed):not(.found){background-image:url('assets/junior/memory-ball-ice-v22.webp')}
+#arcadeContent .memory-ball.violet:not(.revealed):not(.found){background-image:url('assets/junior/memory-ball-violet-v22.webp')}
+#arcadeContent .memory-ball.teal:not(.revealed):not(.found){background-image:url('assets/junior/memory-ball-teal-v22.webp')}
+#arcadeContent .memory-ball:before{content:'';position:absolute;left:39%;top:-7%;width:22%;height:11%;border-radius:3px 3px 2px 2px;background:repeating-linear-gradient(90deg,#a16e2a 0 2px,#e6bd67 2px 4px,#ffebaf 4px 5px,#be8d3c 5px 7px);border:1px solid #d5ab59;box-shadow:0 1px 3px #20150f80;z-index:2}
+#arcadeContent .memory-ball:after{content:'';position:absolute;top:-15%;left:44%;width:10%;height:11%;border:1.4px solid #d9b46b;border-radius:50%;background:transparent;transform:none;box-shadow:0 1px 1px #251d13;z-index:1;pointer-events:none}
+#arcadeContent .memory-front{font-size:0;opacity:0}
+#arcadeContent .memory-ball:not(:disabled):hover{transform:translateY(-3px) scale(1.05);box-shadow:0 0 0 2px #ffe4a0,0 0 22px #ffd46a9c,0 8px 15px #00102d7a}
+#arcadeContent .memory-ball:focus-visible{outline:3px solid #fff2aa;outline-offset:3px}
+#arcadeContent .memory-ball.revealed{background:radial-gradient(circle at 30% 20%,#fff 0%,#f7fcff 29%,#dcebf6 74%,#90b4d2 100%);border:1px solid #f4fbff;box-shadow:inset 0 -3px 6px #51789745,0 0 0 2px #c5e1fc,0 5px 11px #00102d85;color:#10345d}
+#arcadeContent .memory-ball.found{background:radial-gradient(circle at 30% 20%,#fffef3 0%,#fff3c8 28%,#f2cf65 73%,#b77a21 100%);border:1px solid #fff0b0;box-shadow:inset 0 -3px 7px #9f6b2555,0 0 0 2px #ffd46a,0 0 19px #ffd46a9c;color:#50340c}
+#arcadeContent .memory-face{justify-content:center;padding:1px;gap:1px}
+#arcadeContent .memory-label{font-size:clamp(9px,2.1cqw,17px);font-weight:900;line-height:1.06;max-width:95%;overflow-wrap:anywhere;word-break:normal;text-shadow:0 1px 0 #ffffff72}
+#arcadeContent .memory-small .memory-label{font-size:clamp(9px,2.1cqw,16px)}
+#arcadeContent .memory-face .arcade-art{width:45%;height:39%;max-height:42px}
+#arcadeContent .memory-check{font-size:clamp(8px,1.45cqw,12px)}
+@media(max-width:600px){#arcadeContent .memory-board{border-radius:13px;width:100%;min-height:0;padding:0}#arcadeContent .memory-ball{width:14.5%;padding:2px}#arcadeContent .memory-small .memory-ball{width:16%}#arcadeContent .memory-row{gap:2.2%}#arcadeContent .memory-label,#arcadeContent .memory-small .memory-label{font-size:clamp(8px,2.35cqw,13px)}}
