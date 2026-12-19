@@ -333,9 +333,17 @@ render();
  }
  home=function(){
   let markup=baseHome().replace('Five festive adventures in English.','Seven festive adventures in English.').replace('Пять рождественских уроков для разных уровней','Семь рождественских уроков для разных уровней').replace('3 × 45 + 2 × 60 МИН','3 × 45 + 4 × 60 МИН').replace('2 урока · 60 мин','4 урока · 60 мин');
-  const second=juniorSecondCard('first','PRE-A1','Ginger’s Snowman Mission','Зимние слова, звуки, зарядка, конструктор снеговика, короткая история и игры.','snowman')+juniorSecondCard('grade3','GRADE 3','Keks and the Winter Café','Меню, аудирование, новая история, like / likes, кафе и открытка.','hero-grade3');
-  const end='</div><div class="sectionhead"><h2>Christmas · A2–B1</h2>';
-  if(markup.includes(end))markup=markup.replace(end,second+end);
+  const first2=juniorSecondCard('first','PRE-A1','Ginger’s Snowman Mission','Зимние слова, звуки, зарядка, конструктор снеговика, короткая история и игры.','snowman');
+  const grade2=juniorSecondCard('grade3','GRADE 3','Keks and the Winter Café','Меню, аудирование, новая история, like / likes, кафе и открытка.','hero-grade3');
+  const firstEnd=/(<a class="primary" href="junior\.html\?route=first&amp;v=26">[^<]*<\/a><\/article>)/;
+  const gradeEnd=/(<a class="primary" href="junior\.html\?route=grade3&amp;v=26">[^<]*<\/a><\/article>)/;
+  if(firstEnd.test(markup)&&gradeEnd.test(markup)){
+   markup=markup.replace(firstEnd,'$1'+first2).replace(gradeEnd,'$1'+grade2);
+  }else{
+   const end='</div><div class="sectionhead"><h2>Christmas · A2–B1</h2>';
+   if(markup.includes(end))markup=markup.replace(end,first2+grade2+end);
+  }
+  markup=markup.replace('PRE-A1 <span>60 МИН</span>','PRE-A1 <span>УРОК 01 · 60 МИН</span>').replace('GRADE 3 <span>60 МИН</span>','GRADE 3 <span>УРОК 01 · 60 МИН</span>');
   return markup;
  };
  resetAll=function(){
