@@ -204,3 +204,121 @@ render();
  render=function(){oldRender();const snow=$('#siteSnow');if(!snow.querySelector('.wc-flake'))snow.innerHTML=flakes()};
  render();
 })();
+
+
+/* Teen lessons 2–3 / v29 */
+(function(){
+ const old={film,listenTask,shop,sweaterTask,meme,thanks,culture,wrapped,bingoTask,cookie,finale,teacherNote,openModel};
+ const advanced=()=>state.level==='B1', teen=()=>state.lesson===1||state.lesson===2;
+ const optional=(title,body)=>'<details class="wc-optional"><summary>'+esc(title)+'</summary>'+body+'</details>';
+ const example=t=>state.teacher&&state.show?'<div class="key">'+esc(t)+'</div>':'';
+ const source=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>';
+ const title=(t,p)=>'<span class="eyebrow">'+esc(t)+'</span><p>'+esc(p)+'</p>';
+ function wordCards(bank){return '<div class="wc-grid">'+bank.map(([word,ru])=>'<button class="wc-card" style="text-align:left;min-height:78px" data-teen-say="'+esc(word)+'" onclick="speak(this.dataset.teenSay)"><b>'+esc(word)+'</b><br><small>'+esc(ru)+'</small><br><span aria-hidden="true">▶</span></button>').join('')+'</div>'}
+ function checkWords(bank,tag){return quiz(bank.map(([w,ru],i)=>[ru,[w,bank[(i+2)%bank.length][0],bank[(i+5)%bank.length][0]],0]),tag)}
+ function lexicon(label,bank,tag,spelling=[]){
+   return panel(label,'<p>Listen, read and repeat. Choose 4–6 words you want to use today.</p>'+wordCards(bank)+optional('Practise the words / translation',checkWords(bank,tag+'ru-'))+(spelling.length?optional('Choose the correct spelling',quiz(spelling.map(([word,wrong1,wrong2])=>[bank.find(x=>x[0]===word)?.[1]||word,[word,wrong1,wrong2],0]),tag+'sp-')):''));
+ }
+ function field(id,prompt,placeholder){return '<label class="field">'+esc(prompt)+'<textarea rows="2" data-teen-answer="'+esc(id)+'" oninput="teenSaveAnswer(this)" placeholder="'+esc(placeholder)+'">'+esc(typeof answers[id]==='string'?answers[id]:'')+'</textarea></label>'}
+ window.teenSaveAnswer=function(el){answers[el.dataset.teenAnswer]=el.value;persistTask()};
+ const giftA=[['bear','медведь'],['hare','заяц'],['forest','лес'],['cave','пещера'],['gift','подарок'],['alarm clock','будильник'],['friendship','дружба'],['surprise','сюрприз'],['lonely','одинокий'],['asleep','спящий'],['awake','бодрствующий'],['kind','добрый']];
+ const giftB=giftA.concat([['hibernation','зимняя спячка'],['wildlife','дикие животные'],['woodland','лесистая местность'],['thoughtful','заботливый, продуманный'],['grateful','благодарный'],['generous','щедрый'],['friendship','дружба']].filter(x=>!giftA.some(y=>y[0]===x[0])).concat([['gesture','жест, знак внимания'],['kindness','доброта'],['disappointed','разочарованный']]));
+ film=function(){
+  if(state.lesson!==1)return old.film();
+  const b=advanced(),f=FILMS[1],bank=b?giftB:giftA;
+  const story=b?'The Bear & the Hare is an animated Christmas advert released by the British retailer John Lewis in 2013. It tells the story of two friends who live in a forest. As winter approaches, the bear becomes sleepy and goes into his cave to hibernate. The other animals prepare to celebrate Christmas, but the hare knows that his friend has never seen the festivities. He wants the bear to share this special moment, so he leaves a present near the sleeping bear. On Christmas morning, the bear wakes up because the gift is an alarm clock. He joins the other animals around the Christmas tree. The story suggests that the best present is not necessarily expensive: it can be something that helps a friend feel included.':'The Bear & the Hare is a Christmas advert from John Lewis. It came out in 2013. A bear and a hare are best friends. In winter, the bear sleeps in a cave. He has never seen Christmas. The hare feels sad because his friend will miss the celebration. He leaves a present for the bear. It is an alarm clock! On Christmas morning, the bear wakes up and joins his friends by the Christmas tree. The hare is happy to see him.';
+  let q=[
+  ['Who are the main characters?',['A bear and a hare','A bear and a fox','A hare and a deer'],0],
+  ['Where do they live?',['In a forest','In a city','On a farm'],0],
+  ['What does the bear do in winter?',['Sleeps in a cave','Builds a snowman','Travels to another country'],0],
+  ['Why is the hare sad?',['His friend will miss Christmas','He has lost his own present','He dislikes the celebration'],0],
+  ['What is the gift?',['An alarm clock','A scarf','A book'],0],
+  ['What happens on Christmas morning?',['The bear joins his friends','The hare goes to sleep','The animals leave the forest'],0]];
+  if(b)q.push(['When was the advert released?',['2013','2003','2023'],0],['What kind of video is it?',['An animated Christmas advert','A documentary','A news report'],0],['Why is the alarm clock a thoughtful gift?',['It helps the bear join the celebration','It is the most expensive gift','It helps the hare sleep'],0],['What is the main message?',['A good gift can show that you understand someone','Everyone needs an expensive present','Christmas is only about decorations'],0]);
+  const obs=b?['Describe the forest at the beginning. What changes?','Choose a moment that shows friendship. What do you see?','How does the music affect the mood?']:['Which two animals can you see?','What winter or Christmas things can you see?','How does the bear look at the end?'];
+  return panel('01 / Before watching',title('CHRISTMAS CINEMA · 2013','Would you rather give a funny gift or a useful gift? Why?')+help('I would choose … because …'))+
+  lexicon('Film words · '+bank.length+' items',bank,'v29filmword-',[['hare','haer','haare'],['surprise','suprise','surprize'],['friendship','freindship','friendshipp']].concat(b?[['hibernation','hibernasion','hibbernation'],['grateful','greatful','gratefull']]:[]))+
+  '<div class="film-top"><div><span class="eyebrow">JOHN LEWIS · 2013</span><h2>The Bear &amp; the Hare</h2><p>Watch the short advert. Focus on the pictures and the music.</p><a class="primary link" href="https://www.youtube.com/watch?v='+f.id+'" target="_blank" rel="noopener">Watch official video ↗</a><button class="secondary" onclick="playFilm()">Play here</button></div><div class="film-art">☾<br>♡</div></div><div id="embed"></div>'+
+  panel('02 / Watch & notice','<p>Answer using details you actually saw or heard. If the video is unavailable, skip this part and read the story.</p>'+obs.map((p,i)=>field('v29filmObs'+i,p,b?'I noticed … / This shows …':'I can see …')).join('')+help(b?'At the beginning … / The music sounds … / This shows that …':'I can see … / He looks …'))+
+  panel('03 / Read & check','<p class="reading">'+esc(story)+'</p><p>'+source('https://www.johnlewis.com/content/gifts/every-john-lewis-christmas-advert-ever-aired','John Lewis')+' · '+source('https://www.skwigly.co.uk/new-john-lewis-christmas-advert/','Skwigly')+'</p>'+quiz(q.slice(0,b?6:5),'v29filmcore-')+optional('More questions about the story',quiz(q.slice(b?6:5),'v29filmextra-')))+
+  panel('04 / Your turn','<p>'+ (b?'What would you give a friend who feels lonely? Explain your choice. Would you recommend the advert?':'What would you give your best friend? Why?')+'</p>'+help(b?'I would choose … because … / It could help my friend …':'I would give … because …')+example(b?'I would give my friend a board game because we could play together. It would help them feel included.':'I would give my friend a book because she loves reading.'));
+ };
+ const shopA=[['budget','бюджет'],['price','цена'],['cash','наличные'],['change','сдача'],['receipt','чек'],['discount','скидка'],['sketchbook','альбом для рисования'],['puzzle','головоломка'],['scarf','шарф'],['mug','кружка'],['useful','полезный'],['afford','позволить себе']];
+ const shopB=shopA.concat([['bargain','выгодная покупка'],['quality','качество'],['customer','покупатель'],['alternative','альтернатива'],['practical','практичный'],['personal','личный'],['expensive','дорогой'],['handmade','ручной работы']]);
+ const plansA=[['goal','цель'],['habit','привычка'],['plan','план'],['routine','распорядок'],['progress','прогресс'],['hobby','хобби'],['practice','практика'],['improve','улучшать'],['exercise','физические упражнения'],['regularly','регулярно']];
+ const plansB=plansA.concat([['resolution','новогоднее обещание'],['motivation','мотивация'],['challenge','трудная задача'],['effort','усилие'],['confidence','уверенность'],['realistic','реалистичный'],['consistent','последовательный'],['achievable','достижимый']]);
+ listenTask=function(){
+  if(!teen())return old.listenTask();
+  const b=advanced(),gift=state.lesson===1,kind=gift?'gift':'newyear',a=pick(AUDIO[kind]);
+  const bank=gift?(b?shopB:shopA):(b?plansB:plansA);
+  let extra=gift?(b?[['What does Mia’s brother already own?',['Many coloured pencils','Several sketchbooks','A new mug'],0],['What is almost full?',['His sketchbook','His pencil case','His shopping bag'],0],['What is her budget?',['£10','£15','£20'],0],['What might she write on the first page?',['A personal message','A shopping list','A price tag'],0]]:[['Who is Mia shopping for?',['Leo','Sam','Grandma'],0],['What hobby does he enjoy?',['Drawing','Football','Cooking'],0],['What other gift did she consider?',['A mug','A puzzle','A scarf'],0],['What is her budget?',['£10','£12','£20'],0]]):(b?[['How many books did the speaker read?',['Three','Ten','Twelve'],0],['When did the speaker usually forget the resolutions?',['By February','By April','By December'],0],['When will the speaker read?',['Before bed','Before lunch','After school'],0],['How often will the speaker practise English?',['Twice a week','Once a month','Every morning'],0]]:[['How many books did the speaker read?',['Three','Five','Twelve'],0],['What other language-related goal did the speaker have?',['Learn a new language','Teach a language','Write a book'],0],['How often will the speaker practise English?',['Twice a week','Once a month','Every day'],0]]);
+  return panel('01 / Quick question','<p>'+(gift?'What is a good gift for someone who has a hobby?':'Have you ever made a New Year’s resolution? What was it?')+'</p>'+help('I think … / For example …'))+
+  lexicon(gift?'Gift vocabulary · '+bank.length+' items':'Goals & habits · '+bank.length+' items',bank,'v29listenwords-')+
+  panel('02 / Listen for the main idea',audioBox(kind)+quiz(a.q.slice(0,1),'v29listengist-'))+
+  panel('03 / Listen for details','<p>Listen again. Choose the correct answers.</p>'+quiz(a.q.slice(1).concat(extra.slice(0,2)),'v29listendetail-')+optional('Extra listening questions',quiz(extra.slice(2),'v29listenextra-'))+'<details><summary>Transcript / after listening</summary><p class="reading">'+esc(a.text)+'</p></details>')+
+  panel('04 / Reply to a friend','<div class="wc-dialog"><div class="wc-bubble"><b>Friend</b><p>'+(gift?'I have £10 and I need a gift for a friend. Any ideas?':'I want to change a habit next year, but I always give up. Any ideas?')+'</p></div><div class="wc-bubble reply"><b>You</b><p>'+(b?'Give two ideas, explain which is better or easier, and ask one question.':'Give one idea, explain why, and ask one question.')+'</p></div></div>'+help(gift?'How about …? / It costs … / It would be useful because … / What does your friend like?':'Why not …? / You could … / Start with … / What would you like to change?')+example(gift?'How about a sketchbook? It is useful if your friend enjoys drawing. What is your budget?':'Why not read for ten minutes before bed? If you miss a day, start again tomorrow. What would you like to read?'));
+ };
+ shop=function(){
+  if(state.lesson!==1)return old.shop();
+  const b=advanced(),bank=b?shopB:shopA;
+  let markup=old.shop();
+  // Preserve the basket and price logic. Replace the existing difficult role-play instructions, not its controls.
+  markup=markup.replace('Role-play with your teacher. Compare two possible baskets, explain one trade-off and persuade the shop assistant that your final choices are better value.','Role-play: ask about a price, compare two gifts and explain your final choice.').replace('Convince a buyer and answer an objection.','Explain why someone would buy it.');
+  return panel('Start here / choose a gift','<p>Look at Leo, Grandma and Sam. What do they like? Which item might suit each person?</p>'+help('He likes … / She enjoys … / I could buy …'))+markup+
+  panel('Your shopping dialogue','<p>Work with a partner. One is the customer and one is the shop assistant. Use your actual basket.</p><div class="wc-dialog"><div class="wc-bubble"><b>Customer</b><p>Hello! I’m looking for a gift for a friend.</p></div><div class="wc-bubble reply"><b>Shop assistant</b><p>What does your friend like?</p></div><div class="wc-bubble"><b>Customer</b><p>My friend likes … . How much is …?</p></div><div class="wc-bubble reply"><b>Shop assistant</b><p>It’s £… .</p></div><div class="wc-bubble"><b>Customer</b><p>'+(b?'Is there anything cheaper? I’ll take … because … .':'That sounds good. I’ll take it, please.')+'</p></div></div>'+help('Have you got …? / How much is it? / I’ll take it.')+optional('Review prices and shopping words',wordCards(bank)+checkWords(bank,'v29shopwords-')));
+ };
+ sweaterTask=function(){
+  if(state.lesson!==1)return old.sweaterTask();
+  const b=advanced(),bank=[['jumper','свитер'],['sleeve','рукав'],['collar','воротник'],['pattern','узор'],['snowflake','снежинка'],['stripe','полоса'],['star','звезда'],['bright','яркий'],['cosy','уютный'],['striped','полосатый']].concat(b?[['knitted','вязаный'],['oversized','свободного кроя'],['sparkly','блестящий'],['ridiculous','нелепый'],['eye-catching','броский'],['matching','сочетающийся']]:[]);
+  let markup=old.sweaterTask().replace('Give a 30-second sales pitch. Make it funny or persuasive.','Describe your design in 4–5 sentences. Explain who would wear it and why.').replace('Convince a buyer and answer an objection.','Tell a friend why they should choose your sweater.').replace('Our limited-edition sweater features an eye-catching star. The subtle sleeve details complement the colour scheme. It would appeal to anyone who wants to stand out.','My jumper is oversized and bright green. It has a giant star and snowflakes on the sleeves. I would wear it to a Christmas party because it looks ridiculous in a good way.');
+  return panel('Design words / '+bank.length+' items',wordCards(bank)+optional('Match the meaning',checkWords(bank,'v29sweater-')))+markup+panel('Show your design','<p>What colour is it? What is on the front and sleeves? Who would wear it? Would you wear it yourself?</p>'+help(b?'I chose … because … / The funniest detail is … / I would wear it to …':'It is … / It has … / I would wear it …')+example('My jumper is red with white snowflakes on the sleeves. I would wear it to a party because it is funny.'));
+ };
+ meme=function(){
+  if(state.lesson!==1)return old.meme();
+  const b=advanced();
+  return panel('01 / Choose a situation',quiz([['It is the first day of the holidays. Which caption fits?',['When you realise there is no school tomorrow.','When you miss the bus to school.','When the exam starts.'],0],['You expect a new phone but get socks. Which caption fits?',['Expectation: a phone. Reality: socks.','My favourite lesson is maths.','When I find my keys.'],0]],'v29memes-')+help('When you … / Expectation: … Reality: …'))+old.meme()+panel('02 / Make it your own','<p>'+(b?'Create a caption about a real or imaginary holiday moment. Use a funny contrast. Explain why it is relatable.':'Choose school holidays, presents or food. Write one funny caption.')+'</p>'+example('When you promise to eat just one cookie and then finish the whole plate.'));
+ };
+ thanks=function(){
+  if(state.lesson!==1)return old.thanks();
+  const b=advanced();
+  return panel('From a gift to a kind message','<p>Think of a person, a pet or a fictional character. What did they do for you? How did you feel?</p>'+help(b?'Thanks for … / I really appreciate … / It made me feel …':'Thank you for … / You helped me … / I felt …'))+old.thanks()+panel('Check before you finish','<p>'+(b?'Write 3–4 sentences. Include the action, its effect and a personal wish.':'Write 2–3 sentences. Say who you thank and why.')+'</p>'+example(b?'Thank you for helping me prepare for my exam. I felt much less nervous because of you. I hope we have more fun together next year.':'Thank you for helping me this year. You made me happy. Happy New Year!'));
+ };
+ const traditionA=[['midnight','полночь'],['countdown','обратный отсчёт'],['grape','виноградина'],['chime','удар часов'],['visitor','гость'],['luck','удача'],['custom','обычай'],['celebration','празднование'],['fireworks','фейерверк'],['wish','пожелание'],['tradition','традиция'],['song','песня']];
+ const traditionB=traditionA.concat([['Hogmanay','шотландский Новый год'],['first-footing','обычай первого гостя'],['symbolic','символический'],['prosperity','благополучие'],['shortbread','песочное печенье'],['gathering','встреча'],['heritage','культурное наследие'],['anticipation','предвкушение']]);
+ culture=function(){
+  if(state.lesson!==2)return old.culture();
+  const b=advanced(),bank=b?traditionB:traditionA,c=pick(CULTURE[2]);
+  let q=[['Where do people traditionally eat twelve grapes at midnight?',['Spain','Scotland','Canada'],0],['How many grapes do they eat for each chime?',['One','Two','Twelve'],0],['What is the Spanish tradition associated with?',['Good luck','A birthday','The beginning of summer'],0],['What is Hogmanay?',['The Scottish New Year celebration','A Spanish dessert','A Christmas film'],0],['When does the first visitor arrive?',['After midnight','Before lunch','On Christmas morning'],0]];
+  if(b)q.push(['What might the first visitor bring?',['Symbolic gifts','An exam paper','A shopping trolley'],0],['What do the different customs have in common?',['They express hope for the new year','They involve the same food','They guarantee good luck'],0],['Why can a custom matter even if someone does not believe in luck?',['It gives people a shared experience','It makes every person rich','It replaces all other holidays'],0]);
+  else q.push(['Does everyone have to follow these traditions?',['No, not everyone takes part','Yes, everyone must','Only visitors must'],0]);
+  return panel('01 / New Year warm-up','<p>What do you usually do at midnight? Do you watch fireworks, eat something special or call your friends?</p>'+help('At midnight, we usually … / My favourite tradition is …'))+
+  lexicon('New Year words · '+bank.length+' items',bank,'v29culturewords-',[['midnight','midnigth','midnite'],['countdown','countdoun','countdowm'],['tradition','tradision','traddition']].concat(b?[['symbolic','simbolic','symbollic'],['prosperity','prosperety','prosparity']]:[]))+
+  panel('02 / Read about two traditions','<p class="reading">'+esc(c.text)+'</p><p>'+source('https://www.spain.info/en/discover-spain/new-years-eve-spain/','Spain tourism')+' · '+source('https://www.visitscotland.com/things-to-do/events/christmas-winter-festivals/hogmanay','VisitScotland')+'</p>'+quiz(q.slice(0,5),'v29culturecore-')+optional('More reading questions',quiz(q.slice(5),'v29cultureextra-')))+
+  panel('03 / Compare & speak','<div class="wc-compare"><div><h3>Spain</h3><p>Twelve grapes at midnight</p></div><div><h3>Scotland</h3><p>Hogmanay and first-footing</p></div></div><p>'+(b?'Which tradition would you try with friends? What is similar to your own New Year celebration? Invent one new tradition and explain its meaning.':'Which tradition would you like to try? What do you do in your family?')+'</p>'+help(b?'Both traditions … / In my family … / I would introduce … because …':'I would like to try … / In my family, we …')+example('I would try the twelve grapes tradition because it sounds fun. In my family, we watch fireworks at midnight.'));
+ };
+ wrapped=function(){
+  if(state.lesson!==2)return old.wrapped();
+  return panel('Start with your memories','<p>Choose one: a funny moment, a new skill, a trip, a song, or a time with friends. What happened? How did you feel?</p>'+help('One day … / I remember … / I felt … because …'))+old.wrapped()+panel('Tell your year in 30 seconds','<p>'+(advanced()?'Choose two memories. Say what happened, why they mattered and what you learnt.':'Choose two memories. Say what happened and how you felt.')+'</p>'+help('First … / Another moment was … / I felt …')+example('My favourite moment was a trip with my friends. I also learnt to cook a new dish. I felt proud because I did it myself.'));
+ };
+ bingoTask=function(){
+  if(state.lesson!==2)return old.bingoTask();
+  let markup=old.bingoTask();
+  const swaps=[['Build a sustainable habit','Start a healthy habit'],['Read outside my comfort zone','Read a new kind of book'],['Keep a realistic routine','Stick to a daily routine'],['Make time for creativity','Try a creative hobby']];
+  swaps.forEach(([a,z])=>markup=markup.replaceAll(a,z));
+  return markup+panel('Make one goal specific','<p>Choose one bingo goal. What exactly will you do? When? How often?</p>'+help(advanced()?'I’m going to … twice a week. / If I miss a day, I’ll …':'I’m going to … every … because …')+example('I’m going to practise English for ten minutes on Mondays and Fridays. If I forget, I’ll try again the next day.'));
+ };
+ cookie=function(){
+  if(state.lesson!==2)return old.cookie();
+  return old.cookie()+panel('Your fortune / make it personal','<p>'+(advanced()?'Explain the prediction in your own words. Do you agree with it? Suggest one small action.':'Do you like your prediction? What can you do to make it happen?')+'</p>'+help('Maybe I will … / I hope … / I could …')+example('Maybe I will learn a new skill. I could start by trying a new hobby.'));
+ };
+ finale=function(){
+  if(state.lesson!==2)return old.finale();
+  return panel('Plan your letter','<div class="wc-grid"><div class="wc-card"><b>01 / This year</b><p>One memory or lesson.</p></div><div class="wc-card"><b>02 / Next year</b><p>'+(advanced()?'Two goals and how you will reach them.':'One plan and one wish.')+'</p></div><div class="wc-card"><b>03 / A final wish</b><p>A kind message to yourself or your friends.</p></div></div>'+help('This year I … / Next year I’m going to … / I hope …'+(advanced()?' / If I miss a day, I’ll …':'')))+old.finale();
+ };
+ teacherNote=function(t){
+  if(!teen())return old.teacherNote(t);
+  const notes={film:'Вопросы по видео открытые; при недоступности ролика переходите к тексту. Основные вопросы обязательны, дополнительные — по времени.',listen:'Не открывайте транскрипт до прослушивания. 4–6 слов на активное освоение, остальные на повторение. Два прослушивания: общая идея, затем детали.',shop:'Сохраните бюджет и корзину; разыграйте короткий диалог по ролям.',sweater:'Сначала покажите дизайн, затем попросите описать его и назвать причину выбора.',meme:'Один смешной понятный текст, без требования дословного образца.',thanks:'Разрешите вымышленного адресата; оцените понятность и уместность сообщения.',culture:'Сначала личный вопрос, затем чтение, факты и сравнение. Дополнительные вопросы — по времени.',wrapped:'Разрешите вымышленные воспоминания; ученик выбирает два и рассказывает о них.',bingo:'Выберите три цели в ряд и превратите одну в конкретный план.',cookie:'Предсказания — игра, не обещания; попросите объяснить и предложить действие.',final:'Используйте план письма; A2 — 25–35 слов, B1 — 45–60. Обратная связь по смыслу и 1–2 языковым ошибкам.'};
+  return notes[t]||old.teacherNote(t);
+ };
+ render();
+})();
