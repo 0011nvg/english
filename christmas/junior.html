@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101e36"><title>Winter Club · Junior Adventures</title>
-<link rel="stylesheet" href="junior-winter.css?v=18"></head>
-<body><div class="winter-fall junior-snow" aria-hidden="true"></div><header><a class="brand" href="index.html?v=18"><span class="brandmark">✳</span> <span>WINTER CLUB</span></a><div class="junior-header-tools"><a class="secondary" href="index.html?v=18">← Все уроки</a><a class="secondary" id="beginLink" href="?route=first&amp;v=18">Pre-A1</a><a class="secondary" id="gradeLink" href="?route=grade3&amp;v=18">3 класс · A1</a><button class="teacher" id="teacherMode" aria-pressed="false">Учитель</button><button class="iconbtn" id="motion" aria-pressed="true" aria-label="Снег">❄</button><button class="iconbtn" id="fullscreen" aria-label="На весь экран">⛶</button></div></header>
+<link rel="stylesheet" href="junior-winter.css?v=19"></head>
+<body><div class="winter-fall junior-snow" aria-hidden="true"></div><header><a class="brand" href="index.html?v=19"><span class="brandmark">✳</span> <span>WINTER CLUB</span></a><div class="junior-header-tools"><a class="secondary" href="index.html?v=19">← Все уроки</a><a class="secondary" id="beginLink" href="?route=first&amp;v=19">Pre-A1</a><a class="secondary" id="gradeLink" href="?route=grade3&amp;v=19">3 класс · A1</a><button class="teacher" id="teacherMode" aria-pressed="false">Учитель</button><button class="iconbtn" id="motion" aria-pressed="true" aria-label="Снег">❄</button><button class="iconbtn" id="fullscreen" aria-label="На весь экран">⛶</button></div></header>
 <main><div id="garland" aria-hidden="true"></div><section class="hero junior-hero"><div class="hero-copy"><span class="eyebrow" id="level"></span><h1 id="title"></h1><p id="subtitle"></p><div class="hero-meta"><span>8 STEPS</span><span>60 MIN</span></div></div><div class="hero-art"><img class="hero-city" id="heroImage" src="assets/junior/hero-first.webp" alt="Keks beside a gingerbread house"></div></section><div class="sectionhead"><h2>Lesson route</h2><button class="junior-reset" id="reset">↻ Начать заново</button></div><div class="steps junior-steps" id="town" aria-label="Этапы урока"></div><div class="junior-progress"><span id="score"></span><progress id="progress" max="8" value="0" aria-label="Прогресс урока"></progress></div><section id="stage" class="junior-stage" tabindex="-1"></section><div id="finish" class="junior-stage" hidden></div><details id="teacherPlan" class="teacherplan" hidden><summary>План и рекомендации преподавателю · 60 минут</summary><div id="teacher"></div></details><footer>WINTER CLUB / JUNIOR EDITION · Прогресс хранится на этом устройстве. Озвучивание синтезируется браузером. Устная и письменная работа проверяется учителем.</footer></main>
 <script>
 'use strict';
@@ -151,6 +151,61 @@ function spellingTask(){const w='gift',letters=['T','I','F','G'];saved.spell ||=
 const originalWordLab=gradeStages[1].body;gradeStages[1].body=()=>originalWordLab()+spellingTask();
 document.addEventListener('click',e=>{if(first||current!==1)return;let b=e.target.closest('button');if(!b)return;if(b.dataset.letter!==undefined){saved.spell ||= [];let i=Number(b.dataset.letter);if(saved.spell.includes(i))return;saved.spell.push(i);save();b.disabled=true;const word=saved.spell.map(j=>['T','I','F','G'][j]).join('');$('builtWord').textContent=word;if(word.length===4){$('spellFeedback').textContent=word==='GIFT'?'Great!':'Listen again and try once more.';if(word==='GIFT')juniorChime()}refresh()}if(b.id==='resetSpell'){saved.spell=[];saved.done=saved.done.filter(i=>i!==1);save();renderStage()}});
 const stagePrompts=first?['Послушай и повтори.','Послушай и найди букву.','Послушай и выбери картинку.','Послушай и сделай движение.','Послушай слова. Укрась домик.','Найди пару букв.','Попроси подарок и поблагодари.','Послушай и ответь.']:['Look and say.','Listen, read and build the word.','Read the clues and answer.','Listen twice and choose.','Decorate your house and describe it.','Choose a gift and act out the dialogue.','Write a Christmas card.','Finish the challenge.'];
+
+
+/* Christmas Word Arcade v19 — optional practice, saved independently in each lesson. */
+const arcadeWords=first?['tree','star','gift','bell','snow']:['tree','star','gift','bell','snowman','sock','cookie','book'];
+const arcadeSpelling=first?[['apple',0],['bell',0],['cat',0],['dog',0]]:[['tree',2],['star',2],['gift',1],['bell',2],['snowman',3],['sock',2],['cookie',2],['book',1]];
+const arcadeModes=[['match',first?'Find a picture':'Gift pairs',first?'Слушай и найди картинку':'Соедини слово и перевод'],['letters',first?'First letter':'Magic letters',first?'Найди первую букву':'Вставь пропущенную букву'],['sleigh','Load the sleigh',first?'Слушай и загружай сани':'Запомни заказ и собери подарки']];
+function arcadeFresh(mode){
+ if(mode==='match'){let ws=shuffleOptions(arcadeWords);return {left:shuffleOptions(ws),right:shuffleOptions(ws),done:[],selected:null}}
+ if(mode==='letters'){return {items:shuffleOptions(arcadeSpelling).map(([word,pos])=>({word,pos,options:shuffleOptions(first?[word[pos].toUpperCase(),...shuffleOptions(['A','B','C','D'].filter(x=>x!==word[pos].toUpperCase())).slice(0,2)]:[word[pos],...shuffleOptions([...new Set('aeioubcdfgklmnorstw')].filter(x=>x!==word[pos])).slice(0,2)])})),index:0}}
+ return {orders:Array.from({length:3},(_,i)=>{let ws=shuffleOptions(arcadeWords);return {target:ws.slice(0,first?2:Math.min(3,i+2)),choices:shuffleOptions(ws.slice(0,Math.min(5,ws.length)))}}),round:0,loaded:[],revealed:true};
+}
+function arcadeState(){if(!saved.arcade||saved.arcade.version!==19)saved.arcade={version:19,mode:'match',wins:[],games:{}};return saved.arcade}
+function arcadeGame(mode){let a=arcadeState();return a.games[mode] ||= arcadeFresh(mode)}
+function arcadeMark(mode){let a=arcadeState();if(!a.wins.includes(mode))a.wins.push(mode);save();juniorChime()}
+function arcadeTile(w,label,attr,disabled=false,selected=false,picture=true){return '<button type="button" class="arcade-tile '+(selected?'picked ':'')+(disabled?'matched':'')+'" '+attr+' '+(disabled?'disabled':'')+' aria-label="'+esc(label)+'">'+(picture?art(w):'')+'<span>'+esc(label)+'</span></button>'}
+function arcadeMarkup(){
+ let a=arcadeState(),g=arcadeGame(a.mode),mode=a.mode,body='',done=false;
+ if(mode==='match'){
+ done=g.done.length===arcadeWords.length;
+ body='<p>'+(first?'Нажми на звуковую карточку слева, послушай слово и найди картинку справа.':'Выбери английское слово, затем его русский перевод. Собери все пары!')+'</p><div class="arcade-columns"><div><h4>'+(first?'Listen':'English')+'</h4>'+g.left.map((w,i)=>arcadeTile(w,first?'▶ '+(i+1):w,'data-arc-left="'+w+'"',g.done.includes(w),g.selected===w,false)).join('')+'</div><div><h4>'+(first?'Pictures':'Русский')+'</h4>'+g.right.map(w=>arcadeTile(w,first?'':names[w],'data-arc-right="'+w+'"',g.done.includes(w),false,first).replace('aria-label=""','aria-label="'+(first?'Картинка':esc(names[w]))+'"')).join('')+'</div></div><p class="arcade-counter">Пары: '+g.done.length+' / '+arcadeWords.length+'</p>';
+ }else if(mode==='letters'){
+ done=g.index>=g.items.length;let item=g.items[g.index];
+ if(!done){body='<p>'+(first?'Послушай слово и выбери его первую букву.':'Послушай слово и вставь пропущенную букву.')+'</p><div class="arcade-spell">'+art(item.word)+audio(item.word,'▶ Listen')+'<div class="arcade-word">'+(first?'?':esc(item.word.slice(0,item.pos))+'<span class="arcade-gap">_</span>'+esc(item.word.slice(item.pos+1)))+'</div><div class="arcade-options">'+item.options.map(x=>'<button type="button" data-arc-letter="'+x+'">'+x+'</button>').join('')+'</div></div>'}
+ body+='<p class="arcade-counter">Буквы: '+g.index+' / '+g.items.length+'</p>';
+ }else{
+ done=g.round>=g.orders.length;let order=g.orders[g.round];
+ if(!done){body='<p>'+(first?'Послушай заказ. Выбери нужные подарки по порядку.':'Прочитай или послушай заказ Кекса. Запомни порядок, затем загрузи сани.')+'</p><div class="arcade-order"><img src="assets/junior/first-scene-3.webp" alt="Keks at the gift shop"><div><b>KEKS’S CHRISTMAS ORDER</b>'+(g.revealed&&!first?'<p>'+order.target.map(esc).join(' → ')+'</p>':'')+audio(order.target.join('. '),'▶ '+(first?'Послушать заказ':'Listen to the order'))+(g.revealed?'<button type="button" class="secondary" data-arc-start>Start loading →</button>':'<button type="button" class="secondary" data-arc-reveal>Повторить заказ</button>')+'</div></div><div class="arcade-sleigh"><span aria-hidden="true">❄</span><strong>Santa’s sleigh</strong><div class="arcade-slots">'+order.target.map((w,i)=>'<div class="arcade-slot">'+(g.loaded[i]?art(g.loaded[i]):'<span>?</span>')+'</div>').join('')+'</div></div>'+(g.revealed?'':'<div class="arcade-presents">'+order.choices.map(w=>arcadeTile(w,first?'':w,'data-arc-load="'+w+'"',g.loaded.includes(w),false,true).replace('aria-label=""','aria-label="Подарок"')).join('')+'</div>')}
+ body+='<p class="arcade-counter">Заказы: '+g.round+' / '+g.orders.length+'</p>';
+ }
+ return '<div class="arcade-banner"><div><span class="eyebrow">WINTER CLUB / BONUS ROUND</span><h2>Christmas Word Games</h2><p>Помоги Кексу подготовить подарки. Собери три золотые снежинки!</p></div><img src="assets/junior/'+(first?'first-scene-0':'grade3-scene-0')+'.webp" alt="Кекс"></div><div class="arcade-tabs" aria-label="Выбери игру">'+arcadeModes.map(([id,title,sub])=>'<button type="button" data-arc-mode="'+id+'" aria-pressed="'+(mode===id)+'"><b>'+(a.wins.includes(id)?'★ ':'')+esc(title)+'</b><small>'+esc(sub)+'</small></button>').join('')+'</div><div class="arcade-stars" aria-label="Снежинки: '+a.wins.length+' из 3">'+arcadeModes.map(([id])=>'<span class="'+(a.wins.includes(id)?'earned':'')+'">❄</span>').join('')+' <b>'+a.wins.length+' / 3</b></div><div class="arcade-board">'+(done?'<div class="arcade-win"><img src="assets/junior/gift.webp" alt=""><h3>Great job!</h3><p>Ты заработал золотую снежинку!</p></div>':body)+'<p id="arcadeFeedback" class="arcade-feedback" aria-live="polite"></p><button type="button" class="secondary" data-arc-restart>↻ Играть снова</button></div>'+(a.wins.length===3?'<div class="arcade-final">★ Christmas Word Champion! ★</div>':'');
+}
+function arcadePanel(){return '<details class="word-arcade" '+(arcadeState().opened?'open':'')+' id="wordArcade"><summary>❄ Christmas Word Games <span>3 мини-игры · дополнительная практика</span></summary><div id="arcadeContent">'+arcadeMarkup()+'</div></details>'}
+function arcadeRender(message=''){const el=$('arcadeContent');if(el){el.innerHTML=arcadeMarkup();const f=$('arcadeFeedback');if(f)f.textContent=message}save()}
+function arcadeFeedback(message){const f=$('arcadeFeedback');if(f)f.textContent=message}
+function arcadeAction(d){
+ let a=arcadeState(),g=arcadeGame(a.mode);
+ if(d.arcMode!==undefined){if(!arcadeModes.some(x=>x[0]===d.arcMode))return;a.mode=d.arcMode;arcadeRender();return}
+ if(d.arcRestart!==undefined){a.games[a.mode]=arcadeFresh(a.mode);a.wins=a.wins.filter(x=>x!==a.mode);arcadeRender();return}
+ if(a.mode==='match'){
+ if(d.arcLeft!==undefined&&!g.done.includes(d.arcLeft)){g.selected=d.arcLeft;arcadeRender(first?'Найди картинку.':'Найди перевод.');say(d.arcLeft);return}
+ if(d.arcRight!==undefined&&!g.done.includes(d.arcRight)){if(!g.selected){arcadeFeedback('Сначала выбери карточку слева.');return}if(g.selected!==d.arcRight){arcadeFeedback('Попробуй ещё раз!');return}g.done.push(d.arcRight);g.selected=null;if(g.done.length===arcadeWords.length)arcadeMark('match');else juniorChime();arcadeRender('Отлично!');return}
+ }
+ if(a.mode==='letters'&&d.arcLetter!==undefined){let item=g.items[g.index];if(!item)return;let correct=first?item.word[item.pos].toUpperCase():item.word[item.pos];if(d.arcLetter!==correct){arcadeFeedback('Послушай ещё раз.');return}g.index++;if(g.index===g.items.length)arcadeMark('letters');else juniorChime();arcadeRender('Верно!');say(item.word);return}
+ if(a.mode==='sleigh'){
+ let order=g.orders[g.round];if(!order)return;
+ if(d.arcStart!==undefined){g.revealed=false;arcadeRender();return}
+ if(d.arcReveal!==undefined){g.revealed=true;arcadeRender();return}
+ if(d.arcLoad!==undefined&&!g.revealed){if(d.arcLoad!==order.target[g.loaded.length]){arcadeFeedback('Не тот подарок. Послушай заказ ещё раз!');return}g.loaded.push(d.arcLoad);if(g.loaded.length===order.target.length){g.round++;g.loaded=[];g.revealed=true;if(g.round===g.orders.length)arcadeMark('sleigh');else juniorChime();arcadeRender('Заказ собран!')}else{juniorChime();arcadeRender('Отлично! Следующий подарок.')}return}
+ }
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||!Object.keys(b.dataset||{}).some(k=>k.startsWith('arc')))return;arcadeAction(b.dataset)});
+document.addEventListener('toggle',e=>{if(e.target.id==='wordArcade'){arcadeState().opened=e.target.open;save()}},true);
+const arcadeStage=first?2:1,baseArcadeBody=stages[arcadeStage].body;
+stages[arcadeStage].body=()=>baseArcadeBody()+arcadePanel();
+stages[arcadeStage].note+=' Дополнительные игры: выберите одну для закрепления или используйте все три для самостоятельной практики после урока. Они не обязательны для получения основного диплома.';
 
 function renderTown(){$('town').innerHTML=stages.map((s,ix)=>'<button class="'+(saved.done.includes(ix)?'completed ':'')+(ix===current?'current':'')+'" data-stage="'+ix+'" '+(ix===current?'aria-current="step"':'')+' aria-label="Этап '+(ix+1)+': '+esc(s.title)+'">'+(saved.done.includes(ix)?'✓':String(ix+1).padStart(2,'0'))+'<span>'+esc(s.place)+'</span></button>').join('');$('score').textContent=saved.done.length+' / 8 ★';$('progress').value=saved.done.length}
 function ready(){const s=stages[current];return (s.qs||[]).every(q=>saved.answers[q.id]===q.answer)&&(!s.open||!!saved.answers['oral'+current])&&(!(!first&&current===1)||((saved.spell||[]).map(i=>['T','I','F','G'][i]).join('')==='GIFT'))&&(first||current!==6||saved.written.trim().length>0)&&(current!==4||housePieces().length>=(first?3:4))}
