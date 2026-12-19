@@ -47,15 +47,6 @@ function unitProgress(unit){
  const items=Object.values(courseBanks(unit)).flat();
  return {done:items.filter(q=>progress.answers[q.id]?.mastered).length,total:items.length};
 }
-function christmasJuniorEntry(){
- return `<section class="lesson-route" aria-labelledby="junior-title">
- <div class="section-head"><h2 id="junior-title" lang="en">Christmas · Junior Adventures</h2><a href="christmas/" class="button secondary small">Все уроки</a></div>
- <div class="home-tiles">
- <a class="home-tile" href="christmas/junior.html?route=first"><span class="section-label">PRE-A1 · 60 МИН</span><b lang="en">Keks’s First Christmas</b><span>Первые шаги: буквы, звуки, картинки и первые фразы.</span><span lang="en">Start adventure →</span></a>
- <a class="home-tile" href="christmas/junior.html?route=grade3"><span class="section-label">3 КЛАСС · 60 МИН</span><b lang="en">The Missing Christmas Gift</b><span>Детективная история, аудирование, диалог и открытка.</span><span lang="en">Start adventure →</span></a>
- </div></section>`;
-}
-
 function courseView(unit){
  const {done,total}=unitProgress(units[0]);
  const errors=vocabulary.filter(w=>progress.answers[w.id]?.lastCorrect===false).length;
@@ -72,7 +63,6 @@ function courseView(unit){
    <a class="home-tile" href="#4/games"><span class="section-label">Игры</span><b lang="en">History Challenge</b><span>Детектив, замок и ярмарка</span></a>
    <a class="home-tile" href="#4/progress"><span class="section-label">Повторение</span><b>${errors?`Слова с ошибками: ${errors}`:'Разбор ошибок'}</b><span>Открой задания для повторения</span></a>
  </div>
- ${christmasJuniorEntry()}
  <div class="section-head"><h2>Карта курса</h2></div>
  <ol class="course-map">${units.map(u=>{
   const score=unitProgress(u);
@@ -127,7 +117,7 @@ function render(){
   else views[state.section](view);
  }
  if(unit.id===5&&state.section==='learn')view.insertAdjacentHTML('afterbegin','<div class="row"><a class="button" href="lessons/2026-11-29.html">Урок 29.11 · A Dance Festival</a></div>');
- if(state.section==='learn'){content.insertAdjacentHTML('beforeend',lessonRoute(unit));if(unit.id===4)content.insertAdjacentHTML('beforeend',christmasJuniorEntry());}
+ if(state.section==='learn')content.insertAdjacentHTML('beforeend',lessonRoute(unit));
  else content.insertAdjacentHTML('beforeend',`<nav class="lesson-footer" aria-label="Переход между этапами">
   ${sectionLink(unit,sections[index-1][0],sections[index-1][2])}
   ${sections[index+1]?sectionLink(unit,sections[index+1][0],sections[index+1][2],'button'):'<a class="button" href="#course">Карта курса</a>'}
