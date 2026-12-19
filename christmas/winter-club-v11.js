@@ -119,3 +119,14 @@ teacherNote=function(t){return old.notes(t)+(['listen','shop','sweater','meme','
 
 })();
 render();
+
+/* Junior routes: standalone, age-appropriate Christmas Town lessons. */
+(function(){
+const originalHome=home;
+home=function(){
+const markup=originalHome();
+const junior=`<section class="junior-routes" style="margin:22px 0 30px"><div class="sectionhead"><h2>Christmas Town · Junior</h2><span>2 отдельных урока × 60 мин</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px"><article class="journey" style="border-top-color:#a72739"><div class="eyebrow">PRE-A1 / FIRST STEPS</div><h2>Keks’s first Christmas</h2><p>Для детей, которые только начали изучать английский: буквы, звуки, картинки, аудио и движение. Читать не обязательно.</p><a class="primary" href="junior.html?route=first">Начать урок →</a></article><article class="journey" style="border-top-color:#3d3bff"><div class="eyebrow">PRE-A1–A1 / GRADE 3</div><h2>The missing Christmas gift</h2><p>Для третьего класса: чтение, аудирование, загадка, предлоги, диалог в магазине и открытка.</p><a class="primary" href="junior.html?route=grade3">Начать урок →</a></article></div></section>`;
+return markup.replace('<div class="sectionhead"><h2>Выбери урок</h2>',junior+'<div class="sectionhead"><h2>Выбери урок</h2>');
+};
+render();
+})();
