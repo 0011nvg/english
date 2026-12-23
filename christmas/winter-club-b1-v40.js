@@ -458,7 +458,16 @@ render();
  };
  const shirt='<path d="M55 22l-18 9-23 42 21 12 18-27v45h54V58l18 27 21-12-23-42-18-9q-25 26-50 0z" fill="#a43c47" stroke="#78313b" stroke-width="2"/><path d="M55 22q25 40 50 0M53 94h54M20 70l19 11m82 0 19-11" fill="none" stroke="#ead7c5" stroke-width="4"/>';
  shapes.jumper=shirt;shapes.sleeve=shirt+'<path d="M37 31L14 73l21 12 18-27" fill="#e9be55" stroke="#a97a32" stroke-width="2"/>';shapes.collar=shirt+'<path d="M55 22q25 40 50 0" fill="none" stroke="#e9be55" stroke-width="9"/>';shapes.pattern=shirt+'<path d="M55 58h50m-50 14h50m-50 14h50" stroke="#f8e6d1" stroke-width="4" stroke-dasharray="6 4"/>';shapes.stripe='<rect x="33" y="18" width="94" height="81" rx="5" fill="#b64349"/><path d="M33 59h94" stroke="#f8e6d1" stroke-width="15"/>';shapes.striped=shirt+'<path d="M55 48h50m-50 15h50m-50 15h50" stroke="#f8e6d1" stroke-width="6"/>';shapes['mini puzzle']=shapes.puzzle;
- function art(word){const body=shapes[word.toLowerCase()];return body?'<svg class="a2-visual" viewBox="0 0 160 115" aria-hidden="true"><rect width="160" height="115" rx="9" fill="#f3eee4"/><ellipse cx="80" cy="103" rx="50" ry="4" fill="#d8cfc0" opacity=".65"/>'+body+'</svg>':''}
+ function art(word){
+  const name=word.toLowerCase(),gifts=['sketchbook','scarf','mug','puzzle','football','tea','notebook','mini puzzle'],words=['budget','price','cash','change','receipt','discount','useful','afford','snowflake','star','bright','cosy'];
+  const crop=(file,x,y,w,h,iw,ih)=>'<svg class="a2-visual a2-photo-card" viewBox="'+x+' '+y+' '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+esc(word)+'"><image href="assets/'+file+'" width="'+iw+'" height="'+ih+'"/></svg>';
+  const grid=(file,i,rows)=>{let cw=1448/4,ch=1086/rows;return crop(file,(i%4)*cw+3,Math.floor(i/4)*ch+3,cw-6,ch-6,1448,1086)};
+  if(gifts.includes(name))return grid('a2-gift-photos.png',gifts.indexOf(name),2);
+  if(words.includes(name))return grid('a2-word-photos.png',words.indexOf(name),3);
+  const closeups={jumper:[0,0,1122,1402],sleeve:[35,340,270,650],collar:[340,100,430,190],pattern:[330,345,470,490],stripe:[280,950,550,180],striped:[245,890,630,290]};
+  if(closeups[name])return crop('a2-jumper-photo.png',...closeups[name],1122,1402);
+  return '';
+ }
  function enhanceCards(markup){return markup.replace(/(<button[^>]*data-teen-say="([^"]+)"[^>]*>)(<b>)/g,(m,open,word,b)=>open+art(word)+b)}
  const steps=(items)=>'<div class="a2-steps">'+items.map(([t,p,e],i)=>'<article><b>0'+(i+1)+' / '+t+'</b><p>'+p+'</p><p><strong>'+e+'</strong></p></article>').join('')+'</div>';
  houseTask=function(){let m=prev.houseTask();if(!a2(0))return m;const scaffold=steps([['Start','What is it?','This is my gingerbread house.'],['Roof','What is on the roof?','There are … on the roof.'],['Door','What is next to the door?','There is a … next to the door.'],['Colours','What colours did you choose?','I used … and … .'],['Favourite detail','Which part do you like most? Why?','My favourite part is … because … .']]);return m.replace('<p>Say 4–5 sentences about your house.</p>','<p>Decorate your house, then describe it in five steps. Use the sentence starters below.</p>'+scaffold).replace('<ul><li>There is a … on the roof.</li><li>There are … next to the door.</li><li>On the left / on the right, I put …</li><li>I chose … because …</li><li>My favourite part is …</li></ul>','')};
@@ -469,8 +478,52 @@ render();
  const basket='<div class="a2-basket"><h3>Your basket · '+count+'/3</h3>'+PEOPLE.map(([name],p)=>'<p><b>'+name+':</b> '+(Number.isInteger(bag[p])?ITEMS[bag[p]][0]+' — £'+ITEMS[bag[p]][1]+' <button class="secondary" onclick="delete bag['+p+'];refresh()">Remove</button>':'Not chosen yet')+'</p>').join('')+'<hr><p><b>Total: £'+total+' / £'+limit+'</b> · <strong class="'+(total>limit?'over':'under')+'">'+(total>limit?'Over budget by £'+(total-limit):'£'+(limit-total)+' left')+'</strong></p>'+act('checkShop()','Check basket','primary')+' '+act('bag={};refresh()','Clear basket','secondary')+'<p id="shopfeedback" aria-live="polite"></p></div>';
  return '<div class="a2-market">'+panel('Your Christmas shopping mission','<p>You have <b>£22</b>. Buy one gift for each of three people. Choose gifts they will like. Do not spend more than £22.</p>'+steps([['Read','Look at each person’s interests.','Leo loves drawing.'],['Choose','Tap one gift for each person. Tap another to change it.','I’ll choose a sketchbook.'],['Check','Check the basket. If you spend too much, choose a cheaper gift.','I have £… left.'],['Speak','Tell your teacher what you bought and why.','I chose … because … .']]))+panel('Shopping words',cards)+'<div class="shophead"><h2>Winter market</h2><div class="budget">£'+total+' / £22</div></div><div class="market">'+PEOPLE.map(([name,desc],p)=>'<section class="panel recipient"><h3>'+name+'</h3><p>'+desc+'</p><div class="products">'+ITEMS.map(([n,c],i)=>'<button class="product '+(bag[p]===i?'chosen':'')+'" aria-pressed="'+(bag[p]===i)+'" onclick="bag['+p+']='+i+';refresh()">'+art(n)+'<span style="font-size:.85rem">'+n+'</span><b>£'+c+'</b></button>').join('')+'</div></section>').join('')+'</div>'+basket+panel('At the till / speak','<div class="wc-dialog"><div class="wc-bubble"><b>Customer</b><p>Hello! I’m looking for a gift for Leo.</p></div><div class="wc-bubble reply"><b>Shop assistant</b><p>What does he like?</p></div><div class="wc-bubble"><b>Customer</b><p>He likes drawing. How much is the sketchbook?</p></div><div class="wc-bubble reply"><b>Shop assistant</b><p>It’s £8.</p></div><div class="wc-bubble"><b>Customer</b><p>Great! I’ll take it, please.</p></div></div><p>Now repeat the conversation with your own gifts.</p>'+help('I’m looking for … / How much is …? / Have you got anything cheaper? / I’ll take it, please. / I chose … because … .'))+'</div>';
  };
- function knit(){const outline='M125 49L81 69Q68 75 58 94L22 168Q40 183 67 194L108 137 105 250Q180 258 255 250L252 137 293 194Q318 181 338 168L302 94Q292 75 279 69L235 49Q180 91 125 49Z';
- return '<svg class="a2-knit" viewBox="0 0 360 290" role="img" aria-label="Knitted Christmas jumper preview"><defs><linearGradient id="a2wool" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#211b1b" stop-opacity=".35"/></linearGradient><pattern id="a2stitch" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M1 0Q1 4 4 7Q7 4 7 0M4 7v3" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="1"/><path d="M0 1Q4 5 4 9" stroke="#241a1a" stroke-opacity=".19" fill="none" stroke-width=".8"/></pattern><pattern id="a2rib" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0v5" stroke="#fff" stroke-opacity=".26" stroke-width="1.2"/><path d="M3 0v5" stroke="#241a1a" stroke-opacity=".25"/></pattern><clipPath id="a2jumper"><path d="'+outline+'"/></clipPath></defs><rect width="360" height="290" rx="15" fill="#eee7da"/><ellipse cx="180" cy="264" rx="118" ry="10" fill="#b6a58e" opacity=".3"/><path d="'+outline+'" fill="'+sweater.color+'" stroke="#43302b" stroke-width="1.8"/><g clip-path="url(#a2jumper)"><path d="'+outline+'" fill="url(#a2wool)"/><path d="'+outline+'" fill="url(#a2stitch)"/><path d="M109 122h142m-142 84h142" stroke="#f7e9d8" stroke-opacity=".85" stroke-width="7" stroke-dasharray="3 5"/><g fill="#f7e9d8" text-anchor="middle" font-family="Georgia,serif"><text x="180" y="189" font-size="69">'+sweater.pattern+'</text><text x="137" y="115" font-size="23">'+sweater.detail+'</text><text x="223" y="115" font-size="23">'+sweater.detail+'</text><text x="67" y="139" font-size="22" transform="rotate(32 67 139)">'+sweater.detail+'</text><text x="293" y="139" font-size="22" transform="rotate(-32 293 139)">'+sweater.detail+'</text></g><path d="M105 235h150v25H105zM20 156l56 30-9 18-56-30zM340 156l-56 30 9 18 56-30z" fill="'+sweater.color+'" stroke="#34261f" stroke-opacity=".35" stroke-width="1"/><path d="M105 235h150v25H105zM20 156l56 30-9 18-56-30zM340 156l-56 30 9 18 56-30z" fill="url(#a2rib)"/><path d="M81 69q24 25 27 68M279 69q-24 25-27 68" fill="none" stroke="#31251f" stroke-opacity=".25" stroke-width="2"/></g><path d="M125 49Q180 91 235 49L228 64Q180 109 132 64Z" fill="'+sweater.color+'" stroke="#49352e" stroke-width="1"/><path d="M125 49Q180 91 235 49L228 64Q180 109 132 64Z" fill="url(#a2rib)"/><path d="M132 50Q180 83 228 50" fill="none" stroke="#f0ddc8" stroke-opacity=".42" stroke-width="2"/></svg>'}
+ function knit(){
+  return '<div class="a2-photo-preview"><img class="a2-photo-jumper" src="assets/a2-jumper-photo.png" alt="Realistic knitted Christmas jumper" data-colour="'+esc(sweater.color)+'" data-pattern="'+esc(sweater.pattern)+'" data-detail="'+esc(sweater.detail)+'" onload="a2PhotoRender(this)" decoding="async"><canvas hidden role="img" aria-label="Your customised knitted Christmas jumper"></canvas></div>';
+ }
+ // Recolour the actual photograph, preserving its wool texture, lighting and cream yarn.
+ // Alternative motifs are applied as a yarn-textured pixel mask on the photograph itself.
+ window.a2PhotoRender=function(img){
+  const color=img.dataset.colour,pattern=img.dataset.pattern,detail=img.dataset.detail;
+  if(color==='#a72739'&&pattern==='✦'&&detail==='❄')return;
+  try{
+   const canvas=img.nextElementSibling,w=560,h=Math.round(w*img.naturalHeight/img.naturalWidth);
+   canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+   const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,src=new Uint8ClampedArray(d);
+   const rgb=/^#[0-9a-f]{6}$/i.test(color)?[parseInt(color.slice(1,3),16),parseInt(color.slice(3,5),16),parseInt(color.slice(5,7),16)]:[167,39,57];
+   const red=(r,g,b)=>r>35&&r>g*1.40&&r>b*1.27;
+   const cream=(r,g,b)=>r>100&&g>r*.64&&b>r*.48;
+   const motifs=[{x:.5,y:.421,rx:.235,ry:.194,type:pattern,base:'✦',scale:.175},...[[.145,.335],[.857,.335],[.122,.575],[.88,.575]].map(([x,y])=>({x,y,rx:.068,ry:.062,type:detail,base:'❄',scale:.046}))];
+   const changes=motifs.filter(m=>m.type!==m.base);
+   const tex=(x,y)=>{const xx=Math.floor(w*.325)+(x%23),yy=Math.floor(h*.315)+(y%24),j=(yy*w+xx)*4;let r=src[j],g=src[j+1],b=src[j+2];return red(r,g,b)?[r,g,b]:[130+(x%5)*8,13+(y%5)*3,24+(x%4)*3]};
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    let i=(y*w+x)*4,r=d[i],g=d[i+1],b=d[i+2];
+    if(cream(r,g,b)&&changes.some(m=>((x/w-m.x)/m.rx)**2+((y/h-m.y)/m.ry)**2<1)){[r,g,b]=tex(x,y)}
+    if(color!=='#a72739'&&red(r,g,b)){
+      const f=Math.max(.15,Math.min(1.7,(r*.77+g*.15+b*.08)/105));r=Math.min(255,rgb[0]*f);g=Math.min(255,rgb[1]*f);b=Math.min(255,rgb[2]*f);
+    }d[i]=r;d[i+1]=g;d[i+2]=b;
+   }
+   const mask=document.createElement('canvas');mask.width=w;mask.height=h;
+   const mctx=mask.getContext('2d');
+   function star(n,outer,inner){mctx.beginPath();for(let j=0;j<n*2;j++){let a=-Math.PI/2+j*Math.PI/n,t=j%2?inner:outer;const xx=Math.cos(a)*t,yy=Math.sin(a)*t;j===0?mctx.moveTo(xx,yy):mctx.lineTo(xx,yy)}mctx.closePath();mctx.fill()}
+   function circle(x,y,r){mctx.beginPath();mctx.arc(x,y,r,0,Math.PI*2);mctx.fill()}
+   for(const m of changes){mctx.save();mctx.translate(m.x*w,m.y*h);let z=m.scale*w;mctx.fillStyle='#fff';mctx.strokeStyle='#fff';mctx.lineWidth=z*.09;mctx.lineCap='round';mctx.lineJoin='round';
+    if(m.type==='★'||m.type==='✦')star(5,z,z*.42);
+    else if(m.type==='☃'){circle(0,z*.28,z*.56);circle(0,-z*.43,z*.39);mctx.fillRect(-z*.49,-z*.88,z*.98,z*.15);mctx.fillRect(-z*.31,-z*1.15,z*.62,z*.31)}
+    else if(m.type==='♡'){mctx.beginPath();mctx.moveTo(0,z*.8);mctx.bezierCurveTo(-z*1.45,-z*.2,-z*.85,-z*1.05,0,-z*.47);mctx.bezierCurveTo(z*.85,-z*1.05,z*1.45,-z*.2,0,z*.8);mctx.closePath();mctx.stroke()}
+    else if(m.type==='♞'){mctx.beginPath();mctx.ellipse(0,z*.13,z*.34,z*.58,0,0,Math.PI*2);mctx.fill();for(const sign of [-1,1]){mctx.beginPath();mctx.moveTo(sign*z*.17,-z*.2);mctx.lineTo(sign*z*.66,-z*.83);mctx.lineTo(sign*z*.68,-z*1.04);mctx.moveTo(sign*z*.43,-z*.55);mctx.lineTo(sign*z*.24,-z*.88);mctx.moveTo(sign*z*.58,-z*.72);mctx.lineTo(sign*z*.87,-z*.81);mctx.stroke();mctx.beginPath();mctx.ellipse(sign*z*.37,-z*.18,z*.27,z*.12,sign*.55,0,Math.PI*2);mctx.fill()}}
+    else if(m.type==='●')circle(0,0,z*.7);
+    else if(m.type==='✿'){for(let j=0;j<5;j++){let a=j*Math.PI*2/5;circle(Math.cos(a)*z*.53,Math.sin(a)*z*.53,z*.34)}circle(0,0,z*.28)}
+    else if(m.type==='✳'){star(8,z,z*.33)}
+    else{for(let j=0;j<6;j++){let a=j*Math.PI/3;mctx.beginPath();mctx.moveTo(0,0);mctx.lineTo(Math.cos(a)*z,Math.sin(a)*z);mctx.stroke()}}
+    mctx.restore();
+   }
+   if(changes.length){const alpha=mctx.getImageData(0,0,w,h).data;for(let i=0;i<d.length;i+=4){if(!alpha[i+3])continue;let r=d[i],g=d[i+1],b=d[i+2];let x=(i/4)%w,y=Math.floor(i/4/w);if(!red(src[i],src[i+1],src[i+2])&&!changes.some(m=>((x/w-m.x)/m.rx)**2+((y/h-m.y)/m.ry)**2<.94))continue;let a=alpha[i+3]/255;const t=tex(x,y),shade=.68+Math.min(.32,t[0]/420);d[i]=r*(1-a)+246*shade*a;d[i+1]=g*(1-a)+228*shade*a;d[i+2]=b*(1-a)+198*shade*a}}
+   ctx.putImageData(pixels,0,0);canvas.hidden=false;img.hidden=true;
+  }catch(e){console.warn('Jumper photo preview:',e)}
+ };
+ const photoStyle=document.createElement('style');photoStyle.textContent='.a2-photo-card{overflow:hidden;background:#f5eee4;display:block;width:100%;height:125px}.a2-market .product .a2-photo-card{height:95px;margin:0 0 5px}.a2-market .product{min-height:145px}.a2-market .wc-card .a2-photo-card{height:135px}.a2-photo-preview{display:grid;place-items:center;background:#f6eee1;border-radius:12px;overflow:hidden;margin-bottom:12px}.a2-photo-jumper,.a2-photo-preview canvas{display:block;width:100%;max-height:520px;object-fit:contain;aspect-ratio:1122/1402;height:auto}.a2-photo-preview [hidden]{display:none!important}.a2-market .product{padding:8px}.a2-market .wc-card{padding:10px}@media(max-width:480px){.a2-market .wc-card .a2-photo-card{height:100px}.a2-market .product .a2-photo-card{height:75px}.a2-market .product{min-height:115px}}';document.head.append(photoStyle);
  sweaterTask=function(){let m=prev.sweaterTask();if(!a2(1))return m;m=m.replace(/<svg viewBox="0 0 360 290"[^>]*>[\s\S]*?<\/svg>/,knit());return '<div class="a2-market">'+enhanceCards(m)+'</div>'};
  render();
 })();
